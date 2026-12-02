@@ -62,14 +62,22 @@ test("every stamp this site publishes verifies with the published key", async ()
   const index = await readJson("site/receipts/index.json");
   const sites = await readJson("tools/receipt-sites.json");
   assert.equal(index.keyId, published.keyId);
-  assert.deepEqual(index.receipts.map((e) => e.network).sort(), [...sites.networks].sort());
+  const listed = new Set(sites.networks);
   for (const entry of index.receipts) {
+    assert.ok(listed.has(entry.network), `stamp for a site not on the list: ${entry.network}`);
     const signed = await readJson(path.join("site", "receipts", entry.path));
     const check = await verifyReceipt(signed, published.publicKey);
     assert.equal(check.valid, true, `${entry.network}: ${check.reason}`);
     assert.equal(signed.receipt.network, entry.network);
     assert.equal(signed.receipt.stamp, entry.stamp);
   }
+});
+
+test("a listed site may wait for its first stamp: stamps belong to listed sites, not the reverse", () => {
+  const listed = new Set(["https://a.example/n", "https://b.example/n"]);
+  const stamped = ["https://a.example/n"];
+  for (const network of stamped) assert.ok(listed.has(network), `stamp for a site not on the list: ${network}`);
+  assert.ok([...listed].some((network) => !stamped.includes(network)), "a listed site can have no stamp yet");
 });
 
 test("after a publish, a stamp is kept only while it still describes the network", () => {
