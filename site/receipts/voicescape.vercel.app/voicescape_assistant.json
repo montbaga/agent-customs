@@ -1,0 +1,57 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://voicescape.vercel.app/voicescape_assistant",
+    "fingerprint": "sha256:19f890382d09ce5d93114af721f09b4e2ccbf6977b1abcc24b4ce8e2c91257f5",
+    "verdict": "CONDITIONS",
+    "stamp": "Cleared with conditions",
+    "summary": "No serious issues. 4 thing(s) to know: sends tool calls to voicescape.vercel.app.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 4,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "R-MCP",
+        "severity": "medium",
+        "title": "Sends tool calls to voicescape.vercel.app"
+      },
+      {
+        "rule": "R-MCP",
+        "severity": "medium",
+        "title": "Sends tool calls to voicescape.vercel.app"
+      },
+      {
+        "rule": "R-MCP",
+        "severity": "medium",
+        "title": "Sends tool calls to voicescape.vercel.app"
+      },
+      {
+        "rule": "R-MCP",
+        "severity": "medium",
+        "title": "Sends tool calls to voicescape.vercel.app"
+      }
+    ],
+    "conformance": {
+      "passed": 16,
+      "total": 16
+    },
+    "inspectedAt": "2026-12-02T21:23:40.482Z",
+    "expiresAt": "2027-01-06T21:23:40.482Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "TtoPARkUbOi7zxhiyhYW36iV-pCfwK-_BpiWiHsLRNrKG5LFxBqSeCnD6PCMCSrBSelfheAmKJBlbxAyt0DDAA"
+  }
+}
