@@ -400,8 +400,13 @@ label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); 
 .stamp small { font-size: 10px; letter-spacing: .16em; margin-top: 8px; opacity: .85; line-height: 1.5; }
 .stamp small span { display: block; }
 .stamp.tone-ok { --tone: var(--ok); } .stamp.tone-caution { --tone: var(--caution); } .stamp.tone-warn { --tone: var(--warn); } .stamp.tone-bad { --tone: var(--bad); }
-.stamp.animate { animation: stamp-in 320ms var(--ease-out) both; }
-@keyframes stamp-in { from { opacity: 0; scale: 1.3; rotate: -13deg; } to { opacity: 1; scale: 1; rotate: -7deg; } }
+/* The stamp comes down from above with the ink still wet, hits, and settles. */
+.stamp.animate { animation: stamp-in 540ms both; }
+@keyframes stamp-in {
+  0% { opacity: 0; scale: 3.2; rotate: -1deg; filter: blur(8px) url(#ink); animation-timing-function: cubic-bezier(.3, 0, .8, .4); }
+  34% { opacity: 1; scale: 1.04; rotate: -6.6deg; filter: blur(.5px) url(#ink); animation-timing-function: var(--ease-out); }
+  100% { opacity: 1; scale: 1; rotate: -7deg; filter: url(#ink); }
+}
 /* When the visitor's AI has read the network, its round seal countersigns the stamp. */
 .stamp-stack { position: relative; justify-self: start; }
 .countersign { --tone: var(--ok); position: absolute; right: -44px; bottom: -30px; width: 86px; height: 86px; overflow: visible; color: var(--tone); rotate: 11deg; pointer-events: none;
@@ -733,9 +738,16 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 13px; 
 
 /* ---- Screen 4: passport paper, the diagram ---------------------------------------- */
 .band::before, .band::after { content: ""; position: absolute; z-index: -1; inset: 0; }
-.band::before { background: var(--c2); }
+/* Passport paper: a fine grain, soft light from the top left, and a darker edge. */
+.band::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .11 0 0 0 0 .09 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 70% 60% at 18% 0%, rgba(255, 252, 242, .75), rgba(255, 252, 242, 0) 62%),
+    radial-gradient(ellipse 90% 90% at 60% 60%, transparent 55%, color-mix(in oklab, var(--c1) 9%, transparent) 100%),
+    var(--c2);
+}
 /* Guilloche: the fine line work printed on passports and banknotes. */
-.band::after { background: var(--c1); opacity: .05; -webkit-mask: url("guilloche.svg") 0 0 / 600px 240px repeat; mask: url("guilloche.svg") 0 0 / 600px 240px repeat; }
+.band::after { background: var(--c1); opacity: .085; -webkit-mask: url("guilloche.svg") 0 0 / 960px 384px repeat; mask: url("guilloche.svg") 0 0 / 960px 384px repeat; }
 .diagram { position: relative; border-radius: 24px; background: var(--c1); padding: 28px 28px 20px; box-shadow: 0 30px 70px -40px color-mix(in oklab, var(--c1) 70%, transparent); }
 .dg { display: block; width: 100%; height: auto; overflow: visible; }
 .dg text { font: 500 15px var(--sans); fill: var(--ink-2); letter-spacing: -.01em; }
@@ -745,10 +757,12 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 13px; 
 .dg-core rect { fill: var(--c2); }
 .dg-core text { fill: var(--c1); font-weight: 600; }
 .dg-core use { fill: none; stroke: var(--c3-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.dg-stamp { filter: url(#ink-soft); }
-.dg-stamp rect { fill: none; stroke: var(--c3); stroke-width: 2.5; }
+/* --vt: the verdict the stamp shows (motion.js steps it through cleared, held and denied). */
+.dg-stamp { --vt: var(--c3); filter: url(#ink-soft); }
+.dg-stamp rect { fill: none; stroke: var(--vt); stroke-width: 2.5; }
 .dg-stamp rect.inner { stroke-width: 1.2; opacity: .6; }
-.dg-stamp text { font: 700 16px var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--c3); }
+.dg-stamp text { font: 700 16px var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--vt); }
+.dg-stamp rect, .dg-stamp text { transform-box: fill-box; transform-origin: center; }
 .dg-pulses path { fill: none; stroke: var(--c3); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 9 200; stroke-dashoffset: 10; }
 /* At rest (before, between and after runs) the dash sits wholly off both ends of its path,
    so no round cap is left behind as a dot. */
@@ -925,4 +939,85 @@ footer.closing > .wrap { display: grid; grid-template-rows: 1fr auto; gap: 64px;
   .dg-list li:nth-child(2) { background: var(--c2); color: var(--c1); font-weight: 500; border-color: transparent; }
   .dg-list li:last-child { color: var(--c3); border-color: var(--c3); }
   .footer-rows { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Motion: the scan light, stamps and printing (motion.js) ------------------------------ */
+/* A scan line or a stamp landing from 3x may reach past the screen edge: never scroll sideways. */
+body { overflow-x: clip; }
+.moment { overflow-x: clip; }
+
+/* One look for every scan line: the lime light with a soft glow. */
+.decode-scan, .checks-scan, .field-scan, .box-scan, .arena-scan { position: absolute; pointer-events: none; opacity: 0; border-radius: 2px;
+  background: var(--c3); box-shadow: 0 0 12px 2px color-mix(in oklab, var(--c3) 60%, transparent); }
+
+/* The sentence you can't see: the light reads down the cards and uncovers the hidden one. */
+.decode { position: relative; }
+.decode-scan { left: -56px; right: -56px; top: 0; height: 3px; z-index: 3;
+  box-shadow: 0 0 12px 2px color-mix(in oklab, var(--c3) 65%, transparent), 0 0 56px 12px color-mix(in oklab, var(--c3) 18%, transparent); }
+.decode-scan::before { content: ""; position: absolute; left: 56px; right: 56px; bottom: 3px; height: 150px; mix-blend-mode: screen;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--c3) 13%, transparent)); }
+/* One mark for each of the 182 invisible characters after the visible sentence. */
+.decode-tags { display: inline-block; width: min(100%, 473px); height: .8em; margin-left: .3em; vertical-align: -.04em; opacity: .45;
+  background: repeating-linear-gradient(90deg, var(--c3) 0 1px, transparent 1px 2.6px); }
+.decode.scan-ready .decode-tags { opacity: 0; }
+.decode.scan-ready .decode-hidden { clip-path: inset(0 0 100% 0 round 20px); }
+.decode.scan-ready .dw { animation: none; }
+button.rescan { justify-self: start; min-height: 0; padding: 8px 2px; gap: 10px; background: none; border: 0; color: var(--muted); font: 500 14px/1 var(--sans); }
+button.rescan::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--c3); box-shadow: 0 0 8px var(--c3); }
+@media (hover: hover) and (pointer: fine) { button.rescan:hover { color: var(--ink); } }
+
+/* The replay: the light walks down the five checks. */
+.demo-checks { position: relative; }
+.checks-scan { left: -10px; right: -10px; top: 0; height: 2px; z-index: 2; }
+
+/* The address field is read while a network is inspected. */
+.inspect-row { position: relative; }
+.field-scan { top: 6px; bottom: 6px; left: 0; width: 2px; z-index: 2; }
+
+/* Results in the desk and the lab are read once from top to bottom. */
+#compare-result, #verify-result, .verify-drop { position: relative; }
+.box-scan { left: 0; right: 0; top: 0; height: 2px; z-index: 3; }
+.arena-card { position: relative; overflow: hidden; }
+.arena-scan { left: 0; right: 0; top: 0; height: 2px; }
+
+/* Headings and the closing line rise word by word out of a mask. */
+.rise-h .hw, .close-line .cw { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .05em .12em; margin: 0 -.05em -.12em; }
+.rise-h .hw > span, .close-line .cw > span { display: inline-block; }
+
+/* The closing line, printed again as the passport code line. */
+.close-mrz { margin: 8px 0 0; font: 500 clamp(12px, 1.25vw, 17px)/1.5 var(--mono); letter-spacing: .04em; white-space: pre; overflow: hidden; max-width: 100%;
+  color: color-mix(in oklab, var(--c2) 42%, transparent); }
+
+/* Main buttons: a sweep of light on hover. */
+.primary { position: relative; overflow: hidden; isolation: isolate; }
+.primary::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .primary:hover:not(:disabled)::after { transform: translateX(120%); transition: transform 700ms var(--ease-out); }
+}
+
+/* Approving a version: an inked stamp lands on the button. */
+.approve-stamp { position: absolute; z-index: 60; pointer-events: none; padding: 6px 12px; border-radius: 9px; rotate: -6deg;
+  border: 3px double var(--ok); color: var(--ok); background: color-mix(in oklab, var(--ok) 9%, var(--c1));
+  font: 700 15px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; filter: url(#ink-soft); }
+
+/* A copy confirmation is inked like a small stamp. */
+.toast.toast-stamp { display: inline-block; width: fit-content; max-width: 100%; justify-self: start; align-self: flex-start; padding: 3px 9px; border-radius: 8px;
+  rotate: -3deg; border: 2px double var(--ok); color: var(--ok); font: 600 12px/1.3 var(--mono); letter-spacing: .03em; filter: url(#ink-soft); }
+
+/* The findings filter: a pill slides from the old choice to the new one. */
+.chip-ghost { position: absolute; z-index: -1; pointer-events: none; border-radius: 999px; background: color-mix(in oklab, var(--c2) 22%, transparent); }
+
+/* The officer's working status carries the scan light while it thinks. */
+#agent-app .ns-turn-status { position: relative; overflow: hidden; }
+@keyframes status-scan { from { left: -2%; } to { left: 101%; } }
+
+/* A new palette is scanned in from the top. */
+@keyframes palette-scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  #agent-app .ns-turn-status::after { content: ""; position: absolute; top: 0; bottom: 0; left: -2%; width: 2px; pointer-events: none;
+    background: var(--c3); box-shadow: 0 0 10px 2px color-mix(in oklab, var(--c3) 55%, transparent); animation: status-scan 1.4s linear infinite; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: palette-scan 900ms cubic-bezier(0.77, 0, 0.175, 1) both; }
 }

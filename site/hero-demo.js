@@ -5,8 +5,8 @@
 // stamp lands, and the reason appears. About 2.2 seconds, played once on load and again
 // when the visitor picks a network. "Run it for real" runs the actual inspection.
 //
-// Order: the check rows go first, the stamp lands when the last row resolves, and the
-// reason follows the stamp. Every run cancels the one
+// Order: the check rows go first, each read by a scan line; the stamp lands when the
+// last row resolves, and the reason follows the stamp. Every run cancels the one
 // before it, so rapid clicks never stack. Under reduced motion it shows the result.
 
 import { EXAMPLES } from "./desk.js";
@@ -48,6 +48,10 @@ export function mountHeroDemo(root) {
   const line = $(".demo-line");
   const quote = $(".demo-quote");
   const picks = [...root.querySelectorAll("[data-demo]")];
+  const scan = document.createElement("div");
+  scan.className = "checks-scan";
+  scan.setAttribute("aria-hidden", "true");
+  $(".demo-checks").append(scan);
   let timers = [];
   let animations = [];
   let current = HERO_DEMO[0];
@@ -119,10 +123,21 @@ export function mountHeroDemo(root) {
     run(bar, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: STAMP_AT, easing: "linear" });
 
     CHECK_NAMES.forEach((name, i) => {
-      later(ROW_START[i], () => setRow(rows[i], "checking"));
+      later(ROW_START[i], () => {
+        setRow(rows[i], "checking");
+        // The scan line reads the row at a constant speed while it is being checked.
+        const top = rows[i].offsetTop - 2, bottom = top + rows[i].offsetHeight;
+        run(scan, [{ transform: `translateY(${top}px)`, opacity: 1 }, { transform: `translateY(${bottom}px)`, opacity: 1 }], { duration: ROW_RESOLVE, easing: "linear" });
+      });
       later(ROW_START[i] + ROW_RESOLVE, () => {
         setRow(rows[i], "done", demo.checks[name]);
         run(rows[i].querySelector(".row-icon"), [{ transform: "scale(.82)", opacity: .4 }, { transform: "scale(1)", opacity: 1 }], { duration: 180, easing: EASE_OUT });
+        const lime = getComputedStyle(document.documentElement).getPropertyValue("--c3").trim();
+        run(rows[i], [{ background: `color-mix(in oklab, ${lime} 14%, transparent)` }, { background: "transparent" }], { duration: 700, easing: EASE_OUT, fill: "none" });
+        if (i === rows.length - 1) {
+          const y = rows[i].offsetTop + rows[i].offsetHeight - 2;
+          run(scan, [{ transform: `translateY(${y}px)`, opacity: 1 }, { transform: `translateY(${y + 18}px)`, opacity: 0 }], { duration: 320, easing: "linear" });
+        }
       });
     });
 
@@ -130,13 +145,14 @@ export function mountHeroDemo(root) {
       showResult(demo);
       status.textContent = "Inspected in your browser";
       frame.dataset.state = "done";
-      // The stamp lands: a short, decisive press with the ink settling (blur to sharp).
+      // The stamp comes down from above with the ink still wet (blur to sharp), and the window takes the hit.
       run(stamp, [
-        { opacity: 0, transform: "scale(1.28) rotate(-12deg)", filter: "blur(3px)" },
+        { opacity: 0, transform: "scale(3.2) rotate(-1deg)", filter: "blur(8px)", easing: "cubic-bezier(.3, 0, .8, .4)" },
+        { opacity: 1, transform: "scale(1.05) rotate(-5.6deg)", filter: "blur(.5px)", offset: .34, easing: EASE_OUT },
         { opacity: 1, transform: "scale(1) rotate(-6deg)", filter: "blur(0)" },
-      ], { duration: 300, easing: EASE_OUT });
-      run(frame.querySelector(".demo-body"), [{ transform: "translateY(0)" }, { transform: "translateY(1.5px)" }, { transform: "translateY(0)" }],
-        { duration: 160, delay: 90, easing: "ease-out", fill: "none" });
+      ], { duration: 520 });
+      run(frame, [{ transform: "translate(0, 0)" }, { transform: "translate(6px, -4px)" }, { transform: "translate(-4px, 3px)" },
+        { transform: "translate(2px, -1px)" }, { transform: "translate(0, 0)" }], { duration: 150, delay: 170, easing: "linear", fill: "none" });
     });
 
     later(REASON_AT, () => {
