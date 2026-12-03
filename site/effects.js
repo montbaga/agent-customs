@@ -4,7 +4,7 @@
 //  - The hero background (scene-gl.js), with its pause button.
 //  - The replay (hero-demo.js): load once, and again on a click.
 //  - The diagram: one pulse loop that runs on screen, restarts on hover, and pauses.
-// The hidden sentence is plain CSS: scrolling through its section lights it up.
+// The scan light, stamps and printing elsewhere on the page are in motion.js.
 
 import { startHeroGround } from "./scene-gl.js";
 import { mountHeroDemo } from "./hero-demo.js";
@@ -30,7 +30,11 @@ if (!initial) { try { initial = localStorage.getItem("agent-customs-palette"); }
 setPalette(initial || "forest", false);
 document.querySelector(".palette-picker")?.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-palette]");
-  if (button) setPalette(button.dataset.palette, true);
+  if (!button) return;
+  const change = () => setPalette(button.dataset.palette, true);
+  // A new palette is scanned in from the top (palette-scan in styles.css).
+  if (button.getAttribute("aria-pressed") !== "true" && document.startViewTransition && !reduced()) document.startViewTransition(change);
+  else change();
 });
 
 // ---- Hero background ------------------------------------------------------------------
