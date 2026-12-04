@@ -66,7 +66,10 @@
 html { background: var(--c1); scrollbar-color: color-mix(in oklab, var(--c2) 24%, transparent) transparent; }
 body { margin: 0; color: var(--ink); background: var(--c1); font: 400 16px/1.625 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
 h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 500; text-wrap: balance; }
-h1 em, h2 em, h3 em, .close-line em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--accent); }
+h1 em, h2 em, h3 em, .close-line em { font-family: var(--mono); font-style: normal; text-transform: uppercase; color: var(--accent); font-weight: 560; letter-spacing: .04em; font-size: .82em; }
+h1 em::after, h2 em::after, h3 em::after, .close-line em::after { content: " <<"; opacity: .5; }
+.on-light h1 em, .on-light h2 em, .on-light h3 em, .on-light .close-line em { color: #2d6606; font-weight: 700; }
+.on-light h1 em::after, .on-light h2 em::after, .on-light h3 em::after, .on-light .close-line em::after { opacity: .6; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--ink); }
 code, pre { font-family: var(--mono); }
@@ -177,8 +180,12 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
 .hero h1 { font-size: clamp(38px, 5vw, 72px); line-height: 1.02; letter-spacing: -.035em; color: var(--c2); }
 .hero h1 em { display: inline; }
 .lead { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
-.inspect-form { padding: 6px; border-radius: 16px; background: color-mix(in oklab, var(--c1) 92%, transparent); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: border-color 140ms ease, box-shadow 140ms ease; }
-.inspect-form:focus-within { border-color: var(--c3); box-shadow: 0 0 0 3px color-mix(in oklab, var(--c3) 16%, transparent); }
+.inspect-form { position: relative; padding: 6px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--c3) 42%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: border-color 140ms ease, box-shadow 140ms ease;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E") repeat, color-mix(in oklab, var(--c1) 92%, transparent);
+  background-size: 44px 22px, auto;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 24%, transparent), 0 22px 52px -26px rgba(0,0,0,.62), 0 0 62px -18px color-mix(in oklab, var(--c3) 26%, transparent); }
+.inspect-form::before { content: "AGENT CUSTOMS \00B7 INSPECTION"; display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: color-mix(in oklab, var(--c3) 60%, var(--c1)); padding: 7px 12px 8px; margin-bottom: 4px; border-bottom: 1px solid color-mix(in oklab, var(--c3) 16%, transparent); }
+.inspect-form:focus-within { border-color: var(--c3); box-shadow: 0 0 0 3px color-mix(in oklab, var(--c3) 24%, transparent), 0 22px 52px -26px rgba(0,0,0,.62), 0 0 72px -16px color-mix(in oklab, var(--c3) 34%, transparent); }
 .inspect-row { display: flex; gap: 6px; }
 .inspect-row input { border: 0; background: transparent; }
 .inspect-row input:focus { box-shadow: none; }
@@ -236,6 +243,7 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
 
 /* The replay window */
 .demo-frame { overflow: hidden; border-radius: 22px; background: color-mix(in oklab, var(--c1) 82%, transparent); }
+#hero-demo .demo-frame { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 23'%3E%3Cpath d='M0 11.5 Q11.5 3 23 11.5 T46 11.5' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.07'/%3E%3Cpath d='M0 17 Q11.5 8.5 23 17 T46 17' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.035'/%3E%3C/svg%3E") repeat, color-mix(in oklab, var(--c1) 82%, transparent); background-size: 46px 23px, auto; }
 .demo-bar { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--line); position: relative; z-index: 3; }
 .bar-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .demo-url { flex: 1; min-width: 0; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -14,8 +14,7 @@
 
 .legal-page { max-width: 724px; margin: 0 auto; padding: clamp(44px, 8vw, 92px) clamp(16px, 5vw, 24px) 40px; }
 .legal-kicker { margin: 0; font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c3-ink); }
-.legal-title { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 9vw, 66px); line-height: 1.0; letter-spacing: -.01em; }
-.legal-title em { font-style: italic; color: var(--c3); }
+.legal-title { margin: 14px 0 0; font-family: var(--sans); font-weight: 520; font-size: clamp(40px, 8.5vw, 62px); line-height: 1.04; letter-spacing: -.03em; }
 .legal-rule { height: 2px; width: 76px; margin: 24px 0 0; background: var(--c3); transform-origin: left; }
 .legal-lead { margin: 22px 0 0; font-size: 18.5px; line-height: 1.6; color: var(--ink-2); }
 .legal-updated { margin: 10px 0 0; font: 500 13px/1 var(--mono); letter-spacing: .02em; color: var(--faint); }
