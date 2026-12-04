@@ -6,7 +6,10 @@
 //  - The diagram's stamp steps through the three verdicts; the lab and the bench come in on view.
 //  - The desk: new panels settle, results are read by the scan line, and approvals and copies are stamped.
 // The replay's scan line is in hero-demo.js and the palette change in effects.js.
+// Stamps the visitor causes make a thud (sound.js); stamps that land while scrolling stay silent.
 // Under reduced motion nothing here moves: the page shows the finished state.
+
+import { stampSound } from "./sound.js";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
@@ -55,11 +58,15 @@ const riseWords = (words, gap = 60) => words.forEach((w, i) => w.animate(
 const riseIn = (nodes, gap = 70, delay = 0, dist = 16) => [...nodes].forEach((n, i) => n.animate(
   [{ opacity: 0, transform: `translateY(${dist}px)` }, { opacity: 1, transform: "translateY(0)" }], { duration: 560, delay: delay + i * gap, easing: EASE_OUT, fill: "backwards" }));
 // The same landing as a report stamp: down from 3x with wet ink, a small hit, then rest.
-const stampDown = (node, delay = 0, rest = "0deg") => node.animate([
-  { opacity: 0, scale: 3, rotate: "-1deg", filter: "blur(7px)", easing: "cubic-bezier(.3, 0, .8, .4)" },
-  { opacity: 1, scale: 1.04, rotate: rest, filter: "blur(.5px)", offset: .34, easing: EASE_OUT },
-  { opacity: 1, scale: 1, rotate: rest, filter: "blur(0)" },
-], { duration: 520, delay, fill: "backwards" });
+// With a loudness, the thud plays when the stamp hits, a third of the way through (175 ms).
+const stampDown = (node, delay = 0, rest = "0deg", loudness = 0) => {
+  if (loudness) setTimeout(() => stampSound(loudness), delay + 175);
+  return node.animate([
+    { opacity: 0, scale: 3, rotate: "-1deg", filter: "blur(7px)", easing: "cubic-bezier(.3, 0, .8, .4)" },
+    { opacity: 1, scale: 1.04, rotate: rest, filter: "blur(.5px)", offset: .34, easing: EASE_OUT },
+    { opacity: 1, scale: 1, rotate: rest, filter: "blur(0)" },
+  ], { duration: 520, delay, fill: "backwards" });
+};
 const restingTurn = (node) => { const r = getComputedStyle(node).rotate; return r && r !== "none" ? r : "0deg"; };
 
 // A lime line that reads `box` once from top to bottom.
@@ -129,6 +136,8 @@ function reports() {
   const hit = (stamp) => {
     if (done.has(stamp)) return;
     done.add(stamp);
+    // Only a stamp on screen makes a sound: comparing two versions also draws reports in a hidden tab.
+    if (stamp.checkVisibility ? stamp.checkVisibility() : stamp.offsetParent !== null) setTimeout(() => stampSound(1), 180);
     (stamp.closest(".report-head") || stamp.parentElement).animate([
       { transform: "translate(0, 0)" }, { transform: "translate(6px, -4px)" }, { transform: "translate(-4px, 3px)" },
       { transform: "translate(2px, -1px)" }, { transform: "translate(0, 0)" },
@@ -247,7 +256,8 @@ function diagramVerdicts() {
 function lab() {
   const box = document.getElementById("arena-result");
   if (!box || reduced()) return;
-  const play = () => {
+  // `picked`: the visitor chose a scenario, so its outcome stamps make a sound.
+  const play = (picked = false) => {
     const cards = [...box.querySelectorAll(".arena-card")];
     if (!cards.length) return;
     riseIn([box.querySelector(".arena-summary")].filter(Boolean), 0, 0, 10);
@@ -255,7 +265,7 @@ function lab() {
       riseIn([card], 0, 80 + c * 120, 18);
       riseIn(card.querySelectorAll(".arena-steps li"), 55, 260 + c * 120, 8);
       const outcome = card.querySelector(".arena-card-head .pill");
-      if (outcome) stampDown(outcome, 520 + c * 160);
+      if (outcome) stampDown(outcome, 520 + c * 160, "0deg", picked ? .45 : 0);
       if (card.classList.contains("ok")) {
         const line = decorative(el("span", { className: "arena-scan" }));
         card.append(line);
@@ -267,7 +277,7 @@ function lab() {
     });
   };
   let seen = false;
-  new MutationObserver(() => { if (seen && onScreen(box)) play(); }).observe(box, { childList: true });
+  new MutationObserver(() => { if (seen && onScreen(box)) play(true); }).observe(box, { childList: true });
   onFirstView(box, () => { seen = true; play(); }, 0.3);
 }
 
@@ -337,7 +347,7 @@ function deskTabs() {
       wasHidden.set(panel, panel.hidden);
       if (!before || panel.hidden) continue;
       riseIn([...panel.children].slice(0, 8), 45, 0, 14);
-      panel.querySelectorAll(".stamp, .pin-stamp").forEach((s, i) => stampDown(s, 160 + i * 90, restingTurn(s)));
+      panel.querySelectorAll(".stamp, .pin-stamp").forEach((s, i) => stampDown(s, 160 + i * 90, restingTurn(s), i < 3 ? .5 : 0));
     }
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
 }
@@ -355,9 +365,13 @@ function officer() {
 function compare() {
   const box = document.getElementById("compare-result");
   if (!box || reduced()) return;
+  let lastThud = 0;
   new MutationObserver((list) => {
     if (!addedContent(list) || !box.querySelector(".versions")) return;
-    box.querySelectorAll(".versions .pill").forEach((p, i) => stampDown(p, 120 + i * 260));
+    // One thud per comparison: the result can be drawn twice in a row.
+    const loud = performance.now() - lastThud > 1500;
+    if (loud) lastThud = performance.now();
+    box.querySelectorAll(".versions .pill").forEach((p, i) => stampDown(p, 120 + i * 260, "0deg", loud && i === 1 ? .55 : 0));
     riseIn(box.querySelectorAll(".changes > li"), 90, 300, 12);
     const lime = cssVar("--c3");
     box.querySelectorAll(".diffline").forEach((d, i) => d.animate(
@@ -378,7 +392,7 @@ function verify() {
     riseIn([card], 0, 0, 14);
     scanDown(box, { delay: 150, duration: 1000 });
     const seal = card.querySelector(".verify-head .pill");
-    if (seal) stampDown(seal, 1050);
+    if (seal) stampDown(seal, 1050, "0deg", .6);
   }).observe(box, { childList: true });
   if (drop) {
     drop.addEventListener("drop", () => scanDown(drop, { duration: 900 }));
@@ -386,21 +400,9 @@ function verify() {
   }
 }
 
-// ---- Approvals: an Approved stamp lands on the button, and new pins are stamped into the book --
+// ---- Approvals: new pins are stamped into the book ------------------------------------------
 function approvals() {
   if (reduced()) return;
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest?.("button");
-    if (!button || !/^Approve\b/.test(button.textContent.trim())) return;
-    const r = button.getBoundingClientRect();
-    const stamp = el("span", { className: "approve-stamp", textContent: "Approved" });
-    decorative(stamp);
-    document.body.append(stamp);
-    stamp.style.left = `${r.left + scrollX + r.width / 2 - stamp.offsetWidth / 2}px`;
-    stamp.style.top = `${r.top + scrollY + r.height / 2 - stamp.offsetHeight / 2}px`;
-    stampDown(stamp, 0, "-6deg");
-    stamp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 1400, fill: "forwards" }).finished.then(() => stamp.remove(), () => stamp.remove());
-  });
   const book = document.getElementById("desk");
   if (book) new MutationObserver((list) => {
     const pins = list.flatMap((m) => [...m.addedNodes]).filter((n) => n instanceof Element && n.matches("li.pin"));
@@ -415,7 +417,7 @@ function copies() {
     const copied = /copied/i.test(toast.textContent);
     if (copied && !toast.classList.contains("toast-stamp")) {
       toast.classList.add("toast-stamp");
-      if (!reduced()) stampDown(toast, 0, "-3deg");
+      if (!reduced()) stampDown(toast, 0, "-3deg", .35);
     } else if (!copied) toast.classList.remove("toast-stamp");
   };
   new MutationObserver((list) => {
