@@ -18,7 +18,7 @@
     <clipPath id="clip"><rect x="4" y="4" width="1192" height="352" rx="20"/></clipPath>
     <style>
       .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+      .mrz { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; font-weight: 600; letter-spacing: .04em; }
       .mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
       @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
@@ -38,7 +38,7 @@
       <path d="M27 8 L42 14 V26 C42 35 35 42 27 46 C19 42 12 35 12 26 V14 Z" fill="none" stroke="#c8f03c" stroke-width="2.4" stroke-linejoin="round"/><path d="M20.5 27l4.5 4.5 9-10" fill="none" stroke="#c8f03c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <text x="122" y="134" class="sans" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#0c1d18">License</text>
-    <text x="52" y="182" class="serif" font-size="27" fill="#3d6b0a">free to use, change and share</text>
+    <text x="52" y="182" class="mrz" font-size="21" fill="#2d6606">FREE TO USE, CHANGE AND SHARE<tspan fill-opacity="0.5"> &lt;&lt;</tspan></text>
     <text x="52" y="218" class="sans" font-size="15.5" fill="#233730">Agent Customs is open source under the Apache License 2.0.</text>
     <text x="52" y="240" class="sans" font-size="15.5" fill="#233730">The plain-words summary is on the right; the legal text is below.</text>
       <rect x="52" y="270" width="101" height="32" rx="8" fill="#0c1d18" fill-opacity="0.08" stroke="#0c1d18" stroke-opacity="0.22"/>

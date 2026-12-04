@@ -42,8 +42,13 @@ const screen = async (name) => {
   await b.capture(path.join(OUT, `${name}.jpg`), JPEG);
   console.log(`  ${name}.jpg`);
 };
+/** Wait until no finite animation inside the element is still running, so the shot shows the finished state. */
+const settle = (selector) => b.waitFor(`(() => { const root = document.querySelector(${JSON.stringify(selector)});
+  return document.getAnimations().every((a) => { const t = a.effect?.target;
+    return !t || !root.contains(t) || a.playState !== "running" || a.effect.getTiming().iterations === Infinity; }); })()`, 10000);
 /** Save one element, up to maxHeight CSS pixels of it, with pad pixels of page around it. */
 const element = async (name, selector, maxHeight = 1600, pad = 0) => {
+  await settle(selector);
   const box = await b.evaluate(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();
     return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, page: document.documentElement.clientWidth }; })()`);
   const x = Math.max(0, box.x - pad);

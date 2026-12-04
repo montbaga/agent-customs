@@ -15,7 +15,7 @@
     </mask>
     <style>
       .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+      .mrz { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; font-weight: 600; letter-spacing: .04em; }
       .mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
       @keyframes pingDot {
         0%, 100% { opacity: 1; transform: scale(1); }
@@ -53,7 +53,7 @@
     <text x="76" y="52" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#c8f03c">DIRECT LINE · SAY HELLO ONCE</text>
 
     <text x="44" y="102" class="sans" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#0c1d18">Building with AI agents? Let's talk.</text>
-    <text x="44" y="138" class="serif" font-size="23" fill="#3d6b0a">security reviews · collaborations · product feedback · roles</text>
+    <text x="44" y="138" class="mrz" font-size="18" fill="#2d6606">SECURITY REVIEWS · COLLABORATIONS · PRODUCT FEEDBACK · ROLES<tspan fill-opacity="0.5"> &lt;&lt;</tspan></text>
 
     <text x="44" y="176" class="sans" font-size="15" fill="#233730">Integrating Agent Customs outside Cognizant's kit, testing a tricky</text>
     <text x="44" y="197" class="sans" font-size="15" fill="#233730">attack prompt, or exploring new ideas? Drop a message — I reply personally.</text>
