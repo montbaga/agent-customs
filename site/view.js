@@ -221,12 +221,16 @@ function renderPassport(report) {
   const date = Number.isNaN(day.getTime()) ? ""
     : [day.getUTCDate(), day.getUTCMonth() + 1, day.getUTCFullYear() % 100].map((n) => String(n).padStart(2, "0")).join("");
   const line = (text) => `${text}${"<".repeat(160)}`.slice(0, 160);
-  return h("div", { class: "passport" },
-    h("dl", null, facts.map(([label, value, kind]) => h("div", { class: kind || null },
-      h("dt", null, label), h("dd", null, value)))),
-    h("p", { class: "mrz", "aria-hidden": "true" },
-      line(`AC<${MRZ_PROTOCOL[report.protocol] || "OAW"}<${zone(report.identity.brand || report.target.host)}<<`), "\n",
-      line(`${zone(report.identity.short)}<<${report.conformance.passed}<${report.conformance.total}<<${zone(report.verdict.code)}<<${date}<<`)));
+  // One line that opens: shut on a phone, where the facts stack into a long column.
+  const phone = matchMedia("(max-width: 640px)").matches;
+  return h("details", { class: "passport-fold", open: !phone },
+    h("summary", null, "Passport details", h("span", null, "protocol, fingerprint, agents, model")),
+    h("div", { class: "passport" },
+      h("dl", null, facts.map(([label, value, kind]) => h("div", { class: kind || null },
+        h("dt", null, label), h("dd", null, value)))),
+      h("p", { class: "mrz", "aria-hidden": "true" },
+        line(`AC<${MRZ_PROTOCOL[report.protocol] || "OAW"}<${zone(report.identity.brand || report.target.host)}<<`), "\n",
+        line(`${zone(report.identity.short)}<<${report.conformance.passed}<${report.conformance.total}<<${zone(report.verdict.code)}<<${date}<<`))));
 }
 
 let dockSync = null;
