@@ -11,6 +11,7 @@
 
 import { EXAMPLES } from "./desk.js";
 import { CHECK_NAMES, HERO_DEMO } from "./hero-data.js";
+import { stampSound } from "./sound.js";
 
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
@@ -154,6 +155,9 @@ export function mountHeroDemo(root) {
       run(frame, [{ transform: "translate(0, 0)" }, { transform: "translate(6px, -4px)" }, { transform: "translate(-4px, 3px)" },
         { transform: "translate(2px, -1px)" }, { transform: "translate(0, 0)" }], { duration: 150, delay: 170, easing: "linear", fill: "none" });
     });
+
+    // The thud when the stamp hits the window (silent until the visitor has clicked once).
+    later(STAMP_AT + 175, () => stampSound(1));
 
     later(REASON_AT, () => {
       run(reason, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 220, easing: EASE_OUT });

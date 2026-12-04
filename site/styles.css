@@ -996,10 +996,16 @@ button.rescan::before { content: ""; width: 18px; height: 2px; border-radius: 2p
   .primary:hover:not(:disabled)::after { transform: translateX(120%); transition: transform 700ms var(--ease-out); }
 }
 
-/* Approving a version: an inked stamp lands on the button. */
-.approve-stamp { position: absolute; z-index: 60; pointer-events: none; padding: 6px 12px; border-radius: 9px; rotate: -6deg;
-  border: 3px double var(--ok); color: var(--ok); background: color-mix(in oklab, var(--ok) 9%, var(--c1));
-  font: 700 15px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; filter: url(#ink-soft); }
+/* Stamp sounds: a speaker button at the bottom left, the same disc as the pause button (sound.js). */
+.sound-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 50; width: 32px; height: 32px; min-height: 0; padding: 0; border-radius: 50%;
+  background: var(--c2); color: var(--c1); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .6); }
+.sound-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sound-toggle[aria-pressed="false"] { opacity: .7; }
+/* On a phone the report's action bar docks at the bottom: the button moves up above it while it shows. */
+@media (max-width: 640px) {
+  .sound-toggle { transition: bottom 200ms var(--ease-out); }
+  body:has(#report-section:not([hidden]) .report-dock:not([hidden])) .sound-toggle { bottom: 84px; }
+}
 
 /* A copy confirmation is inked like a small stamp. */
 .toast.toast-stamp { display: inline-block; width: fit-content; max-width: 100%; justify-self: start; align-self: flex-start; padding: 3px 9px; border-radius: 8px;
