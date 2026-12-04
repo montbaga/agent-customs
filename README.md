@@ -501,6 +501,20 @@ node bin/agent-customs.mjs check site/samples/mcp-poisoned --sarif
 node bin/agent-customs.mjs verify site/receipts/agent-customs-range.github.io/sunny_bakery/sunny_bakery.json --live
 ```
 
+### Check many at once
+
+`check` inspects every address you give it in one run, so a reviewer or a nightly job can cover a long list without pasting anything into the desk.
+
+```sh
+# Several networks at once: web addresses, saved folders, or a mix
+npx -y agent-customs check https://sunny.example/.well-known/agent.json https://shady.example/mcp.json ./saved-network
+
+# A list of addresses, one per line in a file
+npx -y agent-customs check $(cat urls.txt)
+```
+
+Each address prints one line: its stamp, the checks it passed and its fingerprint. Add `--json` for one machine-readable result per address. The run already exits non-zero if any address is denied or held, so a CI step or cron job fails on a bad one; add `--strict` to also fail on *Cleared with conditions*, or `--allow-hold` to let held addresses through.
+
 ### Use it as an MCP server
 
 <picture>
