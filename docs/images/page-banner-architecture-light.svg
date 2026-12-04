@@ -18,7 +18,7 @@
     <clipPath id="clip"><rect x="4" y="4" width="1192" height="352" rx="20"/></clipPath>
     <style>
       .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+      .mrz { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; font-weight: 600; letter-spacing: .04em; }
       .mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
       @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
@@ -38,7 +38,7 @@
       <rect x="10" y="10" width="14" height="12" rx="2.5" fill="none" stroke="#c8f03c" stroke-width="2.4"/><rect x="30" y="10" width="14" height="12" rx="2.5" fill="none" stroke="#c8f03c" stroke-width="2.4"/><rect x="20" y="32" width="14" height="12" rx="2.5" fill="none" stroke="#c8f03c" stroke-width="2.4"/><path d="M17 22v5h20v-5M27 27v5" fill="none" stroke="#c8f03c" stroke-width="2.2"/>
     </g>
     <text x="122" y="134" class="sans" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#0c1d18">How it works</text>
-    <text x="52" y="182" class="serif" font-size="27" fill="#3d6b0a">one inspection, then a guard that stays on</text>
+    <text x="52" y="182" class="mrz" font-size="21" fill="#2d6606">ONE INSPECTION, THEN A GUARD THAT STAYS ON<tspan fill-opacity="0.5"> &lt;&lt;</tspan></text>
     <text x="52" y="218" class="sans" font-size="15.5" fill="#233730">What happens to another website's AI before it runs in your</text>
     <text x="52" y="240" class="sans" font-size="15.5" fill="#233730">browser, and what keeps watching while it runs.</text>
       <rect x="52" y="270" width="94" height="32" rx="8" fill="#0c1d18" fill-opacity="0.08" stroke="#0c1d18" stroke-opacity="0.22"/>

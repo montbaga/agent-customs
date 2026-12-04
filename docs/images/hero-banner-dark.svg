@@ -35,7 +35,7 @@
     </clipPath>
     <style>
       .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+      .mrz { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; font-weight: 600; letter-spacing: .04em; }
       .mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
       @keyframes pulseDot {
         0%, 100% { opacity: 1; transform: scale(1); }
@@ -116,7 +116,7 @@
     </g>
 
     <text x="122" y="144" class="sans" font-size="52" font-weight="700" letter-spacing="-1.6" fill="#ece4d3">Agent Customs</text>
-    <text x="52" y="196" class="serif" font-size="34" fill="#c8f03c">border control for AI agents</text>
+    <text x="52" y="196" class="mrz" font-size="27" fill="#c8f03c">BORDER CONTROL FOR AI AGENTS<tspan fill-opacity="0.5"> &lt;&lt;</tspan></text>
 
     <text x="52" y="246" class="sans" font-size="17" fill="#d3cbb9">Inspects another site's AI assistant in your browser before</text>
     <text x="52" y="271" class="sans" font-size="17" fill="#d3cbb9">it ever touches your conversation, your actions, or your API key.</text>
