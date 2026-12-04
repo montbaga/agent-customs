@@ -16,6 +16,10 @@
 :root[data-palette="terracotta"] { --c1: #0f1012; --c2: #f0eee9; --c3: #e2673d; --on-c3: #0f1012; --c3-ink: #b5461f; }
 :root[data-palette="navy"] { --c1: #0a1430; --c2: #eef0f2; --c3: #ff6f59; --on-c3: #0a1430; --c3-ink: #bf3a26; }
 :root[data-palette="espresso"] { --c1: #1b1310; --c2: #f3ece2; --c3: #3a54f0; --on-c3: #ffffff; --c3-ink: #3a54f0; }
+:root { --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E"); --print-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.09'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.045'/%3E%3C/svg%3E"); --print-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 23'%3E%3Cpath d='M0 11.5 Q11.5 3 23 11.5 T46 11.5' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.07'/%3E%3Cpath d='M0 17 Q11.5 8.5 23 17 T46 17' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.035'/%3E%3C/svg%3E"); --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23c8f03c' stroke-width='1.5' opacity='.7'/%3E%3Ccircle cx='20' cy='20' r='13.5' fill='none' stroke='%23c8f03c' stroke-width='1' stroke-dasharray='2 2' opacity='.55'/%3E%3Cpath d='M14 20.5l4 4 8-9' fill='none' stroke='%23c8f03c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='.8'/%3E%3C/svg%3E"); --emph-light: #2d6606; }
+:root[data-palette="terracotta"] { --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23e2673d' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23e2673d' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E"); --print-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23e2673d' stroke-width='1' opacity='0.09'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23e2673d' stroke-width='1' opacity='0.045'/%3E%3C/svg%3E"); --print-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 23'%3E%3Cpath d='M0 11.5 Q11.5 3 23 11.5 T46 11.5' fill='none' stroke='%23e2673d' stroke-width='1' opacity='0.07'/%3E%3Cpath d='M0 17 Q11.5 8.5 23 17 T46 17' fill='none' stroke='%23e2673d' stroke-width='1' opacity='0.035'/%3E%3C/svg%3E"); --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23e2673d' stroke-width='1.5' opacity='.7'/%3E%3Ccircle cx='20' cy='20' r='13.5' fill='none' stroke='%23e2673d' stroke-width='1' stroke-dasharray='2 2' opacity='.55'/%3E%3Cpath d='M14 20.5l4 4 8-9' fill='none' stroke='%23e2673d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='.8'/%3E%3C/svg%3E"); --emph-light: var(--c3-ink); }
+:root[data-palette="navy"] { --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23ff6f59' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23ff6f59' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E"); --print-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23ff6f59' stroke-width='1' opacity='0.09'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23ff6f59' stroke-width='1' opacity='0.045'/%3E%3C/svg%3E"); --print-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 23'%3E%3Cpath d='M0 11.5 Q11.5 3 23 11.5 T46 11.5' fill='none' stroke='%23ff6f59' stroke-width='1' opacity='0.07'/%3E%3Cpath d='M0 17 Q11.5 8.5 23 17 T46 17' fill='none' stroke='%23ff6f59' stroke-width='1' opacity='0.035'/%3E%3C/svg%3E"); --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23ff6f59' stroke-width='1.5' opacity='.7'/%3E%3Ccircle cx='20' cy='20' r='13.5' fill='none' stroke='%23ff6f59' stroke-width='1' stroke-dasharray='2 2' opacity='.55'/%3E%3Cpath d='M14 20.5l4 4 8-9' fill='none' stroke='%23ff6f59' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='.8'/%3E%3C/svg%3E"); --emph-light: var(--c3-ink); }
+:root[data-palette="espresso"] { --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%233a54f0' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%233a54f0' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E"); --print-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%233a54f0' stroke-width='1' opacity='0.09'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%233a54f0' stroke-width='1' opacity='0.045'/%3E%3C/svg%3E"); --print-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 23'%3E%3Cpath d='M0 11.5 Q11.5 3 23 11.5 T46 11.5' fill='none' stroke='%233a54f0' stroke-width='1' opacity='0.07'/%3E%3Cpath d='M0 17 Q11.5 8.5 23 17 T46 17' fill='none' stroke='%233a54f0' stroke-width='1' opacity='0.035'/%3E%3C/svg%3E"); --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%233a54f0' stroke-width='1.5' opacity='.7'/%3E%3Ccircle cx='20' cy='20' r='13.5' fill='none' stroke='%233a54f0' stroke-width='1' stroke-dasharray='2 2' opacity='.55'/%3E%3Cpath d='M14 20.5l4 4 8-9' fill='none' stroke='%233a54f0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='.8'/%3E%3C/svg%3E"); --emph-light: var(--c3-ink); }
 
 :root {
   color-scheme: dark;
@@ -68,7 +72,7 @@ body { margin: 0; color: var(--ink); background: var(--c1); font: 400 16px/1.625
 h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 500; text-wrap: balance; }
 h1 em, h2 em, h3 em, .close-line em { font-family: var(--mono); font-style: normal; text-transform: uppercase; color: var(--accent); font-weight: 560; letter-spacing: .04em; font-size: .82em; }
 h1 em::after, h2 em::after, h3 em::after, .close-line em::after { content: " <<"; opacity: .5; }
-.on-light h1 em, .on-light h2 em, .on-light h3 em, .on-light .close-line em { color: #2d6606; font-weight: 700; }
+.on-light h1 em, .on-light h2 em, .on-light h3 em, .on-light .close-line em { color: var(--emph-light); font-weight: 700; }
 .on-light h1 em::after, .on-light h2 em::after, .on-light h3 em::after, .on-light .close-line em::after { opacity: .6; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--ink); }
@@ -181,10 +185,10 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
 .hero h1 em { display: inline; }
 .lead { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
 .inspect-form { position: relative; padding: 6px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--c3) 42%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: border-color 140ms ease, box-shadow 140ms ease;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E") repeat, color-mix(in oklab, var(--c1) 92%, transparent);
+  background: var(--print) repeat, color-mix(in oklab, var(--c1) 92%, transparent);
   background-size: 44px 22px, auto;
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 24%, transparent), 0 22px 52px -26px rgba(0,0,0,.62), 0 0 62px -18px color-mix(in oklab, var(--c3) 26%, transparent); }
-.inspect-form::before { content: "AGENT CUSTOMS \00B7 INSPECTION"; display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: color-mix(in oklab, var(--c3) 60%, var(--c1)); padding: 7px 12px 8px; margin-bottom: 4px; border-bottom: 1px solid color-mix(in oklab, var(--c3) 16%, transparent); }
+.inspect-form::before { content: "AGENT CUSTOMS \00B7  INSPECTION"; display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: color-mix(in oklab, var(--c3) 60%, var(--c1)); padding: 7px 12px 8px; margin-bottom: 4px; border-bottom: 1px solid color-mix(in oklab, var(--c3) 16%, transparent); }
 .inspect-form:focus-within { border-color: var(--c3); box-shadow: 0 0 0 3px color-mix(in oklab, var(--c3) 24%, transparent), 0 22px 52px -26px rgba(0,0,0,.62), 0 0 72px -16px color-mix(in oklab, var(--c3) 34%, transparent); }
 .inspect-row { display: flex; gap: 6px; }
 .inspect-row input { border: 0; background: transparent; }
@@ -243,7 +247,7 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
 
 /* The replay window */
 .demo-frame { overflow: hidden; border-radius: 22px; background: color-mix(in oklab, var(--c1) 82%, transparent); }
-#hero-demo .demo-frame { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 23'%3E%3Cpath d='M0 11.5 Q11.5 3 23 11.5 T46 11.5' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.07'/%3E%3Cpath d='M0 17 Q11.5 8.5 23 17 T46 17' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.035'/%3E%3C/svg%3E") repeat, color-mix(in oklab, var(--c1) 82%, transparent); background-size: 46px 23px, auto; }
+#hero-demo .demo-frame { background: var(--print-faint) repeat, color-mix(in oklab, var(--c1) 82%, transparent); background-size: 46px 23px, auto; }
 .demo-bar { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--line); position: relative; z-index: 3; }
 .bar-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .demo-url { flex: 1; min-width: 0; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -439,8 +443,9 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
   .ai-line-action:hover { background: color-mix(in oklab, var(--tint) 7%, transparent); border-color: color-mix(in oklab, var(--tint) 32%, transparent); }
 }
 /* The passport facts fold into one line, "Passport details", that opens. */
-.passport-fold { margin: 0 26px 22px; border-radius: 14px; border: 1px solid var(--line-2);
-  background: linear-gradient(135deg, color-mix(in oklab, var(--c2) 5%, transparent), color-mix(in oklab, var(--c2) 1%, transparent)); }
+.passport-fold { margin: 0 26px 22px; overflow: hidden; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--c3) 36%, transparent);
+  background: var(--print-soft) 0 0 / 44px 22px repeat, linear-gradient(135deg, color-mix(in oklab, var(--c2) 5%, transparent), color-mix(in oklab, var(--c2) 1%, transparent));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 16%, transparent), 0 0 56px -22px color-mix(in oklab, var(--c3) 22%, transparent); }
 .passport-fold > summary { display: flex; align-items: center; gap: 10px; padding: 13px 18px; cursor: pointer; list-style: none; font-size: 14px; color: var(--ink); }
 .passport-fold > summary::-webkit-details-marker { display: none; }
 .passport-fold > summary span { color: var(--muted); }
@@ -453,8 +458,8 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
 .passport dt { margin-bottom: 6px; font: 500 13px/1.2 var(--sans); color: var(--muted); }
 .passport dd { margin: 0; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .passport .is-mono dd { font: 500 14px/1.45 var(--mono); }
-.mrz { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line-2); font: 400 12.5px/1.55 var(--mono); letter-spacing: .2em; white-space: pre; overflow: hidden;
-  color: color-mix(in oklab, var(--faint) 80%, transparent); }
+.mrz { margin: 14px -18px -12px; padding: 12px 18px 13px; border-top: 1px solid color-mix(in oklab, var(--c3) 18%, transparent); background: color-mix(in oklab, var(--c2) 6%, var(--c1));
+  font: 400 12.5px/1.55 var(--mono); letter-spacing: .24em; white-space: pre; overflow: hidden; color: color-mix(in oklab, var(--c3) 72%, var(--c2)); }
 .lights { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .light { display: grid; align-content: start; gap: 6px; padding: 14px 18px; border-right: 1px solid var(--line); min-width: 0; }
 .light:last-child { border-right: 0; }
@@ -524,8 +529,9 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 .conditions li::marker { color: var(--c3); }
 .trifecta-alert h3 { color: var(--warn); }
 .trifecta-path { margin-top: 8px; padding: 8px 10px; border-radius: 8px; font: 500 13px/1.45 var(--mono); color: var(--warn); background: color-mix(in oklab, var(--warn) 10%, transparent); border: 1px solid color-mix(in oklab, var(--warn) 38%, transparent); overflow-wrap: anywhere; }
-.verify-drop { border: 1.5px dashed var(--line-2); border-radius: 16px; padding: 24px 20px; text-align: center; background: color-mix(in oklab, var(--well) 32%, transparent); transition: border-color 140ms ease, background-color 140ms ease; cursor: pointer; }
-.verify-drop:hover, .verify-drop:focus-visible, .verify-drop.drag { border-color: var(--c3); background: color-mix(in oklab, var(--c3) 7%, var(--well)); outline: none; }
+.verify-drop { border: 1.5px dashed color-mix(in oklab, var(--c3) 52%, transparent); border-radius: 16px; padding: 24px 20px; text-align: center; background: var(--print) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--well) 32%, transparent); box-shadow: 0 0 56px -22px color-mix(in oklab, var(--c3) 24%, transparent); transition: border-color 140ms ease, background-color 140ms ease; cursor: pointer; }
+.verify-drop:hover, .verify-drop:focus-visible, .verify-drop.drag { border-color: var(--c3); background-color: color-mix(in oklab, var(--c3) 7%, var(--well)); outline: none; }
+.verify-drop::before { content: "AGENT CUSTOMS \00B7  STAMP CONTROL"; display: block; margin: -6px 0 16px; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--c3) 60%, var(--c1)); }
 .verify-drop-title { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
 .verify-drop-sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 .verify-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -545,7 +551,10 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 .arena-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .arena-card { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: color-mix(in oklab, var(--tone, var(--surface)) 6%, var(--well)); border-color: color-mix(in oklab, var(--tone, var(--line)) 36%, transparent); display: grid; gap: 12px; align-content: start; min-width: 0; }
 .arena-card.bad { --tone: var(--bad); }
-.arena-card.ok { --tone: var(--ok); }
+.arena-card.ok { --tone: var(--ok);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%238fd1a6' stroke-width='1' opacity='0.12'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%238fd1a6' stroke-width='1' opacity='0.06'/%3E%3C/svg%3E") 0 0 / 44px 22px repeat, color-mix(in oklab, var(--tone) 6%, var(--well));
+  box-shadow: 0 0 64px -24px color-mix(in oklab, var(--ok) 30%, transparent); }
+.arena-card.ok::before { content: "AGENT CUSTOMS \00B7  ENTRY CARD"; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--ok) 70%, var(--c1)); }
 .arena-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .arena-card-head h4 { margin: 0; font-size: 16px; }
 .arena-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -628,8 +637,10 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 .rules { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0 6px; list-style: none; }
 .rules li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; font-size: 14px; color: var(--muted); border: 1px solid var(--line-2); }
 .rules svg { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--faint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pins { list-style: none; margin: 0; padding: 0 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; }
-.pin { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 18px; border-radius: 16px; border: 1px solid var(--line-2); background: color-mix(in oklab, var(--well) 40%, transparent); }
+.pins { counter-reset: visa; list-style: none; margin: 0; padding: 0 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; }
+.pin { position: relative; counter-increment: visa; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 18px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--c3) 30%, transparent);
+  background: var(--print-soft) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--well) 40%, transparent); box-shadow: 0 0 52px -24px color-mix(in oklab, var(--c3) 22%, transparent); }
+.pin::after { content: "VISA \00B7  " counter(visa, decimal-leading-zero); position: absolute; top: 16px; right: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--c3) 55%, var(--c1)); }
 .pin-stamp { position: relative; width: 78px; height: 78px; display: grid; place-content: center; text-align: center; border-radius: 50%; border: 2px solid var(--ok); color: var(--ok);
   font: 700 9px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; rotate: -9deg; }
 .pin-stamp::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed currentColor; opacity: .6; }
@@ -639,12 +650,15 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 .pins .pmeta { font: 400 13px/1.45 var(--mono); color: var(--muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .pins .pin-url { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .pins .pactions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.pins li.none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 10px; padding: 36px 20px; text-align: center; border-radius: 16px; border: 1px dashed var(--line-2); }
+.pins li.none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 10px; padding: 36px 20px; text-align: center; border-radius: 16px; border: 1px dashed color-mix(in oklab, var(--c3) 34%, transparent); background: var(--print-soft) 0 0 / 44px 22px repeat; }
+.pins li.none::before { content: "AGENT CUSTOMS \00B7  STAMP BOOK"; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--c3) 60%, var(--c1)); }
 .pins li.none p { max-width: 46ch; font-size: 14px; color: var(--muted); }
 .pins li.none strong { font-size: 16px; font-weight: 500; }
 .pin-ghost { display: grid; place-content: center; width: 86px; height: 86px; margin-bottom: 4px; border-radius: 50%; border: 2px dashed var(--faint); color: var(--faint);
   font: 700 10px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; rotate: -9deg; }
-.compare-form { padding: 0 6px; }
+.compare-form { padding: 6px 12px 12px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--c3) 40%, transparent); background: var(--print) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--c1) 92%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 22%, transparent), 0 0 58px -20px color-mix(in oklab, var(--c3) 24%, transparent); }
+.compare-form::before { content: "AGENT CUSTOMS \00B7  COMPARE"; display: block; padding: 7px 0 8px; margin-bottom: 12px; border-bottom: 1px solid color-mix(in oklab, var(--c3) 16%, transparent); font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--c3) 60%, var(--c1)); }
 .compare-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
 .compare-fields input { font-size: 14px; }
 .compare-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -663,11 +677,17 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 /* The officer's model picker: choose a model, create a key, paste it and start. */
 .officer-desk { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "chat model" "chat log"; grid-template-rows: auto 1fr; gap: 16px 18px; align-items: start; padding: 0 6px; }
 .officer-desk:has(#mp-body:not([hidden])) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "model" "chat" "log"; grid-template-rows: none; }
-.officer-desk > .model-picker { grid-area: model; margin: 0; }
+.officer-desk > .model-picker { grid-area: model; margin: 0; position: relative; overflow: hidden; border-color: color-mix(in oklab, var(--c3) 32%, transparent);
+  background: var(--print-soft) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--c2) 3%, transparent); box-shadow: 0 0 52px -24px color-mix(in oklab, var(--c3) 20%, transparent); }
+.officer-desk > .model-picker::before { content: "AGENT CUSTOMS \00B7  OFFICER ID"; display: block; margin: -18px -20px 16px; padding: 10px 20px 9px; background: color-mix(in oklab, var(--c3) 10%, var(--c1)); border-bottom: 1px solid color-mix(in oklab, var(--c3) 22%, transparent); font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--c3) 72%, var(--c1)); }
+.officer-desk > .model-picker::after { content: ""; position: absolute; top: 46px; right: 16px; width: 36px; height: 36px; rotate: -12deg; pointer-events: none; background: var(--seal) no-repeat center / contain; }
+.officer-desk > .model-picker .mp-head { padding-right: 46px; }
 .officer-chat { grid-area: chat; min-width: 0; }
 #agent-app .assistant-panels { margin-top: 0; }
 .officer-desk > .border .muted-note { display: block; margin: 4px 0 0; }
-.officer-desk > .border { grid-area: log; margin: 0; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: 18px; background: color-mix(in oklab, var(--well) 40%, transparent); }
+.officer-desk > .border { grid-area: log; margin: 0; padding: 16px 18px; position: relative; overflow: hidden; border: 1px solid color-mix(in oklab, var(--c3) 30%, transparent); border-radius: 18px;
+  background: var(--print-soft) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--well) 40%, transparent); box-shadow: 0 0 52px -24px color-mix(in oklab, var(--c3) 20%, transparent); }
+.officer-desk > .border::before { content: "AGENT CUSTOMS \00B7  LOG BOOK"; display: block; margin: -16px -18px 14px; padding: 10px 18px 9px; background: color-mix(in oklab, var(--c3) 10%, var(--c1)); border-bottom: 1px solid color-mix(in oklab, var(--c3) 22%, transparent); font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: color-mix(in oklab, var(--c3) 72%, var(--c1)); }
 .officer-ask { display: grid; gap: 8px; margin-top: 14px; }
 .officer-ask-title { margin: 0; font-size: 13px; color: var(--faint); }
 .officer-ask-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -808,7 +828,8 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 .install-steps p { padding-top: 4px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
 .install-steps strong { font-weight: 500; color: var(--ink); }
 .guard-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
-.code-card { container-type: inline-size; grid-column: 7 / span 6; overflow: hidden; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.code-card { container-type: inline-size; grid-column: 7 / span 6; overflow: hidden; border-radius: 20px; background: var(--surface); border: 1px solid color-mix(in oklab, var(--c3) 38%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 20%, transparent), 0 24px 56px -28px rgba(0, 0, 0, .6), 0 0 64px -20px color-mix(in oklab, var(--c3) 22%, transparent); }
 .code-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; font: 400 13px/1 var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); }
 .code-tabs { display: flex; gap: 4px 2px; }
 .code-tab { flex: none; min-height: 28px; padding: 0 8px; border-radius: 999px; font: 500 13px/1 var(--mono); color: var(--muted); border-color: transparent; background: transparent; }
@@ -825,7 +846,7 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 /* Long lines (the one-line install's address) wrap, so the whole line can be read. */
 .code-card .ln { display: block; padding-left: 4ch; text-indent: -4ch; white-space: pre-wrap; word-break: break-all; }
 .code-card .ln:empty::after { content: "\a0"; }
-.code-card pre { margin: 0; padding: 26px 24px; white-space: normal; font-size: 14.5px; line-height: 1.85; color: var(--ink-2); }
+.code-card pre { margin: 0; padding: 26px 24px; white-space: normal; font-size: 14.5px; line-height: 1.85; color: var(--ink-2); background: var(--print-faint) 0 0 / 46px 23px repeat; }
 .code-card .k { color: var(--c3); } .code-card .s { color: var(--c2); } .code-card .f { color: var(--c2); font-weight: 500; }
 .code-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 24px; border-top: 1px solid var(--line); font: 400 12.5px/1.4 var(--mono); color: var(--muted); }
 .code-foot p { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
