@@ -1,12 +1,10 @@
 // effects.js: the page's motion layers, no dependencies.
 //  - Palette: three colours (60-30-10), forest by default; chosen in the footer or with ?palette=, remembered.
 //  - Liquid glass: real refraction where SVG backdrop filters work (Chromium).
-//  - The hero background (scene-gl.js), with its pause button.
 //  - The replay (hero-demo.js): load once, and again on a click.
 //  - The diagram: one pulse loop that runs on screen, restarts on hover, and pauses.
 // The scan light, stamps and printing elsewhere on the page are in motion.js.
 
-import { startHeroGround } from "./scene-gl.js";
 import { mountHeroDemo } from "./hero-demo.js";
 
 const root = document.documentElement;
@@ -36,16 +34,6 @@ document.querySelector(".palette-picker")?.addEventListener("click", (event) => 
   if (button.getAttribute("aria-pressed") !== "true" && document.startViewTransition && !reduced()) document.startViewTransition(change);
   else change();
 });
-
-// ---- Hero background ------------------------------------------------------------------
-const canvas = document.getElementById("hero-gl");
-if (canvas) {
-  try {
-    startHeroGround(canvas, { toggle: document.getElementById("motion-toggle") });
-  } catch (error) {
-    console.warn("Hero ground skipped:", error.message);
-  }
-}
 
 // ---- Replay: load once, while the hero enters ---------------------------------------------
 const demoRoot = document.getElementById("hero-demo");
