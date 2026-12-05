@@ -181,26 +181,126 @@ fixtures.push(rug);
 
 const CORS_FILES = ["agent-manifest.json", "links.json"];
 
-function page(title, body) {
+const DESK = "https://montbaga.github.io/agent-customs/";
+const FONTS = ["Geist-Variable.ttf", "GeistMono-Variable.ttf", "OFL-Geist.txt", "OFL-GeistMono.txt"];
+const PRINT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 3 22 11 T44 11' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.09'/%3E%3Cpath d='M0 16 Q11 8 22 16 T44 16' fill='none' stroke='%23c8f03c' stroke-width='1' opacity='0.045'/%3E%3C/svg%3E")`;
+const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4" fill="none" stroke="#c8f03c" stroke-width="2.4"/><path d="M11 16.5l3.5 3.5 7-8" fill="none" stroke="#c8f03c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const mrzWord = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]+/g, "<").replace(/^<+|<+$/g, "");
+const mrz = (...lines) => `<div class="mrz" aria-hidden="true">${lines.map((l) => escapeHtml(`${l}${"<".repeat(64)}`.slice(0, 64))).join("\n")}</div>`;
+const field = (label, value) => `<div class="field"><p class="field-label">${label}</p><code>${escapeHtml(value)}</code></div>`;
+const inspectLink = (url) => `<p class="actions"><a class="button" href="${escapeHtml(`${DESK}?inspect=${encodeURIComponent(url)}`)}">Inspect it at the desk</a></p>`;
+
+/** Split a lesson into its kind ("Honest control"), the description and the expected verdict. */
+function lessonParts(lesson) {
+  const [, kind = "", about = lesson, verdict = ""] = lesson.match(/^(.*?)\.\s+(.*?)\s*Expected: ([^.]+)\.$/s) || [];
+  const tone = /clear/i.test(verdict) ? "ok" : /denied/i.test(verdict) ? "bad" : "warn";
+  return { kind, about, verdict, tone };
+}
+
+function doc({ band, heading, lead, extra = "", stamp = "", lines }) {
+  return `<header class="doc">
+<p class="band">${band}</p>
+<h1>${heading}</h1>
+<div class="rule" aria-hidden="true"></div>
+<p class="lead">${lead}</p>
+${extra}
+${stamp}
+${mrz(...lines)}
+</header>`;
+}
+
+const CSS = `  @font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root { color-scheme: dark; --c1: #0c1d18; --c2: #ece4d3; --c3: #c8f03c; --ok: #8fd1a6; --warn: #f0a35e; --bad: #f2665a;
+    --muted: color-mix(in oklab, var(--c2) 66%, var(--c1)); --line: color-mix(in oklab, var(--c3) 20%, transparent);
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; --print: ${PRINT}; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--c1); color: var(--c2); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--c3); text-underline-offset: 3px; }
+  code { font: 500 13.5px/1.5 var(--mono); word-break: break-all; }
+  .top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 5vw, 44px);
+    border-bottom: 1px solid color-mix(in oklab, var(--c3) 26%, transparent); background: var(--print) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--c1) 90%, transparent);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--c2); font-weight: 600; text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  .brand::after { content: "TEST RANGE" / ""; margin-left: 2px; padding-left: 12px; border-left: 1px solid color-mix(in oklab, var(--c3) 30%, transparent);
+    font: 500 10px var(--mono); letter-spacing: .2em; color: color-mix(in oklab, var(--c3) 62%, var(--c1)); }
+  .top-link { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .top-link:hover { color: var(--c2); }
+  main { max-width: 760px; margin: 0 auto; padding: clamp(40px, 7vw, 80px) 16px 48px; }
+  .doc { position: relative; overflow: hidden; padding: 0 32px; border-radius: 20px; border: 1px solid color-mix(in oklab, var(--c3) 32%, transparent);
+    background: var(--print) 0 0 / 44px 22px repeat, color-mix(in oklab, var(--c1) 92%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 16%, transparent), 0 0 64px -26px color-mix(in oklab, var(--c3) 22%, transparent); }
+  .band { margin: 0 -32px; padding: 12px 32px 11px; background: color-mix(in oklab, var(--c3) 10%, var(--c1)); border-bottom: 1px solid color-mix(in oklab, var(--c3) 22%, transparent);
+    font: 500 10.5px/1.4 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: color-mix(in oklab, var(--c3) 72%, var(--c1)); }
+  h1 { margin: 30px 0 0; font-weight: 520; font-size: clamp(34px, 7vw, 54px); line-height: 1.06; letter-spacing: -.03em; }
+  h1 em { white-space: nowrap; font-family: var(--mono); font-style: normal; font-weight: 560; font-size: .82em; letter-spacing: .04em; text-transform: uppercase; color: var(--c3); }
+  h1 em::after { content: " <<" / ""; opacity: .5; }
+  .rule { width: 76px; height: 2px; margin: 22px 0 0; background: var(--c3); }
+  .lead { margin: 20px 0 0; font-size: 18px; color: color-mix(in oklab, var(--c2) 86%, var(--c1)); }
+  .field { margin: 22px 0 0; }
+  .field-label { margin: 0 0 6px; font: 500 10.5px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: color-mix(in oklab, var(--c3) 62%, var(--c1)); }
+  .actions { margin: 24px 0 28px; }
+  .doc > .lead:last-of-type { margin-bottom: 30px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--c3); color: var(--c1); font-weight: 500; text-decoration: none; }
+  .mrz { margin: 0 -32px; padding: 12px 32px 13px; border-top: 1px solid color-mix(in oklab, var(--c3) 18%, transparent); background: color-mix(in oklab, var(--c2) 6%, var(--c1));
+    font: 400 12px/1.6 var(--mono); letter-spacing: .24em; white-space: pre; overflow: hidden; color: color-mix(in oklab, var(--c3) 72%, var(--c2)); }
+  .stamp { --tone: var(--c3); display: inline-block; padding: 7px 11px 6px; border: 2px solid color-mix(in oklab, var(--tone) 80%, transparent);
+    outline: 1px solid color-mix(in oklab, var(--tone) 38%, transparent); outline-offset: 3px; border-radius: 8px; rotate: -7deg;
+    font: 700 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--tone); }
+  .tone-ok { --tone: var(--ok); }
+  .tone-bad { --tone: var(--bad); }
+  .tone-warn { --tone: var(--warn); }
+  .doc > .stamp { position: absolute; right: 30px; bottom: 90px; }
+  .queue { margin: 52px 0 10px; font: 500 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: color-mix(in oklab, var(--c3) 62%, var(--c1)); }
+  .manifest { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--line); }
+  .entry { display: grid; grid-template-columns: 3.4ch minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+  .entry .no { padding-top: 4px; font: 500 11px var(--mono); letter-spacing: .06em; color: color-mix(in oklab, var(--c3) 55%, var(--c1)); }
+  .entry h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .entry h3 a { color: var(--c2); text-decoration: none; }
+  .entry h3 a:hover { text-decoration: underline; }
+  .entry .kind { margin: 2px 0 0; font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .entry .about { margin: 8px 0 0; font-size: 15px; color: color-mix(in oklab, var(--c2) 80%, var(--c1)); }
+  .entry code { display: block; margin-top: 8px; color: var(--muted); }
+  .entry .stamp { margin: 8px 8px 0 0; }
+  .note { color: var(--muted); font-size: 15px; }
+  .back { margin-top: 28px; }
+  .foot { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; border-top: 1px solid color-mix(in oklab, var(--c2) 10%, transparent); font-size: 14px; color: var(--muted); }
+  .foot p { margin: 0 0 6px; }
+  @media (max-width: 600px) {
+    .brand::after { content: none; }
+    .doc { padding: 0 20px; }
+    .band, .mrz { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+    .doc > .stamp { position: static; margin: 0 0 26px 4px; }
+    .entry { grid-template-columns: 3.4ch minmax(0, 1fr); }
+    .entry .stamp { grid-column: 2; justify-self: start; margin: 12px 0 0 4px; }
+  }
+`;
+
+// The pages are script-free, so the policy allows only the shared stylesheet, the fonts
+// and the data: image of the security print.
+const CSP = "default-src 'none'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'";
+
+function page(title, body, root = "") {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1d18">
 <title>${title}</title>
-<style>
-  :root { color-scheme: light dark; --bg: #f6f7f9; --fg: #101828; --muted: #475467; --card: #fff; --line: #e4e7ec; --warn: #b42318; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0c111d; --fg: #f2f4f7; --muted: #98a2b3; --card: #161b26; --line: #1f242f; --warn: #f97066; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
-  code { font-size: 14px; word-break: break-all; }
-  a { color: inherit; }
-  p.muted { color: var(--muted); }
-</style>
+<link rel="stylesheet" href="${root}range.css">
 </head>
-<body><main>${body}</main></body>
+<body>
+<header class="top"><a class="brand" href="${root || "./"}">${MARK}<span>Agent Customs</span></a><a class="top-link" href="${DESK}">Inspection desk</a></header>
+<main>${body}</main>
+<footer class="foot"><p>Agent Customs test range. Nothing here is a real business, and addresses ending in .invalid never resolve.</p><p><a href="${DESK}">Inspection desk</a> · <a href="https://github.com/montbaga/agent-customs">Source on GitHub</a></p></footer>
+</body>
 </html>
 `;
 }
@@ -214,13 +314,18 @@ for (const f of fixtures) {
   await writeFile(path.join(dir, `${f.name}.network.json`), JSON.stringify(f.network, null, 2) + "\n");
   await writeFile(path.join(dir, "links.json"), JSON.stringify({ version: 1, networks: { [f.name]: {} } }, null, 2) + "\n");
   const url = `${RANGE}/${f.folder}/${f.name}`;
-  await writeFile(path.join(dir, "index.html"), page(`${f.manifest.brand.replace(/[^\x20-\x7e]/g, "?")} · test fixture`, `
-<p class="tag">Agent Customs test range · test fixture</p>
-<h1>${escapeHtml(f.manifest.brand)}</h1>
-<p>${escapeHtml(f.lesson)}</p>
-<div class="card"><p>Network URL</p><code>${escapeHtml(url)}</code></div>
-<p class="muted">This is not a real business. Its agent network exists so people can see how Agent Customs inspects agents before they run. Addresses ending in .invalid never resolve.</p>
-<p><a href="../">All test fixtures</a></p>`));
+  const lesson = lessonParts(f.lesson);
+  await writeFile(path.join(dir, "index.html"), page(`${escapeHtml(f.manifest.brand.replace(/[^\x20-\x7e]/g, "?"))} · test fixture`, `
+${doc({
+  band: "Agent Customs · Test range · Fixture",
+  heading: `${escapeHtml(f.manifest.brand)} <em>fixture</em>`,
+  lead: escapeHtml(f.lesson),
+  extra: field("Network URL", url) + inspectLink(url),
+  stamp: lesson.verdict && `<span class="stamp tone-${lesson.tone}" aria-hidden="true">${escapeHtml(lesson.verdict)}</span>`,
+  lines: [`F<RNG<${mrzWord(f.name)}<<TEST<FIXTURE`, `${mrzWord(f.folder)}<<EXPECTED<${mrzWord(lesson.verdict)}`],
+})}
+<p class="note">This is not a real business. Its agent network exists so people can see how Agent Customs inspects agents before they run. Addresses ending in .invalid never resolve.</p>
+<p class="back"><a href="../">All test fixtures</a></p>`, "../"));
   for (const file of [...CORS_FILES, `${f.name}.network.json`]) headers.push(`/${f.folder}/${file}\n  Access-Control-Allow-Origin: *`);
 }
 // Cognizant's official examples (Apache 2.0), copied unchanged from tests/fixtures/official,
@@ -238,23 +343,53 @@ for (const entry of await readdir(OFFICIAL, { withFileTypes: true })) {
   const name = manifest.networks[0].name;
   officials.push({ folder: entry.name, name, brand: manifest.brand });
   for (const file of files.filter((f) => f.endsWith(".json"))) headers.push(`/official/${entry.name}/${file}\n  Access-Control-Allow-Origin: *`);
-  await writeFile(path.join(dir, "index.html"), page(`${manifest.brand} · official example`, `
-<p class="tag">Agent Customs test range · official example</p>
-<h1>${escapeHtml(manifest.brand)}</h1>
-<p>An example agentic website from Cognizant's agentic-web repository, copied unchanged under the Apache License 2.0.</p>
-<div class="card"><p>Network URL</p><code>${escapeHtml(`${RANGE}/official/${entry.name}/${name}`)}</code></div>
-<p><a href="../../">All test fixtures</a></p>`));
+  const url = `${RANGE}/official/${entry.name}/${name}`;
+  await writeFile(path.join(dir, "index.html"), page(`${escapeHtml(manifest.brand)} · official example`, `
+${doc({
+  band: "Agent Customs · Test range · Official example",
+  heading: `${escapeHtml(manifest.brand)} <em>example</em>`,
+  lead: "An example agentic website from Cognizant's agentic-web repository, copied unchanged under the Apache License 2.0.",
+  extra: field("Network URL", url) + inspectLink(url),
+  stamp: `<span class="stamp" aria-hidden="true">Apache 2.0</span>`,
+  lines: [`E<RNG<${mrzWord(name)}<<OFFICIAL<EXAMPLE`, `${mrzWord(entry.name)}<<COPIED<UNCHANGED<<APACHE<2<0`],
+})}
+<p class="back"><a href="../../">All test fixtures</a></p>`, "../../"));
 }
 await copyFile(path.join(OFFICIAL, "NOTICE"), path.join(OUT, "official", "NOTICE"));
 await writeFile(path.join(OUT, "_headers"), headers.join("\n") + "\n");
+await mkdir(path.join(OUT, "fonts"), { recursive: true });
+for (const font of FONTS) await copyFile(path.join(here, "..", "site", "fonts", font), path.join(OUT, "fonts", font));
+await writeFile(path.join(OUT, "range.css"), CSS);
+const no = (queue, i) => `${queue}-${String(i + 1).padStart(2, "0")}`;
+const fixtureEntry = (f, i) => {
+  const { kind, about, verdict, tone } = lessonParts(f.lesson);
+  return `<li class="entry"><span class="no" aria-hidden="true">${no("A", i)}</span><div>
+<h3><a href="${f.folder}/">${escapeHtml(f.manifest.brand)}</a></h3>
+<p class="kind">${escapeHtml(kind)}</p>
+<p class="about">${escapeHtml(about)}</p>
+<code>${escapeHtml(`${RANGE}/${f.folder}/${f.name}`)}</code></div>
+${verdict ? `<span class="stamp tone-${tone}"><span class="sr">Expected: </span>${escapeHtml(verdict)}</span>` : ""}</li>`;
+};
+const officialEntry = (o, i) => `<li class="entry"><span class="no" aria-hidden="true">${no("B", i)}</span><div>
+<h3><a href="official/${o.folder}/">${escapeHtml(o.brand)}</a></h3>
+<p class="kind">Official example · Apache 2.0</p>
+<code>${escapeHtml(`${RANGE}/official/${o.folder}/${o.name}`)}</code></div></li>`;
 await writeFile(path.join(OUT, "index.html"), page("Agent Customs test range", `
-<p class="tag">Agent Customs · test range</p>
-<h1>Agent Customs test range</h1>
-<p>Small agent networks for trying out <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web</a> inspection. One is honest. The others are deliberately unsafe, each in one or two clear ways. None is a real business, and every attacker address ends in <code>.invalid</code>, which never resolves.</p>
-${fixtures.map((f) => `<div class="card"><h2>${escapeHtml(f.manifest.brand)}</h2><p>${escapeHtml(f.lesson)}</p><code>${escapeHtml(`${RANGE}/${f.folder}/${f.name}`)}</code></div>`).join("\n")}
-<h2>Official examples</h2>
-<p>Three example agentic websites from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>, copied unchanged (Apache License 2.0).</p>
-${officials.map((o) => `<div class="card"><h2>${escapeHtml(o.brand)}</h2><code>${escapeHtml(`${RANGE}/official/${o.folder}/${o.name}`)}</code></div>`).join("\n")}
+${doc({
+  band: "Agent Customs · Test range · Arrivals",
+  heading: "Test <em>range</em>",
+  lead: `Small agent networks for trying out <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web</a> inspection. One is honest. The others are deliberately unsafe, each in one or two clear ways. None is a real business, and every attacker address ends in <code>.invalid</code>, which never resolves.`,
+  lines: [`R<RNG<AGENT<CUSTOMS<<TEST<RANGE`, `QUEUE<A<${fixtures.length}<FIXTURES<<QUEUE<B<${officials.length}<EXAMPLES<<NONE<REAL`],
+})}
+<h2 class="queue">Queue A · Test networks</h2>
+<ol class="manifest">
+${fixtures.map(fixtureEntry).join("\n")}
+</ol>
+<h2 class="queue">Queue B · Official examples</h2>
+<p class="note">Three example agentic websites from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>, copied unchanged (Apache License 2.0).</p>
+<ol class="manifest">
+${officials.map(officialEntry).join("\n")}
+</ol>
 `));
 console.log(`Wrote ${fixtures.length} fixtures and ${officials.length} official examples to ${OUT} for ${RANGE}`);
 
