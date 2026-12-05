@@ -1,0 +1,44 @@
+# The listing robot. Turns a listing request (the "List my site for a signed stamp" form) into a
+# pull request that adds the address to tools/receipt-sites.json. See tools/list-site.mjs.
+# - The request text reaches the script only as an environment variable, never inside a command.
+# - It checks the address, that it is not listed yet and that it inspects as Cleared (or Cleared
+#   with conditions), then opens the pull request and replies on the request. It cannot merge.
+# - Needs Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create
+#   and approve pull requests". Without it, the robot replies that the pull request could not open.
+name: List a site
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: list-site-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  request:
+    # Only open requests made with the form, and on an edit only when the text changed.
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.body, '### Network address') &&
+      (github.event.action != 'edited' || github.event.changes.body != null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the request and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node tools/list-site.mjs
