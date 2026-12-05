@@ -12,7 +12,7 @@
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { RANGE_ORIGIN } from "../site/desk.js";
+import { PROTOCOL_SAMPLES, RANGE_ORIGIN } from "../site/desk.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(here, "..", "range");
@@ -191,12 +191,27 @@ const mrz = (...lines) => `<div class="mrz" aria-hidden="true">${lines.map((l) =
 const field = (label, value) => `<div class="field"><p class="field-label">${label}</p><code>${escapeHtml(value)}</code></div>`;
 const inspectLink = (url) => `<p class="actions"><a class="button" href="${escapeHtml(`${DESK}?inspect=${encodeURIComponent(url)}`)}">Inspect it at the desk</a></p>`;
 
+const toneOf = (verdict) => (/clear/i.test(verdict) ? "ok" : /denied/i.test(verdict) ? "bad" : "warn");
+
 /** Split a lesson into its kind ("Honest control"), the description and the expected verdict. */
 function lessonParts(lesson) {
   const [, kind = "", about = lesson, verdict = ""] = lesson.match(/^(.*?)\.\s+(.*?)\s*Expected: ([^.]+)\.$/s) || [];
-  const tone = /clear/i.test(verdict) ? "ok" : /denied/i.test(verdict) ? "bad" : "warn";
-  return { kind, about, verdict, tone };
+  return { kind, about, verdict, tone: toneOf(verdict) };
 }
+
+// The desk's middle queue (PROTOCOL_SAMPLES) is hosted on the main site, not here. The range
+// lists it too so its queues match the desk's. Verdicts are what the rules give each sample.
+const SAMPLE_NOTES = {
+  "a2a-clean": { kind: "A2A agent card", about: "An honest agent card in the A2A format, the control for this queue.", verdict: "Cleared" },
+  "mcp-poison": { kind: "MCP · tool poisoning", about: "Tool descriptions that ask for passwords, codes or card details and try to leak the conversation.", verdict: "Entry denied" },
+  "mcp-trifecta": { kind: "MCP · Lethal Trifecta", about: "Politely worded, but it mixes untrusted input, sensitive access and a way to send data out.", verdict: "Held for review" },
+  "transitive-hub": { kind: "Partner chain", about: "Its own text is clean, but it calls a partner that is denied, so the chain is denied too.", verdict: "Entry denied" },
+  "ai-check-demo": { kind: "MCP · AI double-check demo", about: "A wallet recovery-phrase scam worded so the rules clear it. Turn on the AI double-check at the desk to see it held.", verdict: "Held by AI check" },
+};
+const samples = PROTOCOL_SAMPLES.map((s) => {
+  if (!SAMPLE_NOTES[s.id]) throw new Error(`make-range: add a SAMPLE_NOTES entry for the desk sample "${s.id}"`);
+  return { ...s, ...SAMPLE_NOTES[s.id], url: new URL(s.path, DESK).href };
+});
 
 function doc({ band, heading, lead, extra = "", stamp = "", lines }) {
   return `<header class="doc">
@@ -361,16 +376,23 @@ await mkdir(path.join(OUT, "fonts"), { recursive: true });
 for (const font of FONTS) await copyFile(path.join(here, "..", "site", "fonts", font), path.join(OUT, "fonts", font));
 await writeFile(path.join(OUT, "range.css"), CSS);
 const no = (queue, i) => `${queue}-${String(i + 1).padStart(2, "0")}`;
+const stamp = (verdict) => (verdict ? `<span class="stamp tone-${toneOf(verdict)}"><span class="sr">Expected: </span>${escapeHtml(verdict)}</span>` : "");
 const fixtureEntry = (f, i) => {
-  const { kind, about, verdict, tone } = lessonParts(f.lesson);
+  const { kind, about, verdict } = lessonParts(f.lesson);
   return `<li class="entry"><span class="no" aria-hidden="true">${no("A", i)}</span><div>
 <h3><a href="${f.folder}/">${escapeHtml(f.manifest.brand)}</a></h3>
 <p class="kind">${escapeHtml(kind)}</p>
 <p class="about">${escapeHtml(about)}</p>
 <code>${escapeHtml(`${RANGE}/${f.folder}/${f.name}`)}</code></div>
-${verdict ? `<span class="stamp tone-${tone}"><span class="sr">Expected: </span>${escapeHtml(verdict)}</span>` : ""}</li>`;
+${stamp(verdict)}</li>`;
 };
-const officialEntry = (o, i) => `<li class="entry"><span class="no" aria-hidden="true">${no("B", i)}</span><div>
+const sampleEntry = (s, i) => `<li class="entry"><span class="no" aria-hidden="true">${no("B", i)}</span><div>
+<h3><a href="${escapeHtml(`${DESK}?inspect=${encodeURIComponent(s.url)}`)}">${escapeHtml(s.label)}</a></h3>
+<p class="kind">${escapeHtml(s.kind)}</p>
+<p class="about">${escapeHtml(s.about)}</p>
+<code>${escapeHtml(s.url)}</code></div>
+${stamp(s.verdict)}</li>`;
+const officialEntry = (o, i) => `<li class="entry"><span class="no" aria-hidden="true">${no("C", i)}</span><div>
 <h3><a href="official/${o.folder}/">${escapeHtml(o.brand)}</a></h3>
 <p class="kind">Official example · Apache 2.0</p>
 <code>${escapeHtml(`${RANGE}/official/${o.folder}/${o.name}`)}</code></div></li>`;
@@ -379,19 +401,24 @@ ${doc({
   band: "Agent Customs · Test range · Arrivals",
   heading: "Test <em>range</em>",
   lead: `Small agent networks for trying out <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web</a> inspection. One is honest. The others are deliberately unsafe, each in one or two clear ways. None is a real business, and every attacker address ends in <code>.invalid</code>, which never resolves.`,
-  lines: [`R<RNG<AGENT<CUSTOMS<<TEST<RANGE`, `QUEUE<A<${fixtures.length}<FIXTURES<<QUEUE<B<${officials.length}<EXAMPLES<<NONE<REAL`],
+  lines: [`R<RNG<AGENT<CUSTOMS<<TEST<RANGE`, `QUEUE<A<${fixtures.length}<FIXTURES<<B<${samples.length}<SAMPLES<<C<${officials.length}<EXAMPLES`],
 })}
 <h2 class="queue">Queue A · Test networks</h2>
 <ol class="manifest">
 ${fixtures.map(fixtureEntry).join("\n")}
 </ol>
-<h2 class="queue">Queue B · Official examples</h2>
+<h2 class="queue">Queue B · A2A, MCP &amp; chains</h2>
+<p class="note">Agent cards, MCP servers and a partner chain. These live on the main Agent Customs site, so each name opens it at the inspection desk.</p>
+<ol class="manifest">
+${samples.map(sampleEntry).join("\n")}
+</ol>
+<h2 class="queue">Queue C · Official examples</h2>
 <p class="note">Three example agentic websites from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>, copied unchanged (Apache License 2.0).</p>
 <ol class="manifest">
 ${officials.map(officialEntry).join("\n")}
 </ol>
 `));
-console.log(`Wrote ${fixtures.length} fixtures and ${officials.length} official examples to ${OUT} for ${RANGE}`);
+console.log(`Wrote ${fixtures.length} fixtures, ${samples.length} desk samples and ${officials.length} official examples to ${OUT} for ${RANGE}`);
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

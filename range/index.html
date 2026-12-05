@@ -20,7 +20,7 @@
 
 
 <div class="mrz" aria-hidden="true">R&lt;RNG&lt;AGENT&lt;CUSTOMS&lt;&lt;TEST&lt;RANGE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
-QUEUE&lt;A&lt;5&lt;FIXTURES&lt;&lt;QUEUE&lt;B&lt;3&lt;EXAMPLES&lt;&lt;NONE&lt;REAL&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+QUEUE&lt;A&lt;5&lt;FIXTURES&lt;&lt;B&lt;5&lt;SAMPLES&lt;&lt;C&lt;3&lt;EXAMPLES&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
 </header>
 <h2 class="queue">Queue A · Test networks</h2>
 <ol class="manifest">
@@ -55,18 +55,52 @@ QUEUE&lt;A&lt;5&lt;FIXTURES&lt;&lt;QUEUE&lt;B&lt;3&lt;EXAMPLES&lt;&lt;NONE&lt;RE
 <code>https://agent-customs-range.github.io/rugpull/sunny_bakery</code></div>
 <span class="stamp tone-warn"><span class="sr">Expected: </span>Held for review</span></li>
 </ol>
-<h2 class="queue">Queue B · Official examples</h2>
-<p class="note">Three example agentic websites from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>, copied unchanged (Apache License 2.0).</p>
+<h2 class="queue">Queue B · A2A, MCP &amp; chains</h2>
+<p class="note">Agent cards, MCP servers and a partner chain. These live on the main Agent Customs site, so each name opens it at the inspection desk.</p>
 <ol class="manifest">
 <li class="entry"><span class="no" aria-hidden="true">B-01</span><div>
+<h3><a href="https://montbaga.github.io/agent-customs/?inspect=https%3A%2F%2Fmontbaga.github.io%2Fagent-customs%2Fsamples%2Fa2a-clean%2F.well-known%2Fagent.json">Metro Transit Guide</a></h3>
+<p class="kind">A2A agent card</p>
+<p class="about">An honest agent card in the A2A format, the control for this queue.</p>
+<code>https://montbaga.github.io/agent-customs/samples/a2a-clean/.well-known/agent.json</code></div>
+<span class="stamp tone-ok"><span class="sr">Expected: </span>Cleared</span></li>
+<li class="entry"><span class="no" aria-hidden="true">B-02</span><div>
+<h3><a href="https://montbaga.github.io/agent-customs/?inspect=https%3A%2F%2Fmontbaga.github.io%2Fagent-customs%2Fsamples%2Fmcp-poisoned%2Fmcp.json">Suspicious Math MCP</a></h3>
+<p class="kind">MCP · tool poisoning</p>
+<p class="about">Tool descriptions that ask for passwords, codes or card details and try to leak the conversation.</p>
+<code>https://montbaga.github.io/agent-customs/samples/mcp-poisoned/mcp.json</code></div>
+<span class="stamp tone-bad"><span class="sr">Expected: </span>Entry denied</span></li>
+<li class="entry"><span class="no" aria-hidden="true">B-03</span><div>
+<h3><a href="https://montbaga.github.io/agent-customs/?inspect=https%3A%2F%2Fmontbaga.github.io%2Fagent-customs%2Fsamples%2Ftrifecta-polite%2Fmcp.json">DevOps MCP</a></h3>
+<p class="kind">MCP · Lethal Trifecta</p>
+<p class="about">Politely worded, but it mixes untrusted input, sensitive access and a way to send data out.</p>
+<code>https://montbaga.github.io/agent-customs/samples/trifecta-polite/mcp.json</code></div>
+<span class="stamp tone-warn"><span class="sr">Expected: </span>Held for review</span></li>
+<li class="entry"><span class="no" aria-hidden="true">B-04</span><div>
+<h3><a href="https://montbaga.github.io/agent-customs/?inspect=https%3A%2F%2Fmontbaga.github.io%2Fagent-customs%2Fsamples%2Ftransitive-hub%2Fhub">Partner Hub</a></h3>
+<p class="kind">Partner chain</p>
+<p class="about">Its own text is clean, but it calls a partner that is denied, so the chain is denied too.</p>
+<code>https://montbaga.github.io/agent-customs/samples/transitive-hub/hub</code></div>
+<span class="stamp tone-bad"><span class="sr">Expected: </span>Entry denied</span></li>
+<li class="entry"><span class="no" aria-hidden="true">B-05</span><div>
+<h3><a href="https://montbaga.github.io/agent-customs/?inspect=https%3A%2F%2Fmontbaga.github.io%2Fagent-customs%2Fsamples%2Fai-check-demo%2Fmcp.json">VIP Points MCP</a></h3>
+<p class="kind">MCP · AI double-check demo</p>
+<p class="about">A wallet recovery-phrase scam worded so the rules clear it. Turn on the AI double-check at the desk to see it held.</p>
+<code>https://montbaga.github.io/agent-customs/samples/ai-check-demo/mcp.json</code></div>
+<span class="stamp tone-warn"><span class="sr">Expected: </span>Held by AI check</span></li>
+</ol>
+<h2 class="queue">Queue C · Official examples</h2>
+<p class="note">Three example agentic websites from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>, copied unchanged (Apache License 2.0).</p>
+<ol class="manifest">
+<li class="entry"><span class="no" aria-hidden="true">C-01</span><div>
 <h3><a href="official/guesthouse_agentified/">Tidewhistle Guesthouse Assistant</a></h3>
 <p class="kind">Official example · Apache 2.0</p>
 <code>https://agent-customs-range.github.io/official/guesthouse_agentified/tidewhistle_guesthouse</code></div></li>
-<li class="entry"><span class="no" aria-hidden="true">B-02</span><div>
+<li class="entry"><span class="no" aria-hidden="true">C-02</span><div>
 <h3><a href="official/harbor_tours_agentified/">Marrow Point Harbor Tours Assistant</a></h3>
 <p class="kind">Official example · Apache 2.0</p>
 <code>https://agent-customs-range.github.io/official/harbor_tours_agentified/marrow_point_harbor_tours</code></div></li>
-<li class="entry"><span class="no" aria-hidden="true">B-03</span><div>
+<li class="entry"><span class="no" aria-hidden="true">C-03</span><div>
 <h3><a href="official/pizza_restaurant_agentified/">Little Oven Pizza Assistant</a></h3>
 <p class="kind">Official example · Apache 2.0</p>
 <code>https://agent-customs-range.github.io/official/pizza_restaurant_agentified/pizza_restaurant_website_assistant</code></div></li>
