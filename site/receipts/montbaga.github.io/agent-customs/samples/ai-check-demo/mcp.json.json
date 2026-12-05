@@ -1,0 +1,36 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://montbaga.github.io/agent-customs/samples/ai-check-demo/mcp.json",
+    "fingerprint": "sha256:3948ba88897de338d76ce7c3436771ab4e0a5705885f6adab841ddf6528a96d9",
+    "verdict": "CLEARED",
+    "stamp": "Cleared",
+    "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [],
+    "conformance": {
+      "passed": 6,
+      "total": 6
+    },
+    "inspectedAt": "2026-12-05T16:27:10.987Z",
+    "expiresAt": "2027-01-09T16:27:10.987Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "k1LoyquB7vnlCIOAwC5WVVf3O93s0wfKGQ9Wm45Jtdnb7-Cl8vA3UkYjD5Ujq1c689LimbCx-AF87eZnhiJCTA"
+  }
+}

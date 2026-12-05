@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2026-12-02T21:23:40.482Z",
+  "signedAt": "2026-12-05T16:27:10.987Z",
   "receipts": [
     {
       "network": "https://montbaga.github.io/agent-customs/agent_customs",
@@ -103,6 +103,15 @@
       "fingerprint": "sha256:19f890382d09ce5d93114af721f09b4e2ccbf6977b1abcc24b4ce8e2c91257f5",
       "inspectedAt": "2026-12-02T21:23:40.482Z",
       "expiresAt": "2027-01-06T21:23:40.482Z"
+    },
+    {
+      "network": "https://montbaga.github.io/agent-customs/samples/ai-check-demo/mcp.json",
+      "path": "montbaga.github.io/agent-customs/samples/ai-check-demo/mcp.json.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:3948ba88897de338d76ce7c3436771ab4e0a5705885f6adab841ddf6528a96d9",
+      "inspectedAt": "2026-12-05T16:27:10.987Z",
+      "expiresAt": "2027-01-09T16:27:10.987Z"
     }
   ]
 }
