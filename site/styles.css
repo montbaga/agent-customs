@@ -148,9 +148,13 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
 .nav { pointer-events: auto; width: min(100% - 2 * var(--gut) + 24px, 1304px); margin-inline: auto; display: flex; align-items: center; gap: 18px; padding: 7px 7px 7px 18px; border-radius: 999px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 500; letter-spacing: -.01em; flex: none; }
 .brand-mark { width: 24px; height: 24px; fill: none; stroke: var(--c3); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.brand::after { content: "BORDER CONTROL" / ""; margin-left: 4px; padding-left: 12px; border-left: 1px solid color-mix(in oklab, var(--c3) 30%, transparent);
+  font: 500 10px var(--mono); letter-spacing: .2em; color: color-mix(in oklab, var(--c3) 62%, var(--c1)); }
+@media (max-width: 1239px) { .brand::after { content: none; } }
 .nav-links { display: flex; gap: 24px; margin-left: auto; margin-right: 8px; }
 .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 4px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 150ms var(--ease-out), color 150ms ease; }
 @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--ink); background-size: 100% 1px; } }
+.nav-links a[aria-current] { color: var(--c3); background-size: 100% 1px; }
 .nav-cta { border-radius: 999px; }
 /* The 2-minute tour, next to the main button. A soft tint of the accent sets it apart from the
    links without competing with the main button. Where the bar is tight it keeps only its icon. */
@@ -165,7 +169,13 @@ label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); 
   .nav-tour-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* The bar keeps a dark base tint so it reads the same over the light band. */
-.nav.glass { background: linear-gradient(180deg, color-mix(in oklab, var(--c1) 80%, transparent), color-mix(in oklab, var(--c1) 66%, transparent)); }
+.nav.glass { border: 1px solid color-mix(in oklab, var(--c3) 30%, transparent);
+  background: var(--print-faint) 0 0 / 46px 23px repeat, linear-gradient(180deg, color-mix(in oklab, var(--c1) 82%, transparent), color-mix(in oklab, var(--c1) 70%, transparent));
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--c2) 10%, transparent) inset, 0 0 0 1px color-mix(in oklab, var(--c3) 12%, transparent), 0 14px 40px -22px rgba(0, 0, 0, .7), 0 0 44px -20px color-mix(in oklab, var(--c3) 26%, transparent); }
+.nav-route { position: absolute; left: 26px; right: 26px; bottom: 3px; height: 2px; border-radius: 2px; pointer-events: none; background: color-mix(in oklab, var(--c2) 10%, transparent); }
+.nav-route-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in oklab, var(--c3) 35%, transparent), var(--c3)); box-shadow: 0 0 8px color-mix(in oklab, var(--c3) 55%, transparent); }
+.nav-route-dot { position: absolute; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--c1); border: 1px solid color-mix(in oklab, var(--c3) 50%, transparent); transition: background-color 200ms ease, border-color 200ms ease; }
+.nav-route-dot.passed { background: var(--c3); border-color: var(--c3); }
 
 /* ---- Screen 1: hero --------------------------------------------------------------- */
 .hero { display: flex; align-items: flex-start; padding-bottom: 64px; }

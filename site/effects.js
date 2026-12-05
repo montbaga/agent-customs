@@ -84,3 +84,64 @@ if (diagram) {
   matchMedia("(max-width: 640px)").addEventListener?.("change", sync);
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", sync);
 }
+
+// ---- Nav route -----------------------------------------------------------------------------
+const nav = document.querySelector(".nav");
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const navSections = navLinks.map((link) => link.hash && document.getElementById(link.hash.slice(1)));
+if (nav && navLinks.length && navSections.every(Boolean)) {
+  const span = (className) => Object.assign(document.createElement("span"), { className });
+  const route = span("nav-route");
+  const fill = span("nav-route-fill");
+  const dots = navSections.map(() => span("nav-route-dot"));
+  route.setAttribute("aria-hidden", "true");
+  route.append(fill, ...dots);
+  nav.append(route);
+
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const box = route.getBoundingClientRect();
+    if (!box.width) return;
+    const y = scrollY;
+    const max = Math.max(1, root.scrollHeight - innerHeight);
+    const line = innerHeight * 0.35;
+    const underLinks = navLinks.every((link) => link.offsetWidth > 0);
+    const stops = [{ at: 0, x: 0 }];
+    let current = -1;
+    navSections.forEach((section, i) => {
+      const top = section.getBoundingClientRect().top + y;
+      const at = Math.min(max, Math.max(0, top - line));
+      const link = navLinks[i].getBoundingClientRect();
+      const x = underLinks ? (link.left + link.width / 2 - box.left) / box.width : at / max;
+      stops.push({ at, x });
+      dots[i].style.left = `${x * 100}%`;
+      if (y + line >= top && y + line < top + section.offsetHeight) current = i;
+    });
+    stops.push({ at: max, x: 1 });
+    let progress = 1;
+    for (let k = 1; k < stops.length; k += 1) {
+      const from = stops[k - 1];
+      const to = stops[k];
+      if (y > to.at) continue;
+      progress = to.at > from.at ? from.x + ((to.x - from.x) * (y - from.at)) / (to.at - from.at) : to.x;
+      break;
+    }
+    fill.style.width = `${Math.min(1, Math.max(0, progress)) * 100}%`;
+    dots.forEach((dot, i) => dot.classList.toggle("passed", y >= stops[i + 1].at - 1));
+    navLinks.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(document.body);
+  document.fonts?.ready.then(queue);
+  update();
+}
