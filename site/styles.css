@@ -603,6 +603,9 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
 .actions-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: -4px; }
 .actions-links button, .actions-links a { display: inline-flex; align-items: center; min-height: 28px; padding: 0; border: 0; font-size: 14px; font-weight: 400; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 @media (hover: hover) and (pointer: fine) { .actions-links button:hover, .actions-links a:hover { color: var(--ink); transform: none; } }
+.actions-links a[hidden] { display: none; }
+.actions-links a.list-link { gap: 6px; color: var(--c3); text-decoration-color: color-mix(in oklab, var(--c3) 40%, transparent); }
+.list-link-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .toast { font-size: 14px; color: var(--ok); }
 .report-actions .toast:empty { display: block; margin-top: -12px; }
 .report-dock-slot { position: sticky; bottom: 0; z-index: 5; height: 72px; pointer-events: none; }

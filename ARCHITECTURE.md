@@ -177,6 +177,8 @@ sequenceDiagram
 
 For public networks on a list ([`tools/receipt-sites.json`](tools/receipt-sites.json)), Agent Customs publishes stamps signed with an ECDSA P-256 key. The public half of the key sits at [`.well-known/agent-customs-key.json`](site/.well-known/agent-customs-key.json). Anyone can check that a stamp is genuine, is less than 35 days old, and still matches the network's live fingerprint (the **Verify** tab on the desk, or `npm run receipts -- verify`). A GitHub workflow signs fresh stamps every month, and after each publish it signs new ones for any listed network whose fingerprint or verdict changed.
 
+Owners join the list through a listing request. The report's **List this site for a signed stamp** link ([`site/list-site.js`](site/list-site.js)) shows for a cleared network with a plain public https address and no stamp, and opens the form in [`.github/ISSUE_TEMPLATE/list-site.yml`](.github/ISSUE_TEMPLATE/list-site.yml) with the address filled in. The listing robot ([`.github/workflows/list-site.yml`](.github/workflows/list-site.yml), [`tools/list-site.mjs`](tools/list-site.mjs)) reads only that address, checks it with the same rule as the link, inspects it with the same code that signs stamps, and opens a pull request that adds one line to the list. It cannot merge, so nothing is listed until the maintainer does.
+
 ---
 
 ## 8 · How it is tested

@@ -9,6 +9,7 @@ import { matchesPin } from "./customs/diff.js";
 import { inspectNetworkUrl } from "./customs/inspect.js";
 import { verifyReceipt } from "./customs/receipts.js";
 import { wrongResultUrl } from "./wrong-result.js";
+import { listSiteUrl } from "./list-site.js";
 
 const SEVERITY_TONE = { critical: "bad", high: "warn", medium: "caution", low: "info", info: "info" };
 const SEVERITY_RANK = ["critical", "high", "medium", "low", "info"];
@@ -722,7 +723,8 @@ function renderReportActions(report, title) {
     h("button", { type: "button", onclick: () => copy(JSON.stringify({ ...report, snapshot: undefined }, null, 2), toast, "Report JSON copied.") }, "Copy JSON"),
     issue ? h("a", { class: "wrong-result", href: issue, target: "_blank", rel: "noopener noreferrer",
       title: "Opens a public GitHub issue with this address and what was found. Nothing from your chat or keys is included." },
-    "Wrong result? Tell us") : null);
+    "Wrong result? Tell us") : null,
+    listLink(report));
   const locked = report.snapshot && !pinnedNow && blocked ? LOCKED_NOTE[report.verdict.code] : "";
   const panel = h("div", { class: "report-actions", role: "group", "aria-label": "What you can do" },
     locked ? h("p", { class: "actions-locked" }, icon("i-lock", "actions-lock"), locked) : null,
@@ -1024,10 +1026,14 @@ async function loadJson(relative) {
   return response.json();
 }
 
+function loadReceiptIndex() {
+  receiptIndex ||= loadJson("receipts/index.json").catch(() => ({ receipts: [], failed: true }));
+  return receiptIndex;
+}
+
 async function findReceipt(networkUrl) {
-  receiptIndex ||= loadJson("receipts/index.json").catch(() => ({ receipts: [] }));
   receiptKey ||= loadJson(".well-known/agent-customs-key.json").catch(() => null);
-  const [index, key] = await Promise.all([receiptIndex, receiptKey]);
+  const [index, key] = await Promise.all([loadReceiptIndex(), receiptKey]);
   const entry = (index.receipts || []).find((e) => e.network === networkUrl);
   if (!entry || !key) return null;
   const url = new URL(`receipts/${entry.path}`, location.href).href;
@@ -1049,6 +1055,20 @@ async function verifyReportReceipt(report) {
     })());
   }
   return receiptCache.get(report);
+}
+
+// The "List this site" link starts hidden and shows once the stamp list is read and has no
+// entry for this network. If the list cannot be read, it stays hidden.
+function listLink(report) {
+  const href = listSiteUrl(report);
+  if (!href) return null;
+  const link = h("a", { class: "list-link", href, target: "_blank", rel: "noopener noreferrer", hidden: true,
+    title: "Opens a public listing request on GitHub with this address filled in. Submit it, and a check opens the pull request." },
+  icon("i-seal", "list-link-icon"), "List this site for a signed stamp");
+  loadReceiptIndex().then((index) => {
+    if (!index.failed && !(index.receipts || []).some((e) => e.network === report.target.url)) link.hidden = false;
+  });
+  return link;
 }
 
 // Shows whether the signed stamp checks out and still fits this exact version.
@@ -1224,6 +1244,8 @@ function wire() {
   wireAiCheck();
   renderPins();
   renderBorderLog();
+  // Read the stamp list now, so a report's stamp line and listing link appear with the report.
+  loadReceiptIndex();
 
   // A shared or certificate re-verify link (?inspect=URL) opens the Report tab and
   // runs a live check so the visitor immediately sees CLEARED, HOLD, or DENIED.

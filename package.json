@@ -83,6 +83,7 @@
     "shots": "node tools/readme-shots.mjs",
     "inspect": "node tools/inspect-local.mjs",
     "mcp": "node tools/mcp-server.mjs",
-    "receipts": "node tools/receipts.mjs"
+    "receipts": "node tools/receipts.mjs",
+    "list-site": "node tools/list-site.mjs"
   }
 }
