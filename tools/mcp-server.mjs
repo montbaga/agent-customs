@@ -166,7 +166,7 @@ function resolveKnownSample(raw) {
 
 function buildInstallSnippets() {
   return {
-    oneLineScript: `<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/dist/agent-customs.js" integrity="sha384-z0EBL/rCVvBiF/5araPfKQPKMdlnmItsaIrpRUQzauW36EcPmhOlm+dglRo7Ceur" crossorigin="anonymous"></script>`,
+    oneLineScript: `<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/dist/agent-customs.js" integrity="sha384-fE05ruHXndA+ZO/aJYR5B1o3n7y20TnoonzlqoP7d+e86a7xFqkzJR0NLCypWvoF" crossorigin="anonymous"></script>`,
     twoLines: `import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/site/customs/guard.js";\ninstallCustomsGuard(booted.engine, { strict: true });`,
     npm: `npm install agent-customs\nimport { installCustomsGuard } from "agent-customs";\ninstallCustomsGuard(booted.engine);`,
     cli: `npx agent-customs check https://your-site.example/\nnpx agent-customs check ./my-network --strict\nnpx agent-customs mcp`,
@@ -293,7 +293,7 @@ async function analyzeInlineContent(content, { targetUrl = "inline://spec.json",
 const BASE_PROVIDERS = [
   { name: "Otari EU", router: "https://eu.api.otari.ai/api/v1", model: "alibaba/qwen3.8-flash", keyPrefixes: ["otk_v1_eu_"] },
   { name: "Otari", router: "https://api.otari.ai/api/v1", model: "alibaba/qwen3.8-flash", keyPrefixes: ["otk_"] },
-  { name: "Google AI Studio", router: "https://generativelanguage.googleapis.com/v1beta/openai", model: "models/gemini-3.8-flash", keyPrefixes: ["AIza"] },
+  { name: "Google AI Studio", router: "https://generativelanguage.googleapis.com/v1beta/openai", model: "models/gemini-3.8-flash", keyPrefixes: ["AIza", "AQ."] },
   { name: "Groq", router: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-120b", keyPrefixes: ["gsk_"] },
   { name: "OpenAI", router: "https://api.openai.com/v1", model: "gpt-5.5", keyPrefixes: ["sk-proj-", "sk-svcacct-"] },
   { name: "Anthropic", router: "https://api.anthropic.com/v1", model: "claude-sonnet-4-6", keyPrefixes: ["sk-ant-"] },

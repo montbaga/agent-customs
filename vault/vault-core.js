@@ -12,7 +12,7 @@ export const AGENT_CUSTOMS = "https://montbaga.github.io";
 export const PROVIDERS = [
   { name: "Otari EU", router: "https://eu.api.otari.ai/api/v1", prefixes: ["otk_v1_eu_"] },
   { name: "Otari", router: "https://api.otari.ai/api/v1", prefixes: ["otk_"] },
-  { name: "Google AI Studio", router: "https://generativelanguage.googleapis.com/v1beta/openai", prefixes: ["AIza"] },
+  { name: "Google AI Studio", router: "https://generativelanguage.googleapis.com/v1beta/openai", prefixes: ["AIza", "AQ."] },
   { name: "Groq", router: "https://api.groq.com/openai/v1", prefixes: ["gsk_"] },
   { name: "OpenAI", router: "https://api.openai.com/v1", prefixes: ["sk-proj-", "sk-svcacct-"] },
   { name: "Anthropic", router: "https://api.anthropic.com/v1", prefixes: ["sk-ant-"] },

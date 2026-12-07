@@ -29,6 +29,7 @@ jobs:
           npm run practice
           npm run extension
           npm run build
+          npm run bundle
       - name: List what changed in the kit
         run: git status --short vendor site/runtime
       - run: npm test
