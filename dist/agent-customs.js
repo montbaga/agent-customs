@@ -1,4 +1,4 @@
-// Agent Customs 1.2.9: the one-line install and the guard, in one file.
+// Agent Customs 1.2.10: the one-line install and the guard, in one file.
 // Built by tools/make-bundle.mjs from these files; edit them, not this one.
 // Apache License 2.0. Files under site/runtime/ are Cognizant's Open Agentic Web runtime,
 // unmodified, also under the Apache License 2.0.
@@ -9462,9 +9462,14 @@ return { ChatMessageType, chatMessage, redactSlyData, filterSlyData, allowedDown
 };
 
 __modules["site/runtime/model.js"] = () => {
+// Changed by agentic-web. See README.md in this folder for what changed.
+
 // Placeholder model name for the mock routers, which ignore the model. Other modules
 // use fallbackModel and isPlaceholderModel instead of this name.
 const MOCK_MODEL_NAME = "mock-1";
+
+// Google's /models list names each model "models/<name>".
+const MODELS_PREFIX = /^models\//;
 
 // Canonicalize model identifiers entered through profiles or forms.
 function normalizeModelName(value) {
@@ -9482,6 +9487,27 @@ function normalizeModelName(value) {
 function isPlaceholderModel(model) {
   const name = normalizeModelName(model);
   return !name || name === MOCK_MODEL_NAME;
+}
+
+/**
+ * Return whether a provider's model list includes a model.
+ *
+ * A "models/" prefix on a list entry is ignored, so "gemini-3.8-flash" matches Google's
+ * "models/gemini-3.8-flash". A model typed with the prefix must match an entry exactly,
+ * so a provider whose list has no prefix still rejects it.
+ *
+ * :param model: The model the visitor or the site chose.
+ * :param availableModels: The model names the provider's /models list returned.
+ * :return: True if the list includes the model.
+ */
+function isPublishedModel(model, availableModels) {
+  const wanted = normalizeModelName(model);
+  for (const available of availableModels || []) {
+    // Compare with the entry as listed, and without its "models/" prefix.
+    const name = String(available);
+    if (name === wanted || name.replace(MODELS_PREFIX, "") === wanted) return true;
+  }
+  return false;
 }
 
 // The model an agent sends when neither the visitor nor the agent names one: the
@@ -9506,7 +9532,7 @@ function assertModelForRouter(model, mock, routerHost) {
     + "Open ⚙ AI model settings, enter a model your provider supports in the Model field, "
     + "then select Save and start.");
 }
-return { normalizeModelName, isPlaceholderModel, fallbackModel, effectiveModel, assertModelForRouter };
+return { normalizeModelName, isPlaceholderModel, isPublishedModel, fallbackModel, effectiveModel, assertModelForRouter };
 };
 
 __require("site/customs/auto.js");

@@ -248,6 +248,7 @@ test("OpenRouter joins the runtime's AI providers once, and its keys are recogni
   assert.equal(openRouter.router, "https://openrouter.ai/api/v1");
   // The runtime's own four still win for their own keys.
   assert.equal(providerForApiKey("AIza0123")?.name, "Google AI Studio");
+  assert.equal(providerForApiKey("AQ.Ab8RN6abc")?.name, "Google AI Studio");
   assert.equal(providerForApiKey("gsk_0123")?.name, "Groq");
   assert.equal(providerForApiKey("sk-proj-0123")?.name, "OpenAI");
   assert.equal(providerForApiKey("sk-ant-0123")?.name, "Anthropic");

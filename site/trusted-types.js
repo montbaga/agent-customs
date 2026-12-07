@@ -42,7 +42,8 @@
     for (var j = 0; j < drop.length; j += 1) drop[j].remove();
   }
 
-  tt.createPolicy("default", {
+  var create = tt.createPolicy.bind(tt);
+  var cleaner = create("default", {
     createHTML: function (html) {
       var template = document.createElement("template");
       template.innerHTML = reader.createHTML(String(html));
@@ -55,4 +56,8 @@
       throw new TypeError("Agent Customs: scripts load only from this site, not " + parsed.origin);
     },
   });
+  // Hand the runtime's own policy ask this cleaner, so its HTML is cleaned too and the page allows no second policy.
+  tt.createPolicy = function (name, rules) {
+    return name === "agentify-website" ? cleaner : create(name, rules);
+  };
 })();

@@ -28,6 +28,7 @@ test("the vault sends each company's keys only to that company's own address, th
     assert.deepEqual(p.prefixes, runtime.keyPrefixes, p.name);
   }
   assert.equal(providerForKey(" gsk_123 ")?.name, "Groq");
+  assert.equal(providerForKey("AQ.Ab8RN6abc")?.name, "Google AI Studio");
   assert.equal(providerForKey("sk-or-v1-abc")?.name, "OpenRouter");
   assert.equal(providerForKey("sk-ant-api03")?.name, "Anthropic");
   // Each Otari region refuses the other's keys (HTTP 421), so an EU key goes to the EU gateway.

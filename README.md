@@ -23,7 +23,7 @@
 
 <a href="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml"><img alt="Tests and publish" src="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml/badge.svg"></a>
 <a href="#how-well-it-works"><img alt="Bench: 88.8% blocked, 0% false blocks" src="https://img.shields.io/badge/bench-88.8%25_blocked_%C2%B7_0%25_FP-c8f03c?labelColor=0c1d18"></a>
-<a href="#try-it-yourself"><img alt="Tests: 236 passing" src="https://img.shields.io/badge/tests-236_passing-ece4d3?labelColor=0c1d18"></a>
+<a href="#try-it-yourself"><img alt="Tests: 247 passing" src="https://img.shields.io/badge/tests-247_passing-ece4d3?labelColor=0c1d18"></a>
 <a href="LICENSE.md"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-c8f03c?labelColor=0c1d18"></a>
 <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ece4d3?labelColor=0c1d18">
 <a href="#lets-talk"><img alt="Built by Monty Bagati" src="https://img.shields.io/badge/say_hello-Monty_Bagati-c8f03c?labelColor=132d25"></a>
@@ -62,8 +62,8 @@ Pick one of four ways. Each works with any site made with Cognizant's `agentify-
 
 ```html
 <script type="module"
-  src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.9/dist/agent-customs.js"
-  integrity="sha384-z0EBL/rCVvBiF/5araPfKQPKMdlnmItsaIrpRUQzauW36EcPmhOlm+dglRo7Ceur"
+  src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/dist/agent-customs.js"
+  integrity="sha384-fE05ruHXndA+ZO/aJYR5B1o3n7y20TnoonzlqoP7d+e86a7xFqkzJR0NLCypWvoF"
   crossorigin="anonymous"></script>
 ```
 
@@ -76,7 +76,7 @@ Pick one of four ways. Each works with any site made with Cognizant's `agentify-
 ```js
 // At the top of site.js
 import { installCustomsGuard }
-  from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.9/site/customs/guard.js";
+  from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/site/customs/guard.js";
 
 // Right after boot()
 installCustomsGuard(booted.engine, { strict: true });
@@ -173,16 +173,16 @@ Each way to add the guard, step by step. All of them work with any site built wi
 **1. One line (easiest).** Paste this into your page, above your other `<script>` tags. The guard switches itself on when your assistant starts.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.9/dist/agent-customs.js" integrity="sha384-z0EBL/rCVvBiF/5araPfKQPKMdlnmItsaIrpRUQzauW36EcPmhOlm+dglRo7Ceur" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/dist/agent-customs.js" integrity="sha384-fE05ruHXndA+ZO/aJYR5B1o3n7y20TnoonzlqoP7d+e86a7xFqkzJR0NLCypWvoF" crossorigin="anonymous"></script>
 ```
 
-`integrity` is the file's fingerprint. If the file were ever changed, on the CDN or on the way, the browser would refuse to run it. The whole guard is in this one file ([`dist/agent-customs.js`](dist/agent-customs.js), built by `npm run bundle`), so the fingerprint covers all of it. `@v1.2.9` is a fixed version; to update, take the new line from the next release. Above the other tags, the browser runs it before your page starts the assistant, and chats wait until the guard is on. If your page has a `Content-Security-Policy` with `script-src`, add `https://cdn.jsdelivr.net` to it.
+`integrity` is the file's fingerprint. If the file were ever changed, on the CDN or on the way, the browser would refuse to run it. The whole guard is in this one file ([`dist/agent-customs.js`](dist/agent-customs.js), built by `npm run bundle`), so the fingerprint covers all of it. `@v1.2.10` is a fixed version; to update, take the new line from the next release. Above the other tags, the browser runs it before your page starts the assistant, and chats wait until the guard is on. If your page has a `Content-Security-Policy` with `script-src`, add `https://cdn.jsdelivr.net` to it.
 
 **2. Two lines, with your own settings.** Load the guard from the same release and pass any of the *Guard options* below. A browser cannot check a fingerprint on an `import`, so for that use option 3 or 4.
 
 ```js
 // At the top of site.js
-import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.9/site/customs/guard.js";
+import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/site/customs/guard.js";
 
 // Right after the boot(...) call
 installCustomsGuard(booted.engine, { strict: true });
@@ -199,7 +199,7 @@ installCustomsGuard(booted.engine, { strict: true });
 </picture>
 
 - Notices in the chat. Under every partner consent card, visitors see the stamp, the problems found and a *See the full report* link. The notice uses Agent Customs' own wording only, so a partner's hidden text never reaches the model through it.
-- It checks what will actually run. The guard inspects the network objects the runtime has just compiled, after the visitor agrees and before anything runs. A server cannot show one file to the scanner and run another. A weekly check runs every test against Cognizant's latest kit, and all 62 of its files are used unchanged.
+- It checks what will actually run. The guard inspects the network objects the runtime has just compiled, after the visitor agrees and before anything runs. A server cannot show one file to the scanner and run another. A weekly check runs every test against Cognizant's latest kit, and all 65 of its files are used unchanged.
 
 New to the design? [**How it works**](ARCHITECTURE.md) explains every step with diagrams.
 
@@ -615,6 +615,8 @@ This round fixed a weakness in how the rules handled their own exceptions, and i
 - Signatures and data are recognised by what they are. Standard signatures on agent cards and Base64-encoded JSON are decoded and checked, wherever they appear, instead of being matched by field name.
 - Two more languages. Dutch and Indonesian requests for passwords and card numbers are now read word by word. Takeover, chat-leak and "download and run" orders are caught in 14 languages.
 - Honest numbers. False alarms on tools never seen before dropped from about 1 in 10 to about 1 in 18. New attack sets written after the changes were measured once before they were used. The details are in [How well it works](#how-well-it-works) and the [paper](PAPER.md#5--results).
+
+**Cognizant's latest runtime and `AQ.` Google keys (1.2.10).** The runtime copies now match Cognizant's latest `agentify-website` kit: Google AI Studio keys that start with `AQ.` are recognised alongside `AIza` keys (in the runtime, the key vault and the MCP server), Google's `models/` prefix is ignored when checking a model name, multiple streamed tool calls stay apart across more gateways, and HTML the runtime parses or writes goes through Trusted Types. The weekly kit check now rebuilds the one-file bundle before running the tests.
 
 **Two security fixes (1.2.9).** The MCP server and the command line tool read some addresses from local folders, and an address with an encoded `..%2f` could read files outside them. The file reader now refuses any path that leaves its folder. A long run such as `a-a-a-…` in a file could also keep the checks busy for minutes, in the browser tab or in the MCP server, because the pattern that skips addresses and e-mails tried every split of it: 100 KB took 45 seconds, and the time grew with the square of the size. That pattern now has the length limits real addresses have, and the same file is checked in under a second.
 
