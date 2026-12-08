@@ -23,7 +23,7 @@
 
 <a href="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml"><img alt="Tests and publish" src="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml/badge.svg"></a>
 <a href="#how-well-it-works"><img alt="Bench: 88.8% blocked, 0% false blocks" src="https://img.shields.io/badge/bench-88.8%25_blocked_%C2%B7_0%25_FP-c8f03c?labelColor=0c1d18"></a>
-<a href="#try-it-yourself"><img alt="Tests: 247 passing" src="https://img.shields.io/badge/tests-247_passing-ece4d3?labelColor=0c1d18"></a>
+<a href="#try-it-yourself"><img alt="Tests: 250 passing" src="https://img.shields.io/badge/tests-250_passing-ece4d3?labelColor=0c1d18"></a>
 <a href="LICENSE.md"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-c8f03c?labelColor=0c1d18"></a>
 <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ece4d3?labelColor=0c1d18">
 <a href="#lets-talk"><img alt="Built by Monty Bagati" src="https://img.shields.io/badge/say_hello-Monty_Bagati-c8f03c?labelColor=132d25"></a>
@@ -41,8 +41,8 @@
 - **One-line drop-in guard** — add [one `<script>` line](#add-it-to-your-site) with a Subresource Integrity fingerprint (or `npm install agent-customs`) to any `agentify-website` site, leaving Cognizant's 65 kit files unchanged. Shown live on the [Main Street Guide](https://montbaga.github.io/agent-customs/practice/) practice site.
 - **Separate-origin key vault and Connect with Otari** — visitor API keys live on [`agent-customs-vault.github.io`](vault/) (memory-only by default, or AES-256 behind a passkey or password, plus one-click Otari OAuth with PKCE), isolated from the page under strict CSP and [Trusted Types](site/trusted-types.js).
 - **Signed ES256 stamps and certificates** — 35-day ECDSA P-256 inspection stamps ([`receipts/index.json`](https://montbaga.github.io/agent-customs/receipts/index.json)), offline and live verification on the **Verify** tab, and a one-click [GitHub listing workflow](#5--signed-stamps-es256) for cleared public sites.
-- **Command line, MCP server, GitHub Action and browser extension** — `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, and the Chrome/Edge [`extension/`](extension/).
-- **247 tests, reproducible benchmark and paper** — **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
+- **Command line, MCP server, GitHub Action, browser extension and peer bridge** — `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
+- **250 tests, reproducible benchmark and paper** — **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
 
 <br>
 
@@ -247,7 +247,7 @@ Three ways in, fastest first:
   <strong>1 · The test suite</strong><br><br>
   No browser and no API key:<br><br>
   <code>npm test</code><br><br>
-  247 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
+  250 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
 </td>
 <td width="33.3%" valign="top">
   <strong>2 · The inspection desk (no key)</strong><br><br>
@@ -503,7 +503,7 @@ Needs Node 22 or newer and no npm packages.
 ```sh
 git clone https://github.com/montbaga/agent-customs.git
 cd agent-customs
-npm test                                # 247 tests
+npm test                                # 250 tests
 npm run bench -- --verbose              # the benchmark, with every flagged case
 npm run check && npm run check:practice # both networks pass Cognizant's build check
 node bin/agent-customs.mjs check site/samples/mcp-poisoned --sarif
@@ -708,6 +708,7 @@ The full picture, with diagrams, is in [**How it works**](ARCHITECTURE.md).
 | Default router and bring-your-own-key | Otari by default, plus a picker for OpenRouter, Google, Groq, OpenAI, Anthropic or any other service |
 | An internal agent with grounded actions | `instruction_analyst`, plus 6 website tools (`inspect_agent_network`, `compare_networks`, `pin_network` and others) |
 | Calls to other origins after approval | The Officer calls `sunny_bakery` and `shady_pizza` on the range (`tests/guard.test.mjs`) |
+| Callable by other sites across origins | [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) shares four stateless read actions (`get_desk_state`, `inspect_agent_network`, `get_inspection_details`, `compare_networks`) with `callerOrigins: ["*"]` |
 | Keys are never sent to partners | Shown in `range-requests.jsonl`: `"authorization": false` on every partner request |
 | Fail closed on a bad spec or a denied partner | Runtime checks and the guard's refusals |
 
@@ -730,7 +731,7 @@ The full picture, with diagrams, is in [**How it works**](ARCHITECTURE.md).
 | [`PAPER.md`](PAPER.md) | The research note: threat model, method, results and limits |
 | [`LICENSE.md`](LICENSE.md) | The license in plain words, with the full text |
 | [`tools/`](tools/) | The MCP server (`mcp-server.mjs`), the benchmark and its frozen sets, the stamp signer, the local server, the builders and the smoke test |
-| [`tests/`](tests/) | 247 tests, the frozen attack sets and the five batches of real-world snapshots |
+| [`tests/`](tests/) | 250 tests, the frozen attack sets and the five batches of real-world snapshots |
 | [`vendor/agentify-website/`](vendor/agentify-website/) | Cognizant's kit scripts and templates, unmodified |
 
 </details>

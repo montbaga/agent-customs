@@ -84,6 +84,8 @@
     "inspect": "node tools/inspect-local.mjs",
     "mcp": "node tools/mcp-server.mjs",
     "receipts": "node tools/receipts.mjs",
-    "list-site": "node tools/list-site.mjs"
+    "list-site": "node tools/list-site.mjs",
+    "bridge:demo": "node tools/bridge-demo.mjs",
+    "bridge:check": "node tools/bridge-demo.mjs --check"
   }
 }
