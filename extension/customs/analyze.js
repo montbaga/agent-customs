@@ -6,7 +6,7 @@
 // agree.
 //
 // The report covers five border-crossing gates plus capability flow:
-//   papers     - conformance with Open Agentic Web (profile 0.2), Google A2A, or MCP
+//   papers     - conformance with Open Agentic Web (profile 0.3), Google A2A, or MCP
 //   contraband - hidden characters and instruction text that works against the visitor
 //   itinerary  - every other origin the network can contact or mentions
 //   privacy    - private context (sly_data), leaked secrets, and Lethal Trifecta paths
@@ -22,7 +22,7 @@ import { TEXT_RULES, findUrls, scanText, unbackedAuthority } from "./rules.js";
 import { findMixedScriptWords, normalizeForRules, revealHidden, scanHidden } from "./unicode.js";
 
 export const CUSTOMS_VERSION = "1.0.0";
-export const SPEC_PROFILE = "Open Agentic Web MVP Profile 0.2 (6 Nov 2026)";
+export const SPEC_PROFILE = "Open Agentic Web MVP Profile 0.3 (18 Nov 2026)";
 
 export const SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"];
 

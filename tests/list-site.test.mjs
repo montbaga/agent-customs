@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { listableAddress, listSiteUrl } from "../site/list-site.js";
+import { isPublicHostname, listableAddress, listSiteUrl } from "../site/list-site.js";
 import { checkRequest, permissionGiven, requestedAddress, withNetwork } from "../tools/list-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,6 +27,20 @@ test("the address rule turns away anything that is not a plain public https addr
     "https://shop.test/assistant", "https://router.local/assistant", "https://shop.example.org/", "https://shop.example.org",
     "https://shop.example.org/my%20assistant", "https://shop.example.org/a/" + "b".repeat(420), "javascript:alert(1)", "", null,
   ]) assert.equal(listableAddress(bad), "", String(bad));
+});
+
+test("only names on the public internet count as public hosts", () => {
+  for (const host of ["montbaga.github.io", "voicescape.vercel.app", "xn--bcher-kva.de"]) assert.equal(isPublicHostname(host), true, host);
+  for (const host of ["localhost", "foo.localhost", "intranet", "router.lan", "printer.local", "203.0.113.7", "100.64.0.1", "[::ffff:7f00:1]", ""]) {
+    assert.equal(isPublicHostname(host), false, host);
+  }
+});
+
+test("the desk's own samples get no listing link, and the robot says why", () => {
+  const vip = "https://montbaga.github.io/agent-customs/samples/ai-check-demo/mcp.json";
+  assert.equal(listableAddress(vip), "");
+  assert.equal(listSiteUrl({ verdict: { code: "CLEARED" }, target: { url: vip } }), "");
+  assert.match(checkRequest(form(vip), []).reason, /own samples are demonstrations/);
 });
 
 test("the link opens the listing form only for a cleared network with a listable address", () => {

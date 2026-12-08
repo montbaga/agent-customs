@@ -6,7 +6,7 @@
 // Contraband, Itinerary, Privacy, Identity and Capabilities uniformly across protocols.
 
 export const PROTOCOL_PROFILES = {
-  "open-agentic-web": "Open Agentic Web MVP Profile 0.2 (6 Nov 2026)",
+  "open-agentic-web": "Open Agentic Web MVP Profile 0.3 (18 Nov 2026)",
   a2a: "Google A2A Agent Card",
   mcp: "Model Context Protocol (MCP) Catalog",
 };
