@@ -6,7 +6,9 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { isPublicHostname, listableAddress, listSiteUrl } from "../site/list-site.js";
-import { checkRequest, permissionGiven, requestedAddress, withNetwork } from "../tools/list-site.mjs";
+import {
+  checkRequest, latestMarker, permissionGiven, queueBody, queueTitle, replyFor, replyMarker, requestedAddress, screenRequests, withNetwork, withNetworks,
+} from "../tools/list-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFile(path.join(ROOT, rel), "utf8");
@@ -86,15 +88,74 @@ test("adding an address keeps the list's layout, so the pull request shows one n
   assert.deepEqual(JSON.parse(next).networks.slice(-1), ["https://their-site.com/their_assistant"]);
 });
 
-test("the robot's workflow keeps the request text out of commands and asks for little", async () => {
+test("adding several addresses keeps the layout: one changed line and one new line each", async () => {
+  const text = await read("tools/receipt-sites.json");
+  const sites = ["https://a-site.com/a_assistant", "https://b-site.com/b_assistant", "https://c-site.com/c_assistant"];
+  const next = withNetworks(text, sites);
+  const before = text.split("\n");
+  const after = next.split("\n");
+  assert.equal(after.length, before.length + 3);
+  assert.equal(after.filter((line) => !before.includes(line)).length, 4);
+  assert.deepEqual(JSON.parse(next).networks.slice(-3), sites);
+  assert.equal(`${JSON.stringify(JSON.parse(next), null, 2)}\n`, next);
+});
+
+test("every open request is checked, oldest first, and an address asked twice counts once", () => {
+  const listed = ["https://listed-site.com/assistant"];
+  const screened = screenRequests([
+    { number: 12, body: form("https://b-site.com/b_assistant") },
+    { number: 10, body: form("https://a-site.com/a_assistant") },
+    { number: 11, body: form("https://a-site.com/a_assistant/") },
+    { number: 13, body: form("https://listed-site.com/assistant") },
+    { number: 14, body: form("https://c-site.com/c_assistant", false) },
+  ], listed);
+  assert.deepEqual(screened.map((r) => r.number), [10, 11, 12, 13, 14]);
+  assert.deepEqual(screened.filter((r) => r.ok).map((r) => r.network), ["https://a-site.com/a_assistant", "https://b-site.com/b_assistant"]);
+  assert.match(screened[1].reason, /already asked for in #10/);
+  assert.equal(screened[3].listed, true);
+  assert.match(screened[4].reason, /permission box/);
+});
+
+test("the shared pull request names every site and closes every request it lists", () => {
+  const included = [
+    { number: 10, network: "https://a-site.com/a_assistant", stamp: "Cleared", fingerprint: "aaaa1111" },
+    { number: 12, network: "https://b-site.com/b_assistant", stamp: "Cleared with conditions", fingerprint: "bbbb2222" },
+  ];
+  assert.equal(queueTitle(included), "List 2 sites (from #10, #12)");
+  assert.equal(queueTitle(included.slice(0, 1)), "List a-site.com (from #10)");
+  const body = queueBody(included);
+  assert.match(body, /\| #10 \| `https:\/\/a-site\.com\/a_assistant` \| Cleared \| `aaaa1111` \|/);
+  assert.match(body, /\| #12 \| `https:\/\/b-site\.com\/b_assistant` \| Cleared with conditions \| `bbbb2222` \|/);
+  assert.match(body, /^Closes #10$/m);
+  assert.match(body, /^Closes #12$/m);
+});
+
+test("the robot replies once for each version of a request", () => {
+  const body = form("https://a-site.com/a_assistant");
+  const queue = { number: 90, url: "https://github.com/montbaga/agent-customs/pull/90" };
+  const queued = replyFor({ ok: true, network: "https://a-site.com/a_assistant", stamp: "Cleared" }, queue, 2);
+  assert.match(queued.text, /It is in https:\/\/github\.com\/montbaga\/agent-customs\/pull\/90, which lists 2 sites/);
+  const marker = replyMarker(body, queued.outcome);
+  assert.match(marker, /^<!-- list-site [0-9a-f]{12} queued-90 -->$/);
+  const bot = (text) => ({ user: { login: "github-actions[bot]" }, body: text });
+  assert.equal(latestMarker([bot(`Old reply\n\n${replyMarker(body, "refused-1234abcd")}`), bot(`${queued.text}\n\n${marker}`)]), marker);
+  assert.equal(latestMarker([{ user: { login: "someone" }, body: marker }]), "", "only the robot's own replies count");
+  assert.notEqual(replyMarker(`${body}\nedited`, queued.outcome), marker, "an edited request gets a new reply");
+  assert.equal(replyFor({ ok: false, listed: true, network: "https://a-site.com/a_assistant", reason: "x" }, null, 0).outcome, "listed");
+  assert.match(replyFor({ ok: false, reason: "The permission box is not ticked." }, null, 0).text, /^Not listed yet\. The permission box/);
+});
+
+test("the robot's workflow keeps request text out of commands, runs one at a time, and asks for little", async () => {
   const workflow = await read(".github/workflows/list-site.yml");
-  assert.match(workflow, /^\s+ISSUE_BODY: \$\{\{ github\.event\.issue\.body \}\}$/m);
   for (const line of workflow.split("\n").filter((l) => /^\s+run:/.test(l))) assert.doesNotMatch(line, /\$\{\{/, line);
-  assert.doesNotMatch(workflow, /pull_request_target|id-token|actions: write|secrets\./);
-  assert.match(workflow, /types: \[opened, edited, reopened\]/);
+  assert.doesNotMatch(workflow, /pull_request_target|id-token|actions: write|secrets\.|ISSUE_BODY/);
+  assert.match(workflow, /types: \[opened, edited, reopened, closed\]/);
+  assert.match(workflow, /paths: \[tools\/receipt-sites\.json\]/);
+  assert.match(workflow, /group: list-site\n\s+cancel-in-progress: false/);
   const robot = await read("tools/list-site.mjs");
   assert.match(robot, /execFile/);
   assert.doesNotMatch(robot, /\bexec\(|execSync|spawnSync|shell: true/);
+  assert.match(robot, /pr\.isCrossRepository === false/, "a fork's pull request is never taken for the robot's own");
 });
 
 test("the form's field and file names match the link, and blank issues stay on for Wrong result", async () => {
