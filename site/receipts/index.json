@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2026-12-07T20:59:12.901Z",
+  "signedAt": "2026-12-08T07:07:35.659Z",
   "receipts": [
     {
       "network": "https://montbaga.github.io/agent-customs/agent_customs",
@@ -100,9 +100,9 @@
       "path": "voicescape.vercel.app/voicescape_assistant.json",
       "stamp": "Cleared with conditions",
       "verdict": "CONDITIONS",
-      "fingerprint": "sha256:6e079e64841872591b3a9a81788fe6b505a74c59d476ce4c2c27975eaf512f83",
-      "inspectedAt": "2026-12-07T20:59:12.901Z",
-      "expiresAt": "2027-01-11T20:59:12.901Z"
+      "fingerprint": "sha256:afcda66b37f28c958c15dafae7d8012adea27935a0c4364c9e12f25b590e369d",
+      "inspectedAt": "2026-12-08T07:07:35.659Z",
+      "expiresAt": "2027-01-12T07:07:35.659Z"
     },
     {
       "network": "https://montbaga.github.io/agent-customs/samples/ai-check-demo/mcp.json",
