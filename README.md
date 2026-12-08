@@ -36,6 +36,14 @@
 >
 > **Agent Customs is passport control for those partners.** Fixed rules read the partner's files before they run, at no AI cost, and stamp them *Cleared*, *Held for review* or *Entry denied*. It remembers the version you approved, so a silent change gets caught, and it keeps runtime locks on that no clever wording can talk out of a verdict.
 
+**What is included:**
+- **Three protocols, five checks and three runtime locks** — inspects Open Agentic Web networks, Google A2A Agent Cards and MCP servers in under 2 ms with no AI key, traces cross-tool leak paths (`S-TRIFECTA`), pins approved versions against rug pulls, and keeps [three locks](#1--the-runtime-locks) on while partners run (secrets, replies and actions, and a 10-encoding canary). An optional AI double-check can only make a verdict stricter.
+- **One-line drop-in guard** — add [one `<script>` line](#add-it-to-your-site) with a Subresource Integrity fingerprint (or `npm install agent-customs`) to any `agentify-website` site, leaving Cognizant's 65 kit files unchanged. Shown live on the [Main Street Guide](https://montbaga.github.io/agent-customs/practice/) practice site.
+- **Separate-origin key vault and Connect with Otari** — visitor API keys live on [`agent-customs-vault.github.io`](vault/) (memory-only by default, or AES-256 behind a passkey or password, plus one-click Otari OAuth with PKCE), isolated from the page under strict CSP and [Trusted Types](site/trusted-types.js).
+- **Signed ES256 stamps and certificates** — 35-day ECDSA P-256 inspection stamps ([`receipts/index.json`](https://montbaga.github.io/agent-customs/receipts/index.json)), offline and live verification on the **Verify** tab, and a one-click [GitHub listing workflow](#5--signed-stamps-es256) for cleared public sites.
+- **Command line, MCP server, GitHub Action and browser extension** — `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, and the Chrome/Edge [`extension/`](extension/).
+- **247 tests, reproducible benchmark and paper** — **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
+
 <br>
 
 ### Watch it work
