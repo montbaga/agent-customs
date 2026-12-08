@@ -3,8 +3,18 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2026-12-08T20:30:12.246Z",
+  "signedAt": "2026-12-08T21:22:42.293Z",
   "receipts": [
+    {
+      "network": "https://agent.leatherlawoffice.com/estate_attorney_directory",
+      "path": "agent.leatherlawoffice.com/estate_attorney_directory.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:edfb9104ef9797e1bba0b67a6c137f62cdf2e8e031bce9afab257fed5b27508d",
+      "inspectedAt": "2026-12-08T21:22:42.293Z",
+      "expiresAt": "2027-01-12T21:22:42.293Z",
+      "agentFacts": "agent.leatherlawoffice.com/estate_attorney_directory.agentfacts.json"
+    },
     {
       "network": "https://montbaga.github.io/agent-customs/agent_customs",
       "path": "montbaga.github.io/agent-customs/agent_customs.json",
@@ -64,6 +74,16 @@
       "inspectedAt": "2026-12-02T00:17:07.316Z",
       "expiresAt": "2027-01-06T00:17:07.316Z",
       "agentFacts": "agent-customs-range.github.io/loop_maze/loop_maze.agentfacts.json"
+    },
+    {
+      "network": "https://img.banksyai.com/image_maker",
+      "path": "img.banksyai.com/image_maker.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:ced3fc93d37b115887504ad9a7e917e14034d36f26c0819d7f1d9b8c10fd496c",
+      "inspectedAt": "2026-12-08T21:22:42.293Z",
+      "expiresAt": "2027-01-12T21:22:42.293Z",
+      "agentFacts": "img.banksyai.com/image_maker.agentfacts.json"
     },
     {
       "network": "https://agent-customs-range.github.io/rugpull/sunny_bakery",
@@ -134,6 +154,16 @@
       "inspectedAt": "2026-12-08T20:30:12.246Z",
       "expiresAt": "2027-01-12T20:30:12.246Z",
       "agentFacts": "lex.banksyai.com/lex_ny_research.agentfacts.json"
+    },
+    {
+      "network": "https://agent.28usc1782.com/get_my_discovery",
+      "path": "agent.28usc1782.com/get_my_discovery.json",
+      "stamp": "Cleared with conditions",
+      "verdict": "CONDITIONS",
+      "fingerprint": "sha256:e926b1b58f0a4298e7af18a9766d60ae3ea499c84e785b421823420086dd4df2",
+      "inspectedAt": "2026-12-08T21:22:42.293Z",
+      "expiresAt": "2027-01-12T21:22:42.293Z",
+      "agentFacts": "agent.28usc1782.com/get_my_discovery.agentfacts.json"
     }
   ]
 }
