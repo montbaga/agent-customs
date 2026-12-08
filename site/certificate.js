@@ -362,7 +362,7 @@ export function certificateSvg(report, { receiptCheck = null, signedReceipt = nu
   const inspectedTime = report?.inspectedAt ? String(report.inspectedAt).slice(0, 19).replace("T", " ") + "Z" : "—";
   const agentCount = (report?.identity?.agents || []).length;
   const frontAgent = report?.identity?.frontMan || "none";
-  const profile = report?.profile || "Open Agentic Web MVP 0.2";
+  const profile = report?.profile || "Open Agentic Web MVP 0.3";
   const pillW = Math.max(230, Math.min(330, sig.badge.length * 8.1 + 44));
   const pillX = 1336 - pillW;
 

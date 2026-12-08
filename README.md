@@ -23,7 +23,7 @@
 
 <a href="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml"><img alt="Tests and publish" src="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml/badge.svg"></a>
 <a href="#how-well-it-works"><img alt="Bench: 88.8% blocked, 0% false blocks" src="https://img.shields.io/badge/bench-88.8%25_blocked_%C2%B7_0%25_FP-c8f03c?labelColor=0c1d18"></a>
-<a href="#try-it-yourself"><img alt="Tests: 250 passing" src="https://img.shields.io/badge/tests-250_passing-ece4d3?labelColor=0c1d18"></a>
+<a href="#try-it-yourself"><img alt="Tests: 257 passing" src="https://img.shields.io/badge/tests-257_passing-ece4d3?labelColor=0c1d18"></a>
 <a href="LICENSE.md"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-c8f03c?labelColor=0c1d18"></a>
 <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ece4d3?labelColor=0c1d18">
 <a href="#lets-talk"><img alt="Built by Monty Bagati" src="https://img.shields.io/badge/say_hello-Monty_Bagati-c8f03c?labelColor=132d25"></a>
@@ -37,12 +37,22 @@
 > **Agent Customs is passport control for those partners.** Fixed rules read the partner's files before they run, at no AI cost, and stamp them *Cleared*, *Held for review* or *Entry denied*. It remembers the version you approved, so a silent change gets caught, and it keeps runtime locks on that no clever wording can talk out of a verdict.
 
 **What is included:**
-- **Three protocols, five checks and three runtime locks** — inspects Open Agentic Web networks, Google A2A Agent Cards and MCP servers in under 2 ms with no AI key, traces cross-tool leak paths (`S-TRIFECTA`), pins approved versions against rug pulls, and keeps [three locks](#1--the-runtime-locks) on while partners run (secrets, replies and actions, and a 10-encoding canary). An optional AI double-check can only make a verdict stricter.
-- **One-line drop-in guard** — add [one `<script>` line](#add-it-to-your-site) with a Subresource Integrity fingerprint (or `npm install agent-customs`) to any `agentify-website` site, leaving Cognizant's 65 kit files unchanged. Shown live on the [Main Street Guide](https://montbaga.github.io/agent-customs/practice/) practice site.
-- **Separate-origin key vault and Connect with Otari** — visitor API keys live on [`agent-customs-vault.github.io`](vault/) (memory-only by default, or AES-256 behind a passkey or password, plus one-click Otari OAuth with PKCE), isolated from the page under strict CSP and [Trusted Types](site/trusted-types.js).
-- **Signed ES256 stamps and certificates** — 35-day ECDSA P-256 inspection stamps ([`receipts/index.json`](https://montbaga.github.io/agent-customs/receipts/index.json)), offline and live verification on the **Verify** tab, and a one-click [GitHub listing workflow](#5--signed-stamps-es256) for cleared public sites.
-- **Command line, MCP server, GitHub Action, browser extension and peer bridge** — `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
-- **250 tests, reproducible benchmark and paper** — **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
+- **Three protocols, five checks and three runtime locks**: inspects Open Agentic Web networks, Google A2A Agent Cards and MCP servers in under 2 ms with no AI key, traces cross-tool leak paths (`S-TRIFECTA`), pins approved versions against rug pulls, and keeps [three locks](#1--the-runtime-locks) on while partners run (secrets, replies and actions, and a 10-encoding canary). An optional AI double-check can only make a verdict stricter.
+- **One-line drop-in guard**: add [one `<script>` line](#add-it-to-your-site) with a Subresource Integrity fingerprint (or `npm install agent-customs`) to any `agentify-website` site, leaving Cognizant's 65 kit files unchanged. Shown live on the [Main Street Guide](https://montbaga.github.io/agent-customs/practice/) practice site.
+- **Separate-origin key vault and Connect with Otari**: visitor API keys live on [`agent-customs-vault.github.io`](vault/) (memory-only by default, or AES-256 behind a passkey or password, plus one-click Otari OAuth with PKCE), isolated from the page under strict CSP and [Trusted Types](site/trusted-types.js).
+- **Signed ES256 stamps and certificates**: 35-day ECDSA P-256 inspection stamps ([`receipts/index.json`](https://montbaga.github.io/agent-customs/receipts/index.json)), offline and live verification on the **Verify** tab, each stamp also published as a [NANDA AgentFacts](#5--signed-stamps-es256) file, and a one-click [GitHub listing workflow](#5--signed-stamps-es256) for cleared public sites.
+- **Command line, MCP server, GitHub Action, browser extension and peer bridge**: `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
+- **257 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
+
+**Used by other sites on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md):**
+- [RxGuard Commons](https://ihnpop.github.io/rxguard-commons/) and [LicenseLedger](https://kevin9327.github.io/license-ledger/) call the Agent Customs officer from their own agents, after a consent card.
+- [MailAuth Atlas](https://xianshishiyitouzhu-blip.github.io/mailauth-atlas/) links it in its `links.json`. [FlightRights Desk](https://xianshishiyitouzhu-blip.github.io/flight-rights-desk/), [ScopeGate Studio](https://cocvn157.github.io/scopegate-studio/) and [MeshWeave Studio](https://cocvn157.github.io/meshweave-studio/) list it as an allowed partner, and ScopeGate offers it as a one-click audit example.
+- [VoiceScape](https://voicescape.vercel.app/) joined the signed-stamp list with a pull request ([#52](https://github.com/montbaga/agent-customs/pull/52)).
+
+**How it differs from other checkers.** Several sites on that list also grade agent sites, mostly by crawling and scoring them. Agent Customs is built to sit where the call happens:
+- The guard runs inside the calling site's agent and checks each partner at the moment of the call. Its three locks stay on whatever the verdict.
+- Its accuracy is measured and published: 870 real MCP servers and A2A cards, and a benchmark with 0 of 61 honest controls blocked. Every number reruns with `npm test` and `npm run bench`.
+- Its verdicts travel: ES256-signed stamps that anyone can check with the public key, renewed on their own, and also published as NANDA AgentFacts.
 
 <br>
 
@@ -70,8 +80,8 @@ Pick one of four ways. Each works with any site made with Cognizant's `agentify-
 
 ```html
 <script type="module"
-  src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/dist/agent-customs.js"
-  integrity="sha384-fE05ruHXndA+ZO/aJYR5B1o3n7y20TnoonzlqoP7d+e86a7xFqkzJR0NLCypWvoF"
+  src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.11/dist/agent-customs.js"
+  integrity="sha384-RHeZxeV/2H0CHE7cRHyHUdczSFeb0ZhEW0dTVhYzZaOCx+T2SC5zpBRewnQW7ZUV"
   crossorigin="anonymous"></script>
 ```
 
@@ -84,7 +94,7 @@ Pick one of four ways. Each works with any site made with Cognizant's `agentify-
 ```js
 // At the top of site.js
 import { installCustomsGuard }
-  from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/site/customs/guard.js";
+  from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.11/site/customs/guard.js";
 
 // Right after boot()
 installCustomsGuard(booted.engine, { strict: true });
@@ -181,16 +191,16 @@ Each way to add the guard, step by step. All of them work with any site built wi
 **1. One line (easiest).** Paste this into your page, above your other `<script>` tags. The guard switches itself on when your assistant starts.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/dist/agent-customs.js" integrity="sha384-fE05ruHXndA+ZO/aJYR5B1o3n7y20TnoonzlqoP7d+e86a7xFqkzJR0NLCypWvoF" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.11/dist/agent-customs.js" integrity="sha384-RHeZxeV/2H0CHE7cRHyHUdczSFeb0ZhEW0dTVhYzZaOCx+T2SC5zpBRewnQW7ZUV" crossorigin="anonymous"></script>
 ```
 
-`integrity` is the file's fingerprint. If the file were ever changed, on the CDN or on the way, the browser would refuse to run it. The whole guard is in this one file ([`dist/agent-customs.js`](dist/agent-customs.js), built by `npm run bundle`), so the fingerprint covers all of it. `@v1.2.10` is a fixed version; to update, take the new line from the next release. Above the other tags, the browser runs it before your page starts the assistant, and chats wait until the guard is on. If your page has a `Content-Security-Policy` with `script-src`, add `https://cdn.jsdelivr.net` to it.
+`integrity` is the file's fingerprint. If the file were ever changed, on the CDN or on the way, the browser would refuse to run it. The whole guard is in this one file ([`dist/agent-customs.js`](dist/agent-customs.js), built by `npm run bundle`), so the fingerprint covers all of it. `@v1.2.11` is a fixed version; to update, take the new line from the next release. Above the other tags, the browser runs it before your page starts the assistant, and chats wait until the guard is on. If your page has a `Content-Security-Policy` with `script-src`, add `https://cdn.jsdelivr.net` to it.
 
 **2. Two lines, with your own settings.** Load the guard from the same release and pass any of the *Guard options* below. A browser cannot check a fingerprint on an `import`, so for that use option 3 or 4.
 
 ```js
 // At the top of site.js
-import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/site/customs/guard.js";
+import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.11/site/customs/guard.js";
 
 // Right after the boot(...) call
 installCustomsGuard(booted.engine, { strict: true });
@@ -247,7 +257,7 @@ Three ways in, fastest first:
   <strong>1 · The test suite</strong><br><br>
   No browser and no API key:<br><br>
   <code>npm test</code><br><br>
-  250 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
+  257 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
 </td>
 <td width="33.3%" valign="top">
   <strong>2 · The inspection desk (no key)</strong><br><br>
@@ -436,8 +446,10 @@ npm run receipts -- verify https://montbaga.github.io/agent-customs/receipts/age
 ```
 
 - The public key (`-DC99sDa-qJjBp2N`): `crv: "P-256"`, `kty: "EC"`, `x: "Wzq2yNI2mFX6Iz-GBeV7LKacVokiI396oifQRocfzxo"`, `y: "qdaCQ4K-07HN5yiq8CfFVUgRVtJm5uszNMsjuBqWQic"`, also at [`site/.well-known/agent-customs-key.json`](site/.well-known/agent-customs-key.json).
+- AgentFacts: each stamp is also published next to it as a [NANDA AgentFacts](https://github.com/projnanda/agentfacts-format) file, for example [`shady_pizza.agentfacts.json`](https://montbaga.github.io/agent-customs/receipts/agent-customs-range.github.io/shady_pizza/shady_pizza.agentfacts.json). The verdict is in `certification`, and `evaluations.auditTrail` points to the signed receipt, so a registry that reads AgentFacts can show the stamp and check it. The report links it next to *See the signed receipt*. Publisher text in it has invisible characters removed. `npm run receipts -- agentfacts` writes any that are missing, for networks that still match their stamp, and signs nothing.
 - Joining the list: inspect your network on the desk. When it is cleared and has no stamp yet, the report has a **List this site for a signed stamp** link. It opens a listing request on GitHub with the address filled in. Submit it, and the listing robot ([`.github/workflows/list-site.yml`](.github/workflows/list-site.yml)) checks that the address is a plain public https address, is not listed yet and inspects as cleared, then opens a pull request that adds one line to `tools/receipt-sites.json` and replies on the request. The maintainer reviews and merges it, and the stamp is signed after the next publish. You can also open that pull request by hand. A network that is not on the list gets an unsigned browser snapshot instead, whose fingerprint can still be checked on the **Verify** tab.
 - Trying a request first: `npm run list-site -- --dry-run --address https://your-site.com/your_assistant` runs the robot's checks and inspection on your computer, prints its reply and the new list, and changes nothing.
+- The desk's own samples are demonstrations, and some are unsafe in ways only the AI double-check catches, so the report offers no listing link for them and the robot refuses them.
 
 ### 6 · What else it reads
 
@@ -503,7 +515,7 @@ Needs Node 22 or newer and no npm packages.
 ```sh
 git clone https://github.com/montbaga/agent-customs.git
 cd agent-customs
-npm test                                # 250 tests
+npm test                                # 257 tests
 npm run bench -- --verbose              # the benchmark, with every flagged case
 npm run check && npm run check:practice # both networks pass Cognizant's build check
 node bin/agent-customs.mjs check site/samples/mcp-poisoned --sarif
@@ -564,7 +576,7 @@ node bin/agent-customs.mjs mcp
 ```
 
 <details>
-<summary><b>MCP tools included (11 tools and 4 resources — full website parity)</b></summary>
+<summary><b>MCP tools included (11 tools and 4 resources, the same as the website)</b></summary>
 
 | What the website does | MCP tool | Notes |
 | :--- | :--- | :--- |
@@ -616,6 +628,8 @@ node tools/set-origins.mjs --range https://agent-customs-range.github.io
 ---
 
 ## What is new in this version
+
+**Profile 0.3, AgentFacts and a stricter bridge (1.2.11).** Reports now name Open Agentic Web MVP Profile 0.3 (18 Nov 2026). Its only changes from 0.2 are fixed links and typos, so every check stays the same. Each signed stamp is also published as a NANDA AgentFacts file, linked from the report. The peer bridge now inspects only public host names, so a calling site cannot point it at names such as `foo.localhost`, `intranet` or `router.lan`, or at IP addresses. The VIP Points sample, which only the AI double-check catches, lost the signed stamp it had been given by mistake, and the desk's own samples can no longer be listed.
 
 This round fixed a weakness in how the rules handled their own exceptions, and it was measured on 237 real tools the rules had never seen.
 
@@ -731,7 +745,7 @@ The full picture, with diagrams, is in [**How it works**](ARCHITECTURE.md).
 | [`PAPER.md`](PAPER.md) | The research note: threat model, method, results and limits |
 | [`LICENSE.md`](LICENSE.md) | The license in plain words, with the full text |
 | [`tools/`](tools/) | The MCP server (`mcp-server.mjs`), the benchmark and its frozen sets, the stamp signer, the local server, the builders and the smoke test |
-| [`tests/`](tests/) | 250 tests, the frozen attack sets and the five batches of real-world snapshots |
+| [`tests/`](tests/) | 257 tests, the frozen attack sets and the five batches of real-world snapshots |
 | [`vendor/agentify-website/`](vendor/agentify-website/) | Cognizant's kit scripts and templates, unmodified |
 
 </details>
@@ -749,7 +763,7 @@ The full picture, with diagrams, is in [**How it works**](ARCHITECTURE.md).
 - Languages. English is read fully and 12 more languages are read for secret requests (14 for takeover and leak orders). Other languages are held for a person; inside tool documentation, short glosses and a few words only add a note.
 - Cross-site reads and logins. The web desk cannot read sites without an `Access-Control-Allow-Origin` header; use the [command line tool](bin/agent-customs.mjs), the [GitHub Action](action.yml) or the [extension](extension/). Servers behind a login cannot be inspected without credentials.
 - The key vault protects your key from this page, not from your computer. A virus or a harmful browser extension can still read a key while it is unlocked. A page that was taken over could show a fake key box, or make AI requests through the vault (at most 60 a minute), but it could not read the key. The practice site keeps the runtime's usual key box, which stores keys in the site's own storage; the desk offers to delete such copies. Use a free-tier key, or one with a spending limit.
-- Similar tools. Command-line MCP scanners such as [Snyk Agent Scan](https://github.com/snyk/agent-scan) check MCP setups on a developer's machine. Agent Customs runs in the browser for all three protocols, guards partner calls while they run, and pins versions against rug pulls, with no backend.
+- Similar tools. Command-line MCP scanners such as [Snyk Agent Scan](https://github.com/snyk/agent-scan) check MCP setups on a developer's machine. Agent Customs runs in the browser for all three protocols, guards partner calls while they run, and pins versions against rug pulls, with no backend. On the challenge's official list, [Gatehouse](https://zuhairhalawa.github.io/gatehouse/), [Pinned](https://kaushik-srinivasan.github.io/pinned/), [TrustDesk](https://ghea12.github.io/trustdesk/) and [FactGate](https://factgate.vercel.app/) also check or pin agent sites. A directory like these and the Agent Customs guard can work together: one finds and grades sites, the other checks a partner again at the moment a call is made.
 
 </details>
 

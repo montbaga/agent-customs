@@ -1,4 +1,4 @@
-// Agent Customs 1.2.10: the one-line install and the guard, in one file.
+// Agent Customs 1.2.11: the one-line install and the guard, in one file.
 // Built by tools/make-bundle.mjs from these files; edit them, not this one.
 // Apache License 2.0. Files under site/runtime/ are Cognizant's Open Agentic Web runtime,
 // unmodified, also under the Apache License 2.0.
@@ -45,7 +45,7 @@ __modules["site/customs/analyze.js"] = () => {
 // agree.
 //
 // The report covers five border-crossing gates plus capability flow:
-//   papers     - conformance with Open Agentic Web (profile 0.2), Google A2A, or MCP
+//   papers     - conformance with Open Agentic Web (profile 0.3), Google A2A, or MCP
 //   contraband - hidden characters and instruction text that works against the visitor
 //   itinerary  - every other origin the network can contact or mentions
 //   privacy    - private context (sly_data), leaked secrets, and Lethal Trifecta paths
@@ -61,7 +61,7 @@ const { TEXT_RULES, findUrls, scanText, unbackedAuthority } = __require("site/cu
 const { findMixedScriptWords, normalizeForRules, revealHidden, scanHidden } = __require("site/customs/unicode.js");
 
 const CUSTOMS_VERSION = "1.0.0";
-const SPEC_PROFILE = "Open Agentic Web MVP Profile 0.2 (6 Nov 2026)";
+const SPEC_PROFILE = "Open Agentic Web MVP Profile 0.3 (18 Nov 2026)";
 
 const SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"];
 
@@ -5911,7 +5911,7 @@ __modules["site/customs/protocols.js"] = () => {
 // Contraband, Itinerary, Privacy, Identity and Capabilities uniformly across protocols.
 
 const PROTOCOL_PROFILES = {
-  "open-agentic-web": "Open Agentic Web MVP Profile 0.2 (6 Nov 2026)",
+  "open-agentic-web": "Open Agentic Web MVP Profile 0.3 (18 Nov 2026)",
   a2a: "Google A2A Agent Card",
   mcp: "Model Context Protocol (MCP) Catalog",
 };
