@@ -1037,7 +1037,8 @@ async function findReceipt(networkUrl) {
   const entry = (index.receipts || []).find((e) => e.network === networkUrl);
   if (!entry || !key) return null;
   const url = new URL(`receipts/${entry.path}`, location.href).href;
-  return { signed: await loadJson(url), key, url };
+  const factsUrl = entry.agentFacts ? new URL(`receipts/${entry.agentFacts}`, location.href).href : "";
+  return { signed: await loadJson(url), key, url, factsUrl };
 }
 
 async function verifyReportReceipt(report) {
@@ -1083,7 +1084,9 @@ async function showReceipt(report, line) {
   else if (check.matches === false) { state = "warn"; text = `The signed stamp from ${stampDate(r.inspectedAt)} (${r.stamp}) is for an earlier version: this network has changed since.`; }
   else if (check.expired) { state = "warn"; text = `The signed stamp from ${stampDate(r.inspectedAt)} (${r.stamp}) has expired.`; }
   line.replaceChildren(icon("i-seal", "receipt-icon"),
-    h("span", null, text, " ", h("a", { href: found.url, target: "_blank", rel: "noopener noreferrer" }, "See the signed receipt")));
+    h("span", null, text, " ", h("a", { href: found.url, target: "_blank", rel: "noopener noreferrer" }, "See the signed receipt"),
+      found.factsUrl ? [" · ", h("a", { href: found.factsUrl, target: "_blank", rel: "noopener noreferrer",
+        title: "The same stamp as a NANDA AgentFacts file, for agent registries" }, "AgentFacts")] : null));
   line.dataset.state = state;
   line.hidden = false;
 }
@@ -1457,7 +1460,7 @@ function wireBuilderCodeTabs() {
   const snippets = {
     twolines: [
       "// At the top of site.js",
-      "import { installCustomsGuard } from \"https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.10/site/customs/guard.js\";",
+      "import { installCustomsGuard } from \"https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.2.11/site/customs/guard.js\";",
       "",
       "// Right after boot(), with any of the guard's options",
       "installCustomsGuard(booted.engine, { strict: true });",
