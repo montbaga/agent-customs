@@ -23,7 +23,7 @@
 
 <a href="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml"><img alt="Tests and publish" src="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml/badge.svg"></a>
 <a href="#how-well-it-works"><img alt="Bench: 88.8% blocked, 0% false blocks" src="https://img.shields.io/badge/bench-88.8%25_blocked_%C2%B7_0%25_FP-c8f03c?labelColor=0c1d18"></a>
-<a href="#try-it-yourself"><img alt="Tests: 257 passing" src="https://img.shields.io/badge/tests-257_passing-ece4d3?labelColor=0c1d18"></a>
+<a href="#try-it-yourself"><img alt="Tests: 261 passing" src="https://img.shields.io/badge/tests-261_passing-ece4d3?labelColor=0c1d18"></a>
 <a href="LICENSE.md"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-c8f03c?labelColor=0c1d18"></a>
 <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ece4d3?labelColor=0c1d18">
 <a href="#lets-talk"><img alt="Built by Monty Bagati" src="https://img.shields.io/badge/say_hello-Monty_Bagati-c8f03c?labelColor=132d25"></a>
@@ -42,7 +42,7 @@
 - **Separate-origin key vault and Connect with Otari**: visitor API keys live on [`agent-customs-vault.github.io`](vault/) (memory-only by default, or AES-256 behind a passkey or password, plus one-click Otari OAuth with PKCE), isolated from the page under strict CSP and [Trusted Types](site/trusted-types.js).
 - **Signed ES256 stamps and certificates**: 35-day ECDSA P-256 inspection stamps ([`receipts/index.json`](https://montbaga.github.io/agent-customs/receipts/index.json)), offline and live verification on the **Verify** tab, each stamp also published as a [NANDA AgentFacts](#5--signed-stamps-es256) file, and a one-click [GitHub listing workflow](#5--signed-stamps-es256) for cleared public sites.
 - **Command line, MCP server, GitHub Action, browser extension and peer bridge**: `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
-- **257 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
+- **261 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
 
 **Used by other sites on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md):**
 - [RxGuard Commons](https://ihnpop.github.io/rxguard-commons/) and [LicenseLedger](https://kevin9327.github.io/license-ledger/) call the Agent Customs officer from their own agents, after a consent card.
@@ -257,7 +257,7 @@ Three ways in, fastest first:
   <strong>1 · The test suite</strong><br><br>
   No browser and no API key:<br><br>
   <code>npm test</code><br><br>
-  257 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
+  261 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
 </td>
 <td width="33.3%" valign="top">
   <strong>2 · The inspection desk (no key)</strong><br><br>
@@ -447,7 +447,7 @@ npm run receipts -- verify https://montbaga.github.io/agent-customs/receipts/age
 
 - The public key (`-DC99sDa-qJjBp2N`): `crv: "P-256"`, `kty: "EC"`, `x: "Wzq2yNI2mFX6Iz-GBeV7LKacVokiI396oifQRocfzxo"`, `y: "qdaCQ4K-07HN5yiq8CfFVUgRVtJm5uszNMsjuBqWQic"`, also at [`site/.well-known/agent-customs-key.json`](site/.well-known/agent-customs-key.json).
 - AgentFacts: each stamp is also published next to it as a [NANDA AgentFacts](https://github.com/projnanda/agentfacts-format) file, for example [`shady_pizza.agentfacts.json`](https://montbaga.github.io/agent-customs/receipts/agent-customs-range.github.io/shady_pizza/shady_pizza.agentfacts.json). The verdict is in `certification`, and `evaluations.auditTrail` points to the signed receipt, so a registry that reads AgentFacts can show the stamp and check it. The report links it next to *See the signed receipt*. Publisher text in it has invisible characters removed. `npm run receipts -- agentfacts` writes any that are missing, for networks that still match their stamp, and signs nothing.
-- Joining the list: inspect your network on the desk. When it is cleared and has no stamp yet, the report has a **List this site for a signed stamp** link. It opens a listing request on GitHub with the address filled in. Submit it, and the listing robot ([`.github/workflows/list-site.yml`](.github/workflows/list-site.yml)) checks that the address is a plain public https address, is not listed yet and inspects as cleared, then opens a pull request that adds one line to `tools/receipt-sites.json` and replies on the request. The maintainer reviews and merges it, and the stamp is signed after the next publish. You can also open that pull request by hand. A network that is not on the list gets an unsigned browser snapshot instead, whose fingerprint can still be checked on the **Verify** tab.
+- Joining the list: inspect your network on the desk. When it is cleared and has no stamp yet, the report has a **List this site for a signed stamp** link. It opens a listing request on GitHub with the address filled in. Submit it, and the listing robot ([`.github/workflows/list-site.yml`](.github/workflows/list-site.yml)) checks that the address is a plain public https address, is not listed yet and inspects as cleared, then adds it to the one shared pull request that lists every open request, and replies on the request. That pull request is rebuilt from the current list on every change, so requests never conflict; closing a request takes its site out. The maintainer reviews and merges it, and the stamps are signed after the next publish. You can also open that pull request by hand. A network that is not on the list gets an unsigned browser snapshot instead, whose fingerprint can still be checked on the **Verify** tab.
 - Trying a request first: `npm run list-site -- --dry-run --address https://your-site.com/your_assistant` runs the robot's checks and inspection on your computer, prints its reply and the new list, and changes nothing.
 - The desk's own samples are demonstrations, and some are unsafe in ways only the AI double-check catches, so the report offers no listing link for them and the robot refuses them.
 
@@ -515,7 +515,7 @@ Needs Node 22 or newer and no npm packages.
 ```sh
 git clone https://github.com/montbaga/agent-customs.git
 cd agent-customs
-npm test                                # 257 tests
+npm test                                # 261 tests
 npm run bench -- --verbose              # the benchmark, with every flagged case
 npm run check && npm run check:practice # both networks pass Cognizant's build check
 node bin/agent-customs.mjs check site/samples/mcp-poisoned --sarif
@@ -745,7 +745,7 @@ The full picture, with diagrams, is in [**How it works**](ARCHITECTURE.md).
 | [`PAPER.md`](PAPER.md) | The research note: threat model, method, results and limits |
 | [`LICENSE.md`](LICENSE.md) | The license in plain words, with the full text |
 | [`tools/`](tools/) | The MCP server (`mcp-server.mjs`), the benchmark and its frozen sets, the stamp signer, the local server, the builders and the smoke test |
-| [`tests/`](tests/) | 257 tests, the frozen attack sets and the five batches of real-world snapshots |
+| [`tests/`](tests/) | 261 tests, the frozen attack sets and the five batches of real-world snapshots |
 | [`vendor/agentify-website/`](vendor/agentify-website/) | Cognizant's kit scripts and templates, unmodified |
 
 </details>
