@@ -5,6 +5,7 @@ import { compactReport } from "../customs/analyze.js";
 import { PinStore } from "../customs/pins.js";
 import { revealHidden } from "../customs/unicode.js";
 import { CustomsDesk, EXAMPLES, PROTOCOL_SAMPLES } from "../desk.js";
+import { isPublicHostname } from "../list-site.js";
 
 const EVERY_SITE = ["*"];
 const SITE_URL = new URL("../", import.meta.url).href;
@@ -17,7 +18,6 @@ const URL_FIELD = {
 };
 
 const LOOPBACK_HOST = /^(localhost|127(?:\.\d+){3}|\[::1\]|::1)$/i;
-const PRIVATE_HOST = /^(0\.0\.0\.0|10(?:\.\d+){3}|192\.168(?:\.\d+){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d+){2}|169\.254(?:\.\d+){2}|\[(?:fc|fd|fe80)[^\]]*\]|.*\.(?:local|internal))$/i;
 
 function isLoopbackOrigin(origin) {
   try {
@@ -37,17 +37,15 @@ export function checkBridgeTargetUrl(rawUrl, { bridgeOrigin = "", field = "url" 
   if ((parsed.protocol !== "https:" && parsed.protocol !== "http:") || parsed.username || parsed.password) {
     return { ok: false, reason: "Give a public https:// agent address.", field };
   }
-  if (PRIVATE_HOST.test(parsed.hostname)) {
-    return { ok: false, reason: "Private network addresses cannot be inspected through the bridge.", field };
-  }
-  const targetLoopback = LOOPBACK_HOST.test(parsed.hostname);
-  const localDev = isLoopbackOrigin(bridgeOrigin);
-  if (targetLoopback && !localDev) {
+  // Only a bridge running on this computer may reach this computer, for local testing.
+  if (LOOPBACK_HOST.test(parsed.hostname) && isLoopbackOrigin(bridgeOrigin)) return { ok: true, url: parsed.href };
+  if (LOOPBACK_HOST.test(parsed.hostname)) {
     return { ok: false, reason: "Local addresses cannot be inspected from the public bridge.", field };
   }
-  if (parsed.protocol !== "https:" && !(targetLoopback && localDev)) {
-    return { ok: false, reason: "Give an https:// address.", field };
+  if (!isPublicHostname(parsed.hostname)) {
+    return { ok: false, reason: "Private network addresses cannot be inspected through the bridge.", field };
   }
+  if (parsed.protocol !== "https:") return { ok: false, reason: "Give an https:// address.", field };
   return { ok: true, url: parsed.href };
 }
 

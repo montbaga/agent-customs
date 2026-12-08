@@ -84,6 +84,10 @@ test("bridge target checks block private networks and public-bridge loopback whi
   assert.equal(checkBridgeTargetUrl("https://169.254.169.254/latest", { bridgeOrigin: "http://localhost:8080" }).ok, false);
   assert.equal(checkBridgeTargetUrl("https://user:pass@example.com/agent", { bridgeOrigin: SITE_ORIGIN }).ok, false);
   assert.equal(checkBridgeTargetUrl("http://localhost:8081/shady_pizza/shady_pizza", { bridgeOrigin: "http://localhost:8080" }).ok, true);
+  for (const local of ["https://foo.localhost/agent", "https://[::ffff:7f00:1]/agent", "https://[::ffff:c0a8:101]/agent", "https://intranet/agent",
+    "https://router.lan/agent", "https://100.64.0.1/agent", "https://printer.local/agent"]) {
+    assert.equal(checkBridgeTargetUrl(local, { bridgeOrigin: SITE_ORIGIN }).ok, false, local);
+  }
 });
 
 test("another site calling customs_officer gets live inspections, decoded details and diffs without touching browser storage", async () => {

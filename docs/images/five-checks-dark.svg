@@ -41,7 +41,7 @@
     <text x="43" y="30" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#c8f03c">01 · MVP</text>
     <circle cx="192" cy="26" r="4" fill="#c8f03c" class="g1"/>
     <text x="16" y="64" class="sans" font-size="18" font-weight="700" fill="#ece4d3">Papers</text>
-    <text x="16" y="88" class="sans" font-size="12.5" fill="#cfc7b5">Spec checks (profile 0.2),</text>
+    <text x="16" y="88" class="sans" font-size="12.5" fill="#cfc7b5">Spec checks (profile 0.3),</text>
     <text x="16" y="106" class="sans" font-size="12.5" fill="#cfc7b5">CORS headers &amp; exposed</text>
     <text x="16" y="124" class="sans" font-size="12.5" fill="#cfc7b5">keys in public files.</text>
   </g>

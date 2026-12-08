@@ -18,7 +18,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { LISTABLE_VERDICTS, listableAddress } from "../site/list-site.js";
+import { DEMO_SAMPLES, LISTABLE_VERDICTS, listableAddress } from "../site/list-site.js";
 import { inspectWeb } from "./inspect-local.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,6 +60,7 @@ export function permissionGiven(body) {
 export function checkRequest(body, listed) {
   const typed = requestedAddress(body);
   if (!typed) return { ok: false, reason: "The request has no network address." };
+  if (typed.toLowerCase().startsWith(DEMO_SAMPLES)) return { ok: false, reason: "Agent Customs' own samples are demonstrations, so they are not listed." };
   const network = listableAddress(typed);
   if (!network) {
     return { ok: false, reason: "The address is not a plain public https address. It should look like https://your-site.com/your_assistant, with no IP address, port, user name or unusual characters." };

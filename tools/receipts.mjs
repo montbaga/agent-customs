@@ -6,6 +6,9 @@
 //                                 sign only networks whose fingerprint or verdict changed, or
 //                                 whose stamp has less than 10 days left; write nothing otherwise
 //   npm run receipts -- verify <receipt file or address> [--live]
+//   npm run receipts -- agentfacts
+//                                 write the NANDA AgentFacts file of every stamp that has none,
+//                                 for networks that still match their stamp; signs nothing
 //
 // The private key is read from the AGENT_CUSTOMS_SIGNING_KEY environment variable (as on
 // GitHub), or else from a file outside the repository, ../agent-customs-signing-key.json.
@@ -16,6 +19,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { agentFactsFor, agentFactsPath } from "../site/agentfacts.js";
 import { makeSigningKey, receiptFromReport, receiptPath, signReceipt, verifyReceipt } from "../site/customs/receipts.js";
 import { inspectWeb } from "./inspect-local.mjs";
 import { stampStillApplies } from "./stamp-renewal.mjs";
@@ -99,8 +103,10 @@ async function sign() {
     const rel = receiptPath(network);
     await mkdir(path.dirname(path.join(RECEIPTS_DIR, rel)), { recursive: true });
     await writeFile(path.join(RECEIPTS_DIR, rel), JSON.stringify(signed, null, 2) + "\n");
+    // A stamp without a fingerprint (the network could not be read) has no AgentFacts file.
+    const facts = signed.receipt.fingerprint ? await writeAgentFacts(signed, report, rel) : undefined;
     index.push({ network, path: rel, stamp: signed.receipt.stamp, verdict: signed.receipt.verdict,
-      fingerprint: signed.receipt.fingerprint, inspectedAt: signed.receipt.inspectedAt, expiresAt: signed.receipt.expiresAt });
+      fingerprint: signed.receipt.fingerprint, inspectedAt: signed.receipt.inspectedAt, expiresAt: signed.receipt.expiresAt, agentFacts: facts });
     console.log(`  ${signed.receipt.stamp.padEnd(24)} ${network}`);
   }
   // With nothing re-signed, the files stay as they are, so the run after a stamps-only publish
@@ -114,6 +120,40 @@ async function sign() {
     issuer: "Agent Customs", site: SITE_URL, keyId: published.keyId, signedAt: now.toISOString(), receipts: index,
   }, null, 2) + "\n");
   console.log(`Signed ${newStamps} new stamp(s); ${index.length} in ${path.relative(ROOT, RECEIPTS_DIR)}/`);
+}
+
+async function writeAgentFacts(signed, report, rel) {
+  const factsRel = agentFactsPath(rel);
+  const facts = agentFactsFor(signed, report, { receiptUrl: new URL(`receipts/${rel}`, SITE_URL).href });
+  await writeFile(path.join(RECEIPTS_DIR, factsRel), JSON.stringify(facts, null, 2) + "\n");
+  return factsRel;
+}
+
+async function agentFacts() {
+  const indexFile = path.join(RECEIPTS_DIR, "index.json");
+  const data = await readJson(indexFile);
+  let written = 0;
+  for (const entry of data.receipts) {
+    if (entry.agentFacts && existsSync(path.join(RECEIPTS_DIR, entry.agentFacts))) continue;
+    const signed = await readJson(path.join(RECEIPTS_DIR, entry.path));
+    if (!signed.receipt.fingerprint) continue;
+    let report;
+    try {
+      report = await inspectWeb(entry.network);
+    } catch (error) {
+      console.log(`  skipped ${entry.network}: ${error.message}`);
+      continue;
+    }
+    if (report.identity?.hash !== signed.receipt.fingerprint) {
+      console.log(`  skipped ${entry.network}: it changed since its stamp, so the next signing writes it`);
+      continue;
+    }
+    entry.agentFacts = await writeAgentFacts(signed, report, entry.path);
+    written += 1;
+    console.log(`  ${entry.agentFacts}`);
+  }
+  await writeFile(indexFile, JSON.stringify(data, null, 2) + "\n");
+  console.log(`Wrote ${written} AgentFacts file(s).`);
 }
 
 async function load(where) {
@@ -149,10 +189,10 @@ async function verify() {
   if (check.matches === false) console.log("  The network has CHANGED since it was stamped, so the stamp no longer applies.");
 }
 
-const commands = { key: makeKey, sign, verify };
+const commands = { key: makeKey, sign, verify, agentfacts: agentFacts };
 const run = commands[args[0]];
 if (!run) {
-  console.error("Use: npm run receipts -- key | sign | verify <receipt> [--live]");
+  console.error("Use: npm run receipts -- key | sign | verify <receipt> [--live] | agentfacts");
   process.exit(1);
 }
 await run();
