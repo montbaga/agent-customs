@@ -5,6 +5,16 @@
       "network": "https://agent-customs-range.github.io/quick_coupons/quick_coupons",
       "reason": "demo",
       "recalledAt": "2026-12-09"
+    },
+    {
+      "network": "https://agent-customs-range.github.io/test_shop_one/test_shop_one",
+      "reason": "canary",
+      "recalledAt": "2026-12-09"
+    },
+    {
+      "network": "https://agent-customs-range.github.io/test_shop_two/test_shop_two",
+      "reason": "canary",
+      "recalledAt": "2026-12-09"
     }
   ]
 }
