@@ -4,6 +4,8 @@
 #   The publish that the new stamps start finds nothing changed, so the chain stops there.
 # - On the 1st of each month, and when started by hand: signs every stamp again (each is valid
 #   for 35 days).
+# - Each run also signs the recall list (site/receipts/recalls.json) when tools/recall-sites.json
+#   changed, so a merged recall reaches every guard after the next publish.
 # Needs the repository secret AGENT_CUSTOMS_SIGNING_KEY: the contents of the private key file
 # made by `npm run receipts -- key`. Without that secret, nothing is signed.
 name: Sign fresh stamps
