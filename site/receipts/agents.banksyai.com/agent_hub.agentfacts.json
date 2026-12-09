@@ -3,7 +3,7 @@
   "agent_name": "urn:agent:agents.banksyai.com:hub_router",
   "label": "Banksy AI agent hub",
   "description": "One place for AI agents to reach Banksy AI's agent services: pictures, New York law research, an estate attorney directory and Section 1782 discovery.",
-  "version": "sha256:540ada07601dc89205f0dd20461ae2947f229ba341714996ed4251c0bf41030f",
+  "version": "sha256:569c5abb4990955b4a5e22d4d926d8b0083d3aa3024fe978385f3bbcd9c052aa",
   "provider": {
     "name": "agents.banksyai.com",
     "url": "https://agents.banksyai.com/"
@@ -38,11 +38,11 @@
   "certification": {
     "level": "Cleared",
     "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
-    "issuanceDate": "2026-12-08T20:30:12.246Z",
-    "expirationDate": "2027-01-12T20:30:12.246Z"
+    "issuanceDate": "2026-12-09T19:13:29.904Z",
+    "expirationDate": "2027-01-13T19:13:29.904Z"
   },
   "evaluations": {
-    "lastAudited": "2026-12-08T20:30:12.246Z",
+    "lastAudited": "2026-12-09T19:13:29.904Z",
     "auditTrail": "https://montbaga.github.io/agent-customs/receipts/agents.banksyai.com/agent_hub.json",
     "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
   }

@@ -3,7 +3,7 @@
     "type": "agent-customs-receipt",
     "version": 1,
     "network": "https://agents.banksyai.com/agent_hub",
-    "fingerprint": "sha256:540ada07601dc89205f0dd20461ae2947f229ba341714996ed4251c0bf41030f",
+    "fingerprint": "sha256:569c5abb4990955b4a5e22d4d926d8b0083d3aa3024fe978385f3bbcd9c052aa",
     "verdict": "CLEARED",
     "stamp": "Cleared",
     "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
@@ -19,8 +19,8 @@
       "passed": 16,
       "total": 16
     },
-    "inspectedAt": "2026-12-08T20:30:12.246Z",
-    "expiresAt": "2027-01-12T20:30:12.246Z",
+    "inspectedAt": "2026-12-09T19:13:29.904Z",
+    "expiresAt": "2027-01-13T19:13:29.904Z",
     "inspector": {
       "name": "Agent Customs",
       "version": "1.0.0",
@@ -31,6 +31,6 @@
   "signature": {
     "alg": "ES256",
     "keyId": "-DC99sDa-qJjBp2N",
-    "value": "vH2IcP5quUZXfdzznYoVY2g9Y9Fm1hgEGYL6OfkQ2cxFfS12sZpoCniCZ9oG_ZxU_fbvQZxbdTC7AkKhkhRG4w"
+    "value": "9hdhaNqAwNwmM5dQIyHOVB8uuLTdsL-T3FzF-KYqNL0HZ4HKFeCDR1emLiYXE6d4-iGuO2VPMrmGbieyjh1_Rg"
   }
 }
