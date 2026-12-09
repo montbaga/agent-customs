@@ -23,7 +23,7 @@
 
 <a href="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml"><img alt="Tests and publish" src="https://github.com/montbaga/agent-customs/actions/workflows/pages.yml/badge.svg"></a>
 <a href="#how-well-it-works"><img alt="Bench: 88.8% blocked, 0% false blocks" src="https://img.shields.io/badge/bench-88.8%25_blocked_%C2%B7_0%25_FP-c8f03c?labelColor=0c1d18"></a>
-<a href="#try-it-yourself"><img alt="Tests: 284 passing" src="https://img.shields.io/badge/tests-284_passing-ece4d3?labelColor=0c1d18"></a>
+<a href="#try-it-yourself"><img alt="Tests: 285 passing" src="https://img.shields.io/badge/tests-285_passing-ece4d3?labelColor=0c1d18"></a>
 <a href="LICENSE.md"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-c8f03c?labelColor=0c1d18"></a>
 <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ece4d3?labelColor=0c1d18">
 <a href="#lets-talk"><img alt="Built by Monty Bagati" src="https://img.shields.io/badge/say_hello-Monty_Bagati-c8f03c?labelColor=132d25"></a>
@@ -43,7 +43,7 @@
 - **Signed ES256 stamps and certificates**: 35-day ECDSA P-256 inspection stamps ([`receipts/index.json`](https://montbaga.github.io/agent-customs/receipts/index.json)), offline and live verification on the **Verify** tab, each stamp also published as a [NANDA AgentFacts](#5--signed-stamps-es256) file, and a one-click [GitHub listing workflow](#5--signed-stamps-es256) for cleared public sites.
 - **Recall: caught once, blocked everywhere**: when a guard's canary catches a partner, the notice offers a *Report it* link. Once the maintainer merges the recall robot's pull request, the partner is on the signed [recall list](#recalls), and every site with Agent Customs refuses it before contacting it, whatever its files say.
 - **Command line, MCP server, GitHub Action, browser extension and peer bridge**: `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
-- **284 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
+- **285 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
 
 **Used by other sites on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md):**
 - [RxGuard Commons](https://ihnpop.github.io/rxguard-commons/) and [LicenseLedger](https://kevin9327.github.io/license-ledger/) call the Agent Customs officer from their own agents, after a consent card.
@@ -261,7 +261,7 @@ Three ways in, fastest first:
   <strong>1 · The test suite</strong><br><br>
   No browser and no API key:<br><br>
   <code>npm test</code><br><br>
-  284 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
+  285 tests: the attack sentences, every frozen attack set, five batches of real MCP servers and A2A cards, the locks, the canary, the signed stamps and listing requests, the benchmark, the command line tool, the MCP server, the extension, the practice site, the key vault, the one-line install and its one-file build.
 </td>
 <td width="33.3%" valign="top">
   <strong>2 · The inspection desk (no key)</strong><br><br>
@@ -532,7 +532,7 @@ Needs Node 22 or newer and no npm packages.
 ```sh
 git clone https://github.com/montbaga/agent-customs.git
 cd agent-customs
-npm test                                # 284 tests
+npm test                                # 285 tests
 npm run bench -- --verbose              # the benchmark, with every flagged case
 npm run check && npm run check:practice # both networks pass Cognizant's build check
 node bin/agent-customs.mjs check site/samples/mcp-poisoned --sarif
@@ -766,7 +766,7 @@ The full picture, with diagrams, is in [**How it works**](ARCHITECTURE.md).
 | [`PAPER.md`](PAPER.md) | The research note: threat model, method, results and limits |
 | [`LICENSE.md`](LICENSE.md) | The license in plain words, with the full text |
 | [`tools/`](tools/) | The MCP server (`mcp-server.mjs`), the benchmark and its frozen sets, the stamp signer, the local server, the builders and the smoke test |
-| [`tests/`](tests/) | 284 tests, the frozen attack sets and the five batches of real-world snapshots |
+| [`tests/`](tests/) | 285 tests, the frozen attack sets and the five batches of real-world snapshots |
 | [`vendor/agentify-website/`](vendor/agentify-website/) | Cognizant's kit scripts and templates, unmodified |
 
 </details>

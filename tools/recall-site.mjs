@@ -11,7 +11,7 @@
 // (site/list-site.js) and must not be recalled already. The robot inspects it again, so the
 // maintainer sees what its files say today, but it cannot see what happened in the visitor's
 // browser: only the maintainer decides, by merging. Every address that passes goes into one pull
-// request on the branch recall/queue that adds it to tools/recall-sites.json. Git and gh run with
+// request on the branch recall-queue that adds it to tools/recall-sites.json. Git and gh run with
 // fixed arguments and no shell. The only text from a request that is ever repeated is the
 // address, after it passed the rule.
 
@@ -24,7 +24,9 @@ import { BOT, formAnswer, gh, git, hash, latestMarker, pushQueue, replyMarker } 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RECALLS_FILE = path.join(ROOT, "tools", "recall-sites.json");
-const QUEUE_BRANCH = "recall/queue";
+// No slash: Git cannot hold "recall/queue" next to a branch named "recall", as a merged pull
+// request's branch can be.
+export const QUEUE_BRANCH = "recall-queue";
 const ROBOT = "recall-site";
 // The form's "What was caught" options, as GitHub writes them into the request, and their codes.
 export const CAUGHT = Object.freeze({

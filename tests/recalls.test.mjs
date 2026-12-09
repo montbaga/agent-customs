@@ -18,7 +18,7 @@ import { CustomsDesk, RANGE_ORIGIN } from "../site/desk.js";
 import { fsFetch } from "../tools/fs-fetch.mjs";
 import { checkRequest, latestMarker, replyMarker } from "../tools/list-site.mjs";
 import {
-  CAUGHT, checkRecallRequest, recallQueueBody, recallQueueTitle, recallReplyFor, screenRecallRequests, withRecalls,
+  CAUGHT, QUEUE_BRANCH, checkRecallRequest, recallQueueBody, recallQueueTitle, recallReplyFor, screenRecallRequests, withRecalls,
 } from "../tools/recall-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -206,6 +206,11 @@ test("adding recalls keeps the file's layout, and the pull request leaves the de
   const comments = [{ user: { login: "github-actions[bot]" }, body: `hi\n\n${replyMarker("x", "recalled", "recall-site")}` }];
   assert.equal(latestMarker(comments), "", "the listing robot ignores the recall robot's replies");
   assert.equal(latestMarker(comments, "recall-site"), replyMarker("x", "recalled", "recall-site"));
+});
+
+test("the recall robot's branch cannot be blocked by a branch named after it", () => {
+  // Git refuses "recall/queue" while a branch "recall" exists (#94 and #95 failed on that).
+  assert.doesNotMatch(QUEUE_BRANCH, /\//);
 });
 
 test("the listing robot does not list a recalled address", () => {
