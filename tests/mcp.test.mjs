@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { createAgentCustomsMcp } from "../tools/mcp-server.mjs";
+import { aiRouterProblem, createAgentCustomsMcp } from "../tools/mcp-server.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -182,6 +182,46 @@ test("approvals persist on disk across MCP restarts and catch overnight rug pull
     assert.ok(stateAfterForget.data.inspectedReports.some((r) => r.url.includes("sunny_bakery")));
   } finally {
     await rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test("the MCP server sends the AI key only over https, or over http on this computer", async () => {
+  assert.equal(aiRouterProblem("https://api.groq.com/openai/v1"), "");
+  assert.equal(aiRouterProblem("http://localhost:11434/v1"), "");
+  assert.equal(aiRouterProblem("http://127.0.0.1:4000/v1"), "");
+  assert.match(aiRouterProblem("http://gateway.example.com/v1"), /must start with https:\/\//);
+  assert.match(aiRouterProblem("https://user:secret@gateway.example.com/v1"), /user name or password/);
+  assert.match(aiRouterProblem("not an address"), /not a web address/);
+
+  const saved = { key: process.env.AGENT_CUSTOMS_AI_KEY, router: process.env.AGENT_CUSTOMS_AI_ROUTER };
+  const logError = console.error;
+  const logged = [];
+  const sent = [];
+  try {
+    process.env.AGENT_CUSTOMS_AI_KEY = "sk-proj-test-not-a-real-key";
+    process.env.AGENT_CUSTOMS_AI_ROUTER = "http://gateway.example.com/v1";
+    console.error = (message) => logged.push(String(message));
+    const mcp = createAgentCustomsMcp({
+      pinsFile: false,
+      cwd: ROOT,
+      fetchImpl: async (url, init = {}) => {
+        sent.push({ url: String(url), headers: JSON.stringify(init.headers || {}) });
+        return new Response("{}", { status: 404 });
+      },
+    });
+    const toggle = await callTool(mcp, "configure_ai_check", { enabled: true });
+    assert.equal(toggle.data.state, "needs-key");
+    assert.match(toggle.data.note, /https:\/\/ \(http:\/\/ only for localhost\)/);
+    const report = await callTool(mcp, "inspect_agent", { target: "ai-check-demo", aiDoubleCheck: true });
+    assert.match(report.data.aiDoubleCheck, /^needs-key: AGENT_CUSTOMS_AI_ROUTER must start with https:\/\//);
+    assert.deepEqual(sent.filter((r) => r.headers.includes("sk-proj-test")), [], "no request carried the key");
+    assert.equal(logged.filter((m) => m.includes("AGENT_CUSTOMS_AI_ROUTER")).length, 1, "the reason is logged once");
+  } finally {
+    console.error = logError;
+    for (const [name, value] of [["AGENT_CUSTOMS_AI_KEY", saved.key], ["AGENT_CUSTOMS_AI_ROUTER", saved.router]]) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
   }
 });
 

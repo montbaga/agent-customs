@@ -87,6 +87,19 @@ export function providerHeaders(router, key, hasBody) {
   return headers;
 }
 
+/**
+ * Text with every copy of the key replaced. An AI service or gateway can repeat the request's
+ * Authorization header in an error reply, and the page shows and saves error replies.
+ *
+ * :param text: A reply from the AI service.
+ * :param key: The key the vault sent.
+ */
+export function withoutKey(text, key) {
+  const secret = String(key || "");
+  if (secret.length < 8) return String(text ?? "");
+  return String(text ?? "").split(secret).join("[key removed]");
+}
+
 /** At most `limit` requests in any `windowMs`. */
 export class RateLimit {
   constructor(limit = 60, windowMs = 60_000, now = () => Date.now()) {

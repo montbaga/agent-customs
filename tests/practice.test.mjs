@@ -15,6 +15,43 @@ import { AgentNetwork } from "../practice/runtime/kernel.js";
 import { TraceBus } from "../practice/runtime/trace.js";
 import { inspectNetworkUrl } from "../site/customs/inspect.js";
 import { RANGE_ORIGIN } from "../site/desk.js";
+
+test("the practice site keeps the AI key in memory and clears keys earlier versions saved", async () => {
+  class MemoryStorage {
+    constructor() { this.saved = new Map(); }
+    get length() { return this.saved.size; }
+    key(i) { return [...this.saved.keys()][i] ?? null; }
+    getItem(name) { return this.saved.has(name) ? this.saved.get(name) : null; }
+    setItem(name, value) { this.saved.set(name, String(value)); }
+    removeItem(name) { this.saved.delete(name); }
+  }
+  const before = { Storage: globalThis.Storage, localStorage: globalThis.localStorage, sessionStorage: globalThis.sessionStorage };
+  const local = new MemoryStorage();
+  const session = new MemoryStorage();
+  local.setItem("nsweb-byok-profiles-v1", "{\"profiles\":[{\"key\":\"old-saved-key\"}]}");
+  local.setItem("agent-customs-pins", "kept");
+  session.setItem("nsweb-byok-tab-key", "old-tab-key");
+  Object.assign(globalThis, { Storage: MemoryStorage, localStorage: local, sessionStorage: session });
+  try {
+    const page = await readFile(path.join(ROOT, "practice", "index.html"), "utf8");
+    assert.ok(page.indexOf('src="key-memory.js"') < page.indexOf('src="site.js"'), "key-memory.js loads before the runtime");
+    await import("../practice/key-memory.js");
+    assert.deepEqual([...local.saved.keys()], ["agent-customs-pins"], "old keys are removed, other entries stay");
+    assert.equal(session.saved.size, 0);
+    local.setItem("nsweb-byok-profiles-v1", "new-profile");
+    session.setItem("nsweb-byok-tab-key", "new-tab-key");
+    assert.equal(local.getItem("nsweb-byok-profiles-v1"), "new-profile");
+    assert.equal(session.getItem("nsweb-byok-tab-key"), "new-tab-key");
+    assert.equal(local.getItem("nsweb-byok-tab-key"), null, "the two storages stay apart");
+    assert.ok(!local.saved.has("nsweb-byok-profiles-v1") && !session.saved.has("nsweb-byok-tab-key"), "nothing reaches browser storage");
+    local.removeItem("nsweb-byok-profiles-v1");
+    assert.equal(local.getItem("nsweb-byok-profiles-v1"), null);
+    local.setItem("theme", "dark");
+    assert.equal(local.saved.get("theme"), "dark", "other entries are saved as usual");
+  } finally {
+    Object.assign(globalThis, before);
+  }
+});
 import { fsFetch } from "../tools/fs-fetch.mjs";
 import { COPIED_FOLDERS, FONTS } from "../tools/make-practice.mjs";
 import { ScriptedModel } from "./scripted_model.mjs";

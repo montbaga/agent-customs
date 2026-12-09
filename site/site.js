@@ -138,7 +138,7 @@ export class AssistantMount {
       addProviders(API_KEY_PROVIDERS);
       let setup = readModelSetup();
       if (setup && vault?.status) await vault.ask("use", setup);
-      // Never a saved key: the practice site, on this same address, saves keys the old way.
+      // Never a saved key: older versions of the practice site, on this same address, saved keys the old way.
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
