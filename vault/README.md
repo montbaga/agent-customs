@@ -7,7 +7,7 @@ Agent Customs reads agent files written by strangers. If one of them ever found 
 ## How it works
 
 1. You paste your key into the vault's box. The page around it never sees it. With an [Otari](https://otari.ai) account you can press *Connect with Otari* instead: otari.ai opens in a small window, you approve a key with a spending limit, and the key comes straight back to the vault.
-2. When Agent Customs needs the AI, it asks the vault. The vault adds the key, sends the request to your AI company, and passes back only the answer.
+2. When Agent Customs needs the AI, it asks the vault. The vault adds the key, sends the request to your AI company, and passes back only the answer. An error reply is read whole first and passed back with the key removed, in case a gateway repeats it.
 3. The vault sends a key only to the AI company it belongs to, or to the one address you typed into the vault yourself. The page cannot choose where a key goes.
 4. The vault only answers Agent Customs (`montbaga.github.io`), and only two kinds of request: list the models, and chat. It sends at most 60 a minute.
 

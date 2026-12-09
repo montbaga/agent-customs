@@ -10,7 +10,7 @@
 import {
   CUSTOM, IDLE_LOCK_MS, MIN_PASSWORD, OTARI, PASSWORD_ROUNDS, PROVIDERS, RateLimit, allowedPage, checkRequest, cleanTheme,
   fromBase64, lockKeys, otariAuthorizeUrl, otariKey, otariReply, otariSignIn, passkeyLock, passwordLock, providerForKey,
-  providerHeaders, providerNamed, randomBytes, serviceAddress, toBase64, unlockKeys,
+  providerHeaders, providerNamed, randomBytes, serviceAddress, toBase64, unlockKeys, withoutKey,
 } from "./vault-core.js";
 
 const SESSION = "vault-session";
@@ -488,7 +488,12 @@ async function relay(port, { path, method, body }) {
       headers: providerHeaders(s.active, entry.key, method === "POST"),
     });
     port.postMessage({ head: { status: response.status, statusText: response.statusText, type: response.headers.get("content-type") || "" } });
-    if (response.body) {
+    if (!response.ok) {
+      // An error reply is read whole, so the key can be taken out before the page sees it.
+      const text = withoutKey((await response.text()).slice(0, 65_536), entry.key);
+      const bytes = new TextEncoder().encode(text);
+      port.postMessage({ chunk: bytes.buffer }, [bytes.buffer]);
+    } else if (response.body) {
       const reader = response.body.getReader();
       for (;;) {
         const { value, done } = await reader.read();

@@ -108,6 +108,8 @@ const ai = http.createServer(async (req, res) => {
   }
   if (req.headers.authorization !== `Bearer ${KEY}`) { reply(res, 401, JSON.stringify({ error: { message: "invalid api key" } })); return; }
   if (req.url === "/v1/models") { reply(res, 200, JSON.stringify({ data: [{ id: "stand-in-model" }] })); return; }
+  // A gateway that repeats the request's Authorization header in its error.
+  if (body.includes("ECHO_AUTH")) { reply(res, 502, JSON.stringify({ error: { message: `upstream refused: Authorization: ${req.headers.authorization}` } })); return; }
   if (req.url !== "/v1/chat/completions") { reply(res, 404, "{}"); return; }
   const text = body.includes("UNTRUSTED_INPUT")
     ? JSON.stringify(body.includes("twenty-four words")
@@ -253,6 +255,10 @@ try {
   // 3. Chat, and the AI double-check.
   const answer = await chat("hello");
   check(/stand-in AI/.test(answer), "the officer answers through the vault", answer.slice(0, 80));
+  const echoed = await b.evaluate(`fetch("https://key-vault.invalid/v1/chat/completions", { method: "POST",
+    body: JSON.stringify({ model: "stand-in-model", messages: [{ role: "user", content: "ECHO_AUTH" }] }) }).then(async (r) => r.status + " " + await r.text())`);
+  check(echoed.startsWith("502") && echoed.includes("[key removed]") && !echoed.includes(KEY),
+    "an error reply that repeats the key reaches the page without it", echoed.slice(0, 120));
   await b.evaluate("document.querySelector('#ai-check').getAttribute('aria-checked') === 'true' || document.querySelector('#ai-check').click(); true");
   await b.evaluate(`(() => { document.querySelector('#inspect-url').value = new URL('samples/ai-check-demo/mcp.json', location.href).href; document.querySelector('#inspect-form').requestSubmit(); return true; })()`);
   await b.waitFor("!document.querySelector('#report').hidden && document.querySelector('#inspect-button').textContent === 'Inspect a network' && document.querySelector('#report-title')", 30000);
@@ -401,7 +407,7 @@ try {
   const alone = await b.evaluate("document.body.textContent.trim() + ' | inputs: ' + document.querySelectorAll('input').length");
   check(/Open it from Agent Customs/.test(alone) && /inputs: 0/.test(alone), "the vault opened on its own takes no key", alone.slice(0, 90));
 
-  const problems = b.problems.filter((p) => !/the server responded with a status of (?:400|401)|ERR_NAME_NOT_RESOLVED|ERR_BLOCKED_BY_CLIENT/.test(p));
+  const problems = b.problems.filter((p) => !/the server responded with a status of (?:400|401|502)|ERR_NAME_NOT_RESOLVED|ERR_BLOCKED_BY_CLIENT/.test(p));
   check(problems.length === 0, "no page errors or blocked scripts", problems.slice(0, 3).join(" / "));
 } catch (error) {
   failures.push(String(error.message || error));

@@ -166,7 +166,7 @@ function resolveKnownSample(raw) {
 
 function buildInstallSnippets() {
   return {
-    oneLineScript: `<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/dist/agent-customs.js" integrity="sha384-RHeZxeV/2H0CHE7cRHyHUdczSFeb0ZhEW0dTVhYzZaOCx+T2SC5zpBRewnQW7ZUV" crossorigin="anonymous"></script>`,
+    oneLineScript: `<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/dist/agent-customs.js" integrity="sha384-vlLR56WS+YFLfRx14MaFQJLbzdYcpC0o4L3DGGcDCpxjUsats+3jFdnq9iOnAoGp" crossorigin="anonymous"></script>`,
     twoLines: `import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/site/customs/guard.js";\ninstallCustomsGuard(booted.engine, { strict: true });`,
     npm: `npm install agent-customs\nimport { installCustomsGuard } from "agent-customs";\ninstallCustomsGuard(booted.engine);`,
     cli: `npx agent-customs check https://your-site.example/\nnpx agent-customs check ./my-network --strict\nnpx agent-customs mcp`,
@@ -315,12 +315,33 @@ function detectAiProvider(apiKey) {
   return best;
 }
 
-function createEnvLlmClient(fetchImpl) {
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/**
+ * Why the AI key may not be sent to this address, or "" when it may. Like the key vault, only
+ * https is allowed, or http on this computer, so the key never travels unencrypted.
+ *
+ * :param router: The AI service's base address.
+ */
+export function aiRouterProblem(router) {
+  let url;
+  try { url = new URL(router); } catch { return "AGENT_CUSTOMS_AI_ROUTER is not a web address."; }
+  if (url.username || url.password) return "AGENT_CUSTOMS_AI_ROUTER must not contain a user name or password.";
+  if (url.protocol === "https:" || (url.protocol === "http:" && LOOPBACK_HOSTS.has(url.hostname))) return "";
+  return "AGENT_CUSTOMS_AI_ROUTER must start with https:// (http:// only for localhost), so the AI key is never sent unencrypted.";
+}
+
+function createEnvLlmClient(fetchImpl, onProblem = () => {}) {
   const apiKey = String(process.env.AGENT_CUSTOMS_AI_KEY || "").trim();
   if (!apiKey) return null;
 
   const detected = detectAiProvider(apiKey);
   const router = String(process.env.AGENT_CUSTOMS_AI_ROUTER || detected?.router || "https://api.openai.com/v1").replace(/\/+$/, "");
+  const problem = aiRouterProblem(router);
+  if (problem) {
+    onProblem(problem);
+    return null;
+  }
   const model = String(process.env.AGENT_CUSTOMS_AI_MODEL || detected?.model || "gpt-5.5").trim();
   const providerName = detected?.name || "Custom OpenAI-compatible";
 
@@ -393,6 +414,9 @@ export function createAgentCustomsMcp(options = {}) {
   const reportPinKeys = new WeakMap();
   const reportReceipts = new WeakMap();
 
+  // Why the AI double-check cannot start, when the key is set but its address is refused.
+  let aiProblem = "";
+  let loggedProblem = "";
   function getAiAdapter() {
     if (typeof options.aiJudge === "function") {
       return {
@@ -402,7 +426,12 @@ export function createAgentCustomsMcp(options = {}) {
         judge: options.aiJudge,
       };
     }
-    return createEnvLlmClient(rawFetch);
+    aiProblem = "";
+    return createEnvLlmClient(rawFetch, (problem) => {
+      aiProblem = problem;
+      if (problem !== loggedProblem) console.error(`Agent Customs: ${problem} The AI double-check stays off.`);
+      loggedProblem = problem;
+    });
   }
 
   function refreshDeskAi() {
@@ -578,7 +607,9 @@ export function createAgentCustomsMcp(options = {}) {
     if (check.status === "clear") return `clear (${check.model || "configured model"} found nothing)`;
     if (check.status === "flagged") return `flagged (${check.model || "configured model"} escalated verdict to HOLD: ${check.reason})`;
     if (check.status === "skipped") return "skipped: rules already held or denied the network";
-    if (check.status === "needs-key") return "needs-key: set AGENT_CUSTOMS_AI_KEY environment variable for the MCP server to enable AI double-check";
+    if (check.status === "needs-key") {
+      return `needs-key: ${aiProblem || "set AGENT_CUSTOMS_AI_KEY environment variable for the MCP server to enable AI double-check"}`;
+    }
     return check.status;
   }
 
@@ -867,7 +898,7 @@ export function createAgentCustomsMcp(options = {}) {
           model: ai?.model || null,
           note:
             state === "needs-key"
-              ? "No AGENT_CUSTOMS_AI_KEY environment variable is set for this MCP server; deterministic checks still run normally."
+              ? `${aiProblem || "No AGENT_CUSTOMS_AI_KEY environment variable is set for this MCP server."} Deterministic checks still run normally.`
               : enabled
                 ? "AI double-check will audit networks cleared by deterministic rules."
                 : "AI double-check turned off; deterministic rules only.",

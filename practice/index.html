@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assistant.css">
 <script type="module" src="guide.js"></script>
+<script type="module" src="key-memory.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -139,6 +140,7 @@
           <div class="code-head"><span>This site's folder</span></div>
 <pre class="tree"><code><span class="dir">practice/</span>
 ├── index.html  styles.css  guide.js
+├── key-memory.js          <span class="note">keeps the AI key in memory</span>
 ├── <span class="hl">site.js</span>                <span class="note">two lines added</span>
 ├── site-actions.js
 ├── main_street_guide.hocon
@@ -172,7 +174,7 @@ installCustomsGuard(booted.engine);</pre>
             <li><button type="button" data-ask="Ask Loop Maze for a puzzle."><span class="dot tone-warn"></span>Ask Loop Maze for a puzzle</button></li>
           </ul>
         </div>
-        <p class="assistant-note">Your messages and this page's shop list go to the AI provider you choose in the settings below.</p>
+        <p class="assistant-note">Your messages and this page's shop list go to the AI provider you choose in the settings below. Your key stays in this page's memory and is forgotten when you close or reload it.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>

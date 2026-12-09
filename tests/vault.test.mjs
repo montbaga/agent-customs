@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import {
   OTARI, PASSWORD_ROUNDS, PROVIDERS, RateLimit, allowedPage, checkRequest, cleanTheme, fromBase64, lockKeys, openKeys,
   otariAuthorizeUrl, otariKey, otariReply, otariSignIn, passkeyLock, passwordLock, providerForKey, providerHeaders,
-  relockKeys, serviceAddress, toBase64, unlockKeys,
+  relockKeys, serviceAddress, toBase64, unlockKeys, withoutKey,
 } from "../vault/vault-core.js";
 import { CUSTOM_SERVICE, KeyVault, VAULT_KEY, VAULT_ROUTER, routeVaultFetch, vaultAddress } from "../site/vault-bridge.js";
 
@@ -35,6 +35,21 @@ test("the vault sends each company's keys only to that company's own address, th
   assert.equal(providerForKey("otk_v1_eu_abc")?.router, "https://eu.api.otari.ai/api/v1");
   assert.equal(providerForKey("otk_v1_abc")?.router, "https://api.otari.ai/api/v1");
   assert.equal(providerForKey("mystery-key"), null);
+});
+
+test("an error reply that repeats the key reaches the page without it", () => {
+  const key = "gsk_live_0123456789abcdef";
+  const echoed = JSON.stringify({ error: { message: `upstream refused: Authorization: Bearer ${key} (twice: ${key})` } });
+  const clean = withoutKey(echoed, key);
+  assert.ok(!clean.includes(key));
+  assert.equal(clean.match(/\[key removed\]/g).length, 2);
+  assert.equal(withoutKey("rate limited", key), "rate limited");
+  assert.equal(withoutKey("a short value stays", "short"), "a short value stays", "too short to be a key, so nothing is replaced");
+});
+
+test("the vault cleans every error reply before passing it to the page", async () => {
+  const relay = await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "vault", "vault.js"), "utf8");
+  assert.match(relay, /if \(!response\.ok\) \{[\s\S]{0,200}withoutKey\(\(await response\.text\(\)\)/);
 });
 
 test("an address typed into the vault must be https, or http on this computer", () => {
