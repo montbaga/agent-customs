@@ -887,6 +887,25 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; 
   .code-tabs::after { content: ""; flex-basis: 100%; order: 1; }
   .code-tab:nth-child(n+5) { order: 2; }
 }
+/* "Where exactly?" in the steps, and the small page check under them. */
+.ic-link { min-height: 0; padding: 0; border: 0; border-radius: 0; font: inherit; font-weight: 500; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--c3) 45%, transparent); }
+.ic-example { grid-column: 2; margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--well) 80%, transparent); font: 12.5px/1.65 var(--mono); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ic-example b { font-weight: 500; color: var(--accent); }
+.ic-example i { font-style: normal; color: var(--accent); opacity: .6; }
+.ic-mini { margin: 0 0 26px; padding-top: 16px; border-top: 1px dashed color-mix(in oklab, var(--c3) 22%, transparent); }
+.ic-mini label { font-weight: 400; }
+.ic-row { display: flex; gap: 8px; }
+.ic-row input { flex: 1; min-height: 40px; font-size: 14px; }
+.ic-mini .ic-result { margin-top: 10px; font-size: 14px; }
+.ic-badge { display: grid; justify-items: start; gap: 10px; margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--c2) 3%, var(--c1)); }
+.ic-badge[hidden] { display: none; }
+.ic-badge pre { justify-self: stretch; margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in oklab, var(--well) 80%, transparent);
+  font: 12px/1.6 var(--mono); color: var(--ink-2); white-space: pre-wrap; word-break: break-all; }
+.ic-badge small { font-size: 13px; color: var(--muted); }
+.ic-badge small a { color: var(--accent); text-underline-offset: 3px; }
 /* Long lines (the one-line install's address) wrap, so the whole line can be read. */
 .code-card .ln { display: block; padding-left: 4ch; text-indent: -4ch; white-space: pre-wrap; word-break: break-all; }
 .code-card .ln:empty::after { content: "\a0"; }

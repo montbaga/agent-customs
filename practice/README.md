@@ -15,7 +15,7 @@ Live: https://montbaga.github.io/agent-customs/practice/
    // At the top of site.js
    import { installCustomsGuard } from "./customs/guard.js";
 
-   // Right after the boot(...) call
+   // Under the }); of await boot(...)
    installCustomsGuard(booted.engine);
    ```
 

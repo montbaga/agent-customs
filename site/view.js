@@ -11,6 +11,7 @@ import { verifyReceipt } from "./customs/receipts.js";
 import { recallDate } from "./customs/recalls.js";
 import { wrongResultUrl } from "./wrong-result.js";
 import { listSiteUrl } from "./list-site.js";
+import { initInstallCheck } from "./install-check.js";
 
 const SEVERITY_TONE = { critical: "bad", high: "warn", medium: "caution", low: "info", info: "info" };
 const SEVERITY_RANK = ["critical", "high", "medium", "low", "info"];
@@ -1249,6 +1250,7 @@ function wire() {
     const toast = { set textContent(v) { event.target.textContent = v || "Copy"; } };
     copy($("#guard-code").textContent, toast, "Copied");
   });
+  if ($("#install-check")) initInstallCheck($("#guard"));
   const rangeLink = $("#range-link");
   if (rangeLink) rangeLink.href = EXAMPLES[0].url.replace(/\/sunny_bakery\/sunny_bakery$/, "/");
 
@@ -1479,17 +1481,20 @@ function wireBuilderCodeTabs() {
   const siteMarkup = codeEl.innerHTML;
   const snippets = {
     twolines: [
-      "// At the top of site.js",
+      "// At the very top of site.js",
       "import { installCustomsGuard } from \"https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.3.0/site/customs/guard.js\";",
       "",
-      "// Right after boot(), with any of the guard's options",
+      "// Under the }); of await boot(...), with any of the guard's options",
       "installCustomsGuard(booted.engine, { strict: true });",
     ].join("\n"),
     npm: [
       "# For projects with a build step",
       "npm install agent-customs",
       "",
+      "// At the very top of site.js",
       "import { installCustomsGuard } from \"agent-customs\";",
+      "",
+      "// Under the }); of await boot(...)",
       "installCustomsGuard(booted.engine);",
     ].join("\n"),
     cli: [

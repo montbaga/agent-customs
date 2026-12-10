@@ -451,12 +451,91 @@
     <div class="wrap guard-wrap">
       <div class="guard-text">
         <h2 id="guard-title">Protect your assistant <em>in one line</em></h2>
-        <p class="section-sub">For any site made with Cognizant's agentify-website kit. No server, no build step, and the runtime stays unchanged.</p>
+        <p class="section-sub" data-way="site twolines">For any site made with Cognizant's agentify-website kit. No server, no build step, and the runtime stays unchanged.</p>
+        <p class="section-sub" data-way="npm" hidden>For kit sites that already have a build step. The runtime stays unchanged.</p>
+        <p class="section-sub" data-way="cli" hidden>The desk's checks in a terminal, for one address or a long list. Needs Node 22 or newer.</p>
+        <p class="section-sub" data-way="action" hidden>Stops pull requests that add hidden prompts, leaked keys or risky MCP setups.</p>
+        <p class="section-sub" data-way="extension" hidden>For live sites that do not let other sites read their files.</p>
+        <p class="section-sub" data-way="mcp" hidden>The whole desk as 11 tools, inside any editor or chat app that can use MCP.</p>
         <ol class="install-steps">
-          <li><span class="step-n" aria-hidden="true">1</span><p><strong>Copy the line.</strong> It loads the whole guard as one file, and each visitor's browser checks its fingerprint before running it.</p></li>
-          <li><span class="step-n" aria-hidden="true">2</span><p><strong>Paste it above your page's other scripts,</strong> in the page that holds your assistant.</p></li>
-          <li><span class="step-n" aria-hidden="true">3</span><p><strong>That's it.</strong> Every partner your assistant calls is checked before it runs. Denied partners never run, changed ones wait for review, and visitors see the stamp in the chat.</p></li>
+          <li><span class="step-n" aria-hidden="true">1</span><p data-way="site"><strong>Copy the line.</strong> It loads the whole guard as one file, and each visitor's browser checks its fingerprint before running it.</p><p data-way="twolines" hidden><strong>Copy the two lines.</strong> They load the guard from the same release, so you can give it options, such as strict mode.</p><p data-way="npm" hidden><strong>Install it.</strong> Run npm install agent-customs in your project's folder.</p><p data-way="cli" hidden><strong>Open a terminal.</strong> npx downloads Agent Customs the first time, so there is nothing to install.</p><p data-way="action" hidden><strong>Add a workflow file to your repo,</strong> at .github/workflows/agent-customs.yml. <button type="button" class="ic-link ic-where" aria-expanded="false" aria-controls="ic-example-action">Where exactly?</button></p><p data-way="extension" hidden><strong>Build it.</strong> In a copy of the Agent Customs repo from GitHub, run npm run extension.</p><p data-way="mcp" hidden><strong>Paste the code into your AI tool's MCP settings.</strong> If the file already lists other servers, add only the "agent-customs" part.</p>
+<pre id="ic-example-action" class="ic-example" hidden>your-repo/
+  .github/
+    workflows/
+      <b>agent-customs.yml</b>  <i>← here</i>
+
+# .github/workflows/agent-customs.yml
+name: Agent Customs
+on: pull_request
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+<b>      - uses: montbaga/agent-customs@main</b>  <i>← the code</i>
+<b>        with:
+          target: site/agent_customs
+          strict: "true"
+          sarif-file: agent-customs.sarif</b>
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: agent-customs.sarif</pre></li>
+          <li><span class="step-n" aria-hidden="true">2</span><p data-way="site"><strong>Paste it into your page's &lt;head&gt;,</strong> above the other scripts, in the page that holds your assistant. <button type="button" class="ic-link ic-where" aria-expanded="false" aria-controls="ic-example">Where exactly?</button></p><p data-way="twolines" hidden><strong>Open your site.js,</strong> the file that calls boot(). Paste the first line at the very top. Then search for <code>await boot(</code> and paste the second line under its <code>});</code>. <button type="button" class="ic-link ic-where" aria-expanded="false" aria-controls="ic-example-two">Where exactly?</button></p><p data-way="npm" hidden><strong>Open your site.js,</strong> the file that calls boot(). Paste the import at the very top. Then search for <code>await boot(</code>, paste the install line under its <code>});</code> and build as usual. <button type="button" class="ic-link ic-where" aria-expanded="false" aria-controls="ic-example-npm">Where exactly?</button></p><p data-way="cli" hidden><strong>Check an address.</strong> Give it a site, a saved folder or an MCP / A2A file, or several at once. It prints the same stamp as this desk.</p><p data-way="action" hidden><strong>Set target</strong> to what each pull request should check: your agent_customs folder, an MCP or A2A file, or an address.</p><p data-way="extension" hidden><strong>Load it.</strong> Open chrome://extensions or edge://extensions, turn on Developer mode, choose Load unpacked and pick the extension folder.</p><p data-way="mcp" hidden><strong>Restart the tool and ask.</strong> For example: "Check https://your-site.example/ with Agent Customs."</p>
+<pre id="ic-example" class="ic-example" hidden>&lt;head&gt;
+  &lt;title&gt;My shop&lt;/title&gt;
+<b>  &lt;script type="module"
+    src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.3.0/dist/agent-customs.js"
+    integrity="sha384-wLf6V8zld5N+sWumK6v2WaNQ9BzvYhSJIlb5N5cZk/2NInn01NH7X4u3jSE05J+v"
+    crossorigin="anonymous"&gt;&lt;/script&gt;</b>  <i>← here</i>
+  &lt;script src="site.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</pre>
+<pre id="ic-example-two" class="ic-example" hidden><i>↓ paste line 1 here, at the very top</i>
+<b>import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v1.3.0/site/customs/guard.js";</b>
+// Mounts the assistant inside the existing page. Load it with:
+…
+
+const booted = await boot("#agent-app", {
+  originUrl: siteBase,
+  sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+});
+<i>↓ paste line 2 here, under the });</i>
+<b>installCustomsGuard(booted.engine, { strict: true });</b>
+AssistantMount.engine = booted.engine;</pre>
+<pre id="ic-example-npm" class="ic-example" hidden><i>↓ paste the import here, at the very top</i>
+<b>import { installCustomsGuard } from "agent-customs";</b>
+// Mounts the assistant inside the existing page. Load it with:
+…
+
+const booted = await boot("#agent-app", {
+  originUrl: siteBase,
+  sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+});
+<i>↓ paste the install line here, under the });</i>
+<b>installCustomsGuard(booted.engine);</b>
+AssistantMount.engine = booted.engine;</pre></li>
+          <li><span class="step-n" aria-hidden="true">3</span><p data-way="site twolines npm"><strong>That's it.</strong> Every partner your assistant calls is checked before it runs. Denied partners never run, changed ones wait for review, and visitors see the stamp in the chat.</p><p data-way="cli" hidden><strong>Use it in scripts too.</strong> The run fails when an address is denied or held. Add --strict to also fail Cleared with conditions.</p><p data-way="action" hidden><strong>That's it.</strong> A held or denied network fails the pull request's check, and the findings show in the repo's Security tab.</p><p data-way="extension" hidden><strong>Use it.</strong> Click its button in the toolbar, type an address and choose Inspect. It asks for access to that one site first.</p><p data-way="mcp" hidden><strong>That's it.</strong> It answers with the same report as this desk, and approvals are kept between sessions.</p></li>
         </ol>
+        <!-- Checks a page for the guard, whichever way it was added, and offers the badge. -->
+        <div id="install-check" class="ic-mini" data-way="site twolines npm">
+          <form class="ic-form" novalidate>
+            <label for="ic-address">Added it already? Check your page.</label>
+            <div class="ic-row">
+              <input id="ic-address" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://your-site.github.io/">
+              <button type="submit" class="ghost small ic-check">Check</button>
+            </div>
+          </form>
+          <p class="receipt-line ic-result" aria-live="polite" hidden></p>
+          <div class="ic-badge" hidden>
+            <img src="badge.svg" alt="Protected by Agent Customs" width="232" height="46">
+            <pre class="ic-badge-code"></pre>
+            <button type="button" class="ghost small ic-copy-badge">Copy badge</button>
+            <small>It links to a live check of your site, so anyone can see it is real. If your page only allows its own images, save <a href="badge.svg" download>badge.svg</a> next to it and use src="badge.svg".</small>
+          </div>
+        </div>
         <div class="guard-links">
           <a class="text-link" href="https://montbaga.github.io/agent-customs/practice/">See it on a practice site <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="text-link" href="https://github.com/montbaga/agent-customs#add-it-to-your-site">All the ways to add it <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
