@@ -205,12 +205,16 @@ function installCode() {
     }
     pre.animate(frames, { duration: 120 + rows * 130, fill: "backwards" });
   };
+  // The steps and the code come in as each reaches the screen: on a phone the code is below the steps.
+  const list = steps[0]?.closest(".install-steps");
   for (const s of steps) s.style.opacity = "0";
-  onFirstView(code, () => {
-    for (const s of steps) s.style.opacity = "";
-    print();
-    riseIn(steps, 110, 120);
-  }, 0.4);
+  if (list) {
+    onFirstView(list, () => {
+      for (const s of steps) s.style.opacity = "";
+      riseIn(steps, 110, 120);
+    }, 0.25);
+  }
+  onFirstView(code, print, 0.4);
   for (const tab of document.querySelectorAll(".code-tab[data-code-tab]")) tab.addEventListener("click", () => requestAnimationFrame(print));
 }
 
