@@ -1183,11 +1183,13 @@ function wire() {
   const examples = $("#examples");
   // The dot hints at the verdict each test-range network is built to get.
   const EXAMPLE_TONE = { sunny: "ok", shady: "bad", bank: "bad", maze: "warn", rug: "warn", coupons: "bad", oven: "ok", guesthouse: "ok", harbor: "ok" };
+  const EXPECTED = { ok: "cleared", warn: "held", bad: "denied" };
   const exampleItem = (label, note, url, tone) => h("li", null,
     h("button", { type: "button", onclick: () => runInspect(url), title: url },
       h("span", { class: `dot tone-${tone || "info"}`, "aria-hidden": "true" }),
       label, " ",
-      h("small", { class: "example-tag" }, note)));
+      h("small", { class: "example-tag" }, note),
+      EXPECTED[tone] ? h("span", { class: "visually-hidden" }, `, expected ${EXPECTED[tone]}`) : null));
   const officialExamples = $("#examples-official");
   for (const e of EXAMPLES) {
     const dest = e.group === "official" && officialExamples ? officialExamples : examples;
