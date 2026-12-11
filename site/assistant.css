@@ -109,7 +109,7 @@
 #agent-app .ns-w-label { font-family: inherit; }
 #agent-app .ns-widget label { margin: 0; color: var(--ns-fg); }
 #agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
-#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app .ns-w-toggle { font-size: 0.8125rem; }
 #agent-app button { margin: 0; }
 #agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
 
@@ -124,7 +124,7 @@ body > dialog { background: color-mix(in oklab, var(--c1) 94%, var(--c2)); color
 body > dialog::backdrop { background: color-mix(in oklab, var(--c1) 65%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 body > dialog h2 { margin: 0 0 12px; font: 600 1.25em var(--sans); letter-spacing: -.02em; }
 body > dialog button { margin-right: 8px; }
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; padding: 24px; font: 16px var(--sans); }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; padding: 24px; font: 1rem var(--sans); }
 .assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
 .assistant-review dt { font-weight: 600; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }
@@ -132,7 +132,7 @@ body > dialog button { margin-right: 8px; }
 .assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .assistant-panels { grid-template-columns: 1fr; }
   #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
@@ -141,7 +141,7 @@ body > dialog button { margin-right: 8px; }
 
 /* Sentence case for the runtime's small headings, like the rest of the page. */
 #agent-app .ns-agents h3, #agent-app .ns-graph h3, #agent-app .ns-log h3, #agent-app .ns-modal-card h5 {
-  text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500;
+  text-transform: none; letter-spacing: 0; font-size: 0.8125rem; font-weight: 500;
 }
 
 /* Neat by default. The runtime's own title bar (a second title, a status badge and the
@@ -158,16 +158,16 @@ body > dialog button { margin-right: 8px; }
 #agent-app .ns-anode { gap: 8px; padding: 4px 12px 4px 10px; border-radius: 999px; }
 #agent-app .ns-anode .ns-aicon { display: none; }
 #agent-app .ns-anode .ns-ameta { display: flex; align-items: baseline; gap: 6px; }
-#agent-app .ns-anode .ns-aname { font-size: 13px; font-weight: 500; }
-#agent-app .ns-anode .ns-arole { font-size: 12px; }
+#agent-app .ns-anode .ns-aname { font-size: 0.8125rem; font-weight: 500; }
+#agent-app .ns-anode .ns-arole { font-size: 0.75rem; }
 #agent-app .ns-agents .ns-status { margin-left: auto; }
 #agent-app .ns-action-status { color: var(--muted); }
 
 /* A provider's refusal, in plain words, with its own reply folded away. */
 #agent-app .ns-msg[data-explained] p { margin: 0; }
-#agent-app .ns-msg[data-explained] details { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+#agent-app .ns-msg[data-explained] details { margin-top: 8px; font-size: 0.78125rem; color: var(--muted); }
 #agent-app .ns-msg[data-explained] summary { cursor: pointer; }
-#agent-app .ns-msg[data-explained] code { display: block; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 var(--mono); }
+#agent-app .ns-msg[data-explained] code { display: block; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.75rem/1.5 var(--mono); }
 
 /* Developer view ("Show technical details"): the runtime draws its agent tree on white, which
    hid the agent names (customs_officer, instruction_analyst) under light text. Dark surfaces
