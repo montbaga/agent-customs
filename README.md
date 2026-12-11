@@ -17,6 +17,7 @@
 [**MCP server**](#use-it-as-an-mcp-server) &nbsp;·&nbsp;
 [**Practice site**](https://montbaga.github.io/agent-customs/practice/) &nbsp;·&nbsp;
 [**Test range**](https://agent-customs-range.github.io/) &nbsp;·&nbsp;
+[**Wiki**](https://github.com/montbaga/agent-customs/wiki) &nbsp;·&nbsp;
 [**Contact**](#lets-talk)
 
 <br>
