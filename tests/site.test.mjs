@@ -59,6 +59,19 @@ test("the network is valid and every listed action is a local website tool", asy
   assert.deepEqual(config.metadata.sample_queries, manifest.networks[0].sample_queries);
 });
 
+test("each site tool in the network file repeats its action's description; the model still gets the action's own", async () => {
+  const actions = new Map(registry.catalog({ base: BASE, network: NETWORK }).map((a) => [a.name, a]));
+  const siteTools = config.tools.filter((t) => t.toolbox);
+  assert.deepEqual(siteTools.map((t) => t.name).sort(), manifest.actions.agentTools.map((n) => `website_${n}`).sort());
+  for (const tool of siteTools) {
+    const action = actions.get(tool.toolbox.slice("website_".length));
+    assert.equal(tool.function?.description, action.description, `${tool.name}: copy its description from site-actions.js into agent_customs.hocon`);
+  }
+  const { toolSchemas } = await buildToolTable(context(new ScriptedModel([])), network.getAgentSpec("customs_officer"), [], null);
+  const pin = toolSchemas.find((s) => s.function.name === "website_pin_network").function;
+  assert.deepEqual([pin.description, pin.parameters], [actions.get("pin_network").description, actions.get("pin_network").inputSchema]);
+});
+
 test("the officer is offered the website tools, its analyst and both test-range partners", async () => {
   const table = await buildToolTable(context(new ScriptedModel([])), network.getAgentSpec("customs_officer"), [], null);
   const tools = [...table.toolByName.keys()].sort();
