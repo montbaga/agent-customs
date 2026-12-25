@@ -166,7 +166,7 @@ function resolveKnownSample(raw) {
 
 function buildInstallSnippets() {
   return {
-    oneLineScript: `<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/dist/agent-customs.js" integrity="sha384-LwX3oVqT2ElXwOzDcNBHTdJfRNyQlFm2dUdtCfAvFR2NxtC+45XNcLhlw62RlW+l" crossorigin="anonymous"></script>`,
+    oneLineScript: `<script type="module" src="https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/dist/agent-customs.js" integrity="sha384-y27Hfd6Y11lYP7RTvsM3BfsA2FzTKz7RloL4FdcvWsrv3GLqSjTBDMHSgl3JSFlQ" crossorigin="anonymous"></script>`,
     twoLines: `import { installCustomsGuard } from "https://cdn.jsdelivr.net/gh/montbaga/agent-customs@v${PKG_VERSION}/site/customs/guard.js";\ninstallCustomsGuard(booted.engine, { strict: true });`,
     npm: `npm install agent-customs\nimport { installCustomsGuard } from "agent-customs";\ninstallCustomsGuard(booted.engine);`,
     cli: `npx agent-customs check https://your-site.example/\nnpx agent-customs check ./my-network --strict\nnpx agent-customs mcp`,

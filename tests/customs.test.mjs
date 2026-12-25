@@ -109,7 +109,32 @@ test("Agent Customs passes its own inspection", async () => {
   const r = await inspect(`${SITE}/agent_customs`, { pageOrigin: "https://elsewhere.example" });
   assert.equal(r.verdict.code, "CLEARED", JSON.stringify(r.findings.map((f) => [f.rule, f.evidence])));
   assert.equal(r.conformance.failed, 0);
-  assert.ok(r.conformance.passed >= 14);
+  // Every spec check passes, except HTTPS on this test's loopback address.
+  assert.deepEqual(r.conformance.checks.filter((c) => c.status !== "pass").map((c) => c.id), ["P-HTTPS"]);
+  // Its six site tools take their descriptions from site-actions.js, as the kit builds them.
+  assert.match(r.conformance.checks.find((c) => c.id === "P-AGENT-DESC").detail, /, and 6 site tool\(s\) described by the site's own actions\.$/);
+});
+
+test("inspected from its own address, a site passes CORS when every file sends Access-Control-Allow-Origin: *", async () => {
+  const corsOf = (r) => r.conformance.checks.find((c) => c.id === "P-CORS");
+  const withHeader = (value) => async (url, init) => ({ ...(await fetchImpl(url, init)), headers: new Headers(value ? { "access-control-allow-origin": value } : {}) });
+  const open = corsOf(await inspect(`${SITE}/agent_customs`, { fetchImpl: withHeader("*") }));
+  assert.equal(open.status, "pass");
+  assert.match(open.detail, /every public file sends Access-Control-Allow-Origin: \*/);
+  // A header for one origin, or none (some servers send it only when another site asks), proves nothing here.
+  assert.equal(corsOf(await inspect(`${SITE}/agent_customs`, { fetchImpl: withHeader(SITE) })).status, "warn");
+  assert.equal(corsOf(await inspect(`${SITE}/agent_customs`, { fetchImpl: withHeader("") })).status, "warn");
+  assert.equal(corsOf(await inspect(`${SITE}/agent_customs`)).status, "warn");
+});
+
+test("a site tool counts as described only when the manifest lists its action", async () => {
+  const front = { name: "front", instructions: "Help the visitor.", tools: ["website_a", "website_b"],
+    function: { description: "Helps the visitor.", parameters: { type: "object", properties: { request: { type: "string" } } } } };
+  const config = { tools: [front, { name: "website_a", toolbox: "website_a" }, { name: "website_b", toolbox: "website_b" }] };
+  const r = await analyzeNetwork({ networkUrl: "https://s.example/n", manifest: { actions: { agentTools: ["a"] } }, entry: { front_man: "front" }, config, frontMan: "front" });
+  const desc = r.conformance.checks.find((c) => c.id === "P-AGENT-DESC");
+  assert.equal(desc.status, "warn");
+  assert.equal(desc.detail, "Missing on: website_b.");
 });
 
 test("negated requests are not read as requests", () => {

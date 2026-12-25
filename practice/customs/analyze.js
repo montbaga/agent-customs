@@ -91,8 +91,9 @@ export async function analyzeNetwork(input) {
       detail: target.https ? "HTTPS." : target.loopback ? "Loopback HTTP: fine for local development only." : "Plain HTTP on a public host.",
       fix: "Publish over HTTPS. Production deployments MUST use HTTPS." });
     check({ id: "P-CORS", section: "3.3, 3.4", title: "Public files readable by other sites (CORS)",
-      status: transport.cors === "ok" ? "pass" : transport.cors === "same-origin" ? "warn" : "warn",
+      status: transport.cors === "ok" || transport.cors === "same-origin-open" ? "pass" : "warn",
       detail: transport.cors === "ok" ? "Read from another origin, so callers' browsers can load it."
+        : transport.cors === "same-origin-open" ? "Inspected from the same origin, where every public file sends Access-Control-Allow-Origin: *."
         : transport.cors === "same-origin" ? "Inspected from the same origin, so CORS was not exercised."
         : "Not checked from a browser.",
       fix: protocol === "open-agentic-web"
@@ -174,12 +175,19 @@ export async function analyzeNetwork(input) {
       status: config.metadata?.description ? "pass" : "warn",
       detail: config.metadata?.description ? clip(config.metadata.description, 140) : "No metadata.description.",
       fix: "Add metadata.description: one sentence on what the network does." });
-    const missingDesc = agents.filter((a) => !a.function?.description).map((a) => a.name);
+    // A site tool's entry, {"name": "website_x", "toolbox": "website_x"}, takes its description
+    // and input schema from the site's action x when the runtime runs it, so the kit's build
+    // adds it without either. It counts as described when the manifest lists x.
+    const siteTool = (a) => typeof a.toolbox === "string" && a.toolbox.startsWith("website_") && !a.args?.url
+      && agentTools.has(a.toolbox.slice("website_".length));
+    const siteTools = agents.filter(siteTool).length;
+    const missingDesc = agents.filter((a) => !a.function?.description && !siteTool(a)).map((a) => a.name);
     check({ id: "P-AGENT-DESC", section: "2.1", title: "Every agent has a function description",
       status: missingDesc.length ? "warn" : "pass",
-      detail: missingDesc.length ? `Missing on: ${missingDesc.join(", ")}.` : `${agents.length} agent(s) described.`,
+      detail: missingDesc.length ? `Missing on: ${missingDesc.join(", ")}.`
+        : `${agents.length - siteTools} agent(s) described${siteTools ? `, and ${siteTools} site tool(s) described by the site's own actions` : ""}.`,
       fix: "Give each agent function.description so callers know when to use it." });
-    const missingSchema = agents.filter((a) => a.function && a.function.parameters?.type !== "object").map((a) => a.name);
+    const missingSchema = agents.filter((a) => a.function && !siteTool(a) && a.function.parameters?.type !== "object").map((a) => a.name);
     check({ id: "P-SCHEMA", section: "2.1", title: "Callable agents expose JSON Schema inputs",
       status: missingSchema.length ? "warn" : "pass",
       detail: missingSchema.length ? `No object schema on: ${missingSchema.join(", ")}.` : "All callable agents declare an object schema.",
