@@ -1,4 +1,4 @@
-// Agent Customs 1.5.3: the one-line install and the guard, in one file.
+// Agent Customs 1.5.4: the one-line install and the guard, in one file.
 // Built by tools/make-bundle.mjs from these files; edit them, not this one.
 // Apache License 2.0. Files under site/runtime/ are Cognizant's Open Agentic Web runtime,
 // unmodified, also under the Apache License 2.0.
@@ -133,8 +133,9 @@ async function analyzeNetwork(input) {
       detail: target.https ? "HTTPS." : target.loopback ? "Loopback HTTP: fine for local development only." : "Plain HTTP on a public host.",
       fix: "Publish over HTTPS. Production deployments MUST use HTTPS." });
     check({ id: "P-CORS", section: "3.3, 3.4", title: "Public files readable by other sites (CORS)",
-      status: transport.cors === "ok" ? "pass" : transport.cors === "same-origin" ? "warn" : "warn",
+      status: transport.cors === "ok" || transport.cors === "same-origin-open" ? "pass" : "warn",
       detail: transport.cors === "ok" ? "Read from another origin, so callers' browsers can load it."
+        : transport.cors === "same-origin-open" ? "Inspected from the same origin, where every public file sends Access-Control-Allow-Origin: *."
         : transport.cors === "same-origin" ? "Inspected from the same origin, so CORS was not exercised."
         : "Not checked from a browser.",
       fix: protocol === "open-agentic-web"
@@ -216,12 +217,19 @@ async function analyzeNetwork(input) {
       status: config.metadata?.description ? "pass" : "warn",
       detail: config.metadata?.description ? clip(config.metadata.description, 140) : "No metadata.description.",
       fix: "Add metadata.description: one sentence on what the network does." });
-    const missingDesc = agents.filter((a) => !a.function?.description).map((a) => a.name);
+    // A site tool's entry, {"name": "website_x", "toolbox": "website_x"}, takes its description
+    // and input schema from the site's action x when the runtime runs it, so the kit's build
+    // adds it without either. It counts as described when the manifest lists x.
+    const siteTool = (a) => typeof a.toolbox === "string" && a.toolbox.startsWith("website_") && !a.args?.url
+      && agentTools.has(a.toolbox.slice("website_".length));
+    const siteTools = agents.filter(siteTool).length;
+    const missingDesc = agents.filter((a) => !a.function?.description && !siteTool(a)).map((a) => a.name);
     check({ id: "P-AGENT-DESC", section: "2.1", title: "Every agent has a function description",
       status: missingDesc.length ? "warn" : "pass",
-      detail: missingDesc.length ? `Missing on: ${missingDesc.join(", ")}.` : `${agents.length} agent(s) described.`,
+      detail: missingDesc.length ? `Missing on: ${missingDesc.join(", ")}.`
+        : `${agents.length - siteTools} agent(s) described${siteTools ? `, and ${siteTools} site tool(s) described by the site's own actions` : ""}.`,
       fix: "Give each agent function.description so callers know when to use it." });
-    const missingSchema = agents.filter((a) => a.function && a.function.parameters?.type !== "object").map((a) => a.name);
+    const missingSchema = agents.filter((a) => a.function && !siteTool(a) && a.function.parameters?.type !== "object").map((a) => a.name);
     check({ id: "P-SCHEMA", section: "2.1", title: "Callable agents expose JSON Schema inputs",
       status: missingSchema.length ? "warn" : "pass",
       detail: missingSchema.length ? `No object schema on: ${missingSchema.join(", ")}.` : "All callable agents declare an object schema.",
@@ -3825,7 +3833,8 @@ async function fetchPublic(url, fetchImpl, timeoutMs) {
       signal: controller?.signal,
     });
     const text = resp.ok ? await readCapped(resp, url) : "";
-    return { ok: resp.ok, status: resp.status, text, finalUrl: resp.url || url, redirected: !!resp.redirected };
+    return { ok: resp.ok, status: resp.status, text, finalUrl: resp.url || url, redirected: !!resp.redirected,
+      allowOrigin: resp.headers?.get?.("access-control-allow-origin") ?? null };
   } catch (error) {
     if (error instanceof FileTooLarge) throw error;
     if (error?.name === "AbortError") {
@@ -3933,7 +3942,7 @@ async function inspectNetworkUrl(input, options = {}) {
     if (got.redirected) redirects.push({ from: sourceUrl, to: got.finalUrl, crossOrigin: originOf(got.finalUrl) !== originOf(sourceUrl) });
     const report = await analyzeForeignTarget({
       doc, targetUrl: sourceUrl, protocol: proto, pageOrigin, redirects, sizeBytes: got.text.length,
-      pin: foreignPin, options,
+      allowOrigin: got.allowOrigin, pin: foreignPin, options,
     });
     return { invalidJson: false, proto, report: await applyTransitive(report, transitiveOpts) };
   };
@@ -3986,7 +3995,7 @@ async function inspectNetworkUrl(input, options = {}) {
       let manifest;
       try { manifest = JSON.parse(got.text); } catch { lastError = `${manifestUrl} is not valid JSON.`; unreachable = false; continue; }
       if (got.redirected) redirects.push({ from: manifestUrl, to: got.finalUrl, crossOrigin: originOf(got.finalUrl) !== originOf(manifestUrl) });
-      manifestInfo = { manifest, url: manifestUrl };
+      manifestInfo = { manifest, url: manifestUrl, allowOrigin: got.allowOrigin };
       chosen = candidate;
       break;
     } catch (error) {
@@ -4078,6 +4087,7 @@ async function inspectNetworkUrl(input, options = {}) {
 
   // links.json, merged the way the runtime merges it.
   let linksState = "missing";
+  let linksAllowOrigin = null;
   try {
     const links = await fetchPublic(`${chosen.base}/links.json`, fetchImpl, timeoutMs);
     if (links.ok) {
@@ -4085,6 +4095,7 @@ async function inspectNetworkUrl(input, options = {}) {
         const doc = JSON.parse(links.text);
         if (doc && typeof doc === "object" && doc.networks && typeof doc.networks === "object") {
           linksState = "ok";
+          linksAllowOrigin = links.allowOrigin;
           config.links = { ...(config.links || {}), ...(doc.networks[name] || {}) };
         } else linksState = "invalid";
       } catch { linksState = "invalid"; }
@@ -4102,7 +4113,8 @@ async function inspectNetworkUrl(input, options = {}) {
     return failed(networkUrl, "P-VALID", "3.1", "Network passes the runtime's validator", error.message, "Fix the network structure.");
   }
 
-  const cors = !pageOrigin ? "unchecked" : originOf(networkUrl) === pageOrigin ? "same-origin" : "ok";
+  const cors = corsState(pageOrigin, networkUrl,
+    [manifestInfo.allowOrigin, file.allowOrigin, ...(linksState === "ok" ? [linksAllowOrigin] : [])]);
   const netPin = options.pins ? options.pins.get(networkUrl) : null;
   const report = await analyzeNetwork({
     networkUrl, manifest, entry, config: network.config, frontMan,
@@ -4114,9 +4126,9 @@ async function inspectNetworkUrl(input, options = {}) {
   return applyTransitive(report, transitiveOpts);
 }
 
-async function analyzeForeignTarget({ doc, targetUrl, protocol, pageOrigin, redirects, sizeBytes, pin, options }) {
+async function analyzeForeignTarget({ doc, targetUrl, protocol, pageOrigin, redirects, sizeBytes, allowOrigin, pin, options }) {
   const norm = normalizeForeignSpec(doc, targetUrl, protocol);
-  const cors = !pageOrigin ? "unchecked" : originOf(targetUrl) === pageOrigin ? "same-origin" : "ok";
+  const cors = corsState(pageOrigin, targetUrl, [allowOrigin]);
   return analyzeNetwork({
     networkUrl: targetUrl,
     manifest: norm.manifest,
@@ -4247,6 +4259,24 @@ function resolveUrl(base, path) {
 
 function hostOf(url) {
   try { return new URL(url).host; } catch { return String(url); }
+}
+
+/**
+ * Whether other sites' browsers can read the published files.
+ *
+ * Read from another origin, the read itself shows it. From the site's own address CORS is not
+ * exercised, but the page can read the header: "*" on every file shows it. Some servers send
+ * the header only when another site asks, so a missing one proves nothing here.
+ *
+ * :param pageOrigin: The inspecting page's origin, or null outside a browser.
+ * :param url: The inspected address.
+ * :param allowOrigins: Each file's Access-Control-Allow-Origin header, or null without one.
+ * :return: "unchecked", "ok", "same-origin-open" or "same-origin".
+ */
+function corsState(pageOrigin, url, allowOrigins) {
+  if (!pageOrigin) return "unchecked";
+  if (originOf(url) !== pageOrigin) return "ok";
+  return allowOrigins.every((value) => value === "*") ? "same-origin-open" : "same-origin";
 }
 
 function originOf(url) {

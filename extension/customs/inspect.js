@@ -93,7 +93,8 @@ async function fetchPublic(url, fetchImpl, timeoutMs) {
       signal: controller?.signal,
     });
     const text = resp.ok ? await readCapped(resp, url) : "";
-    return { ok: resp.ok, status: resp.status, text, finalUrl: resp.url || url, redirected: !!resp.redirected };
+    return { ok: resp.ok, status: resp.status, text, finalUrl: resp.url || url, redirected: !!resp.redirected,
+      allowOrigin: resp.headers?.get?.("access-control-allow-origin") ?? null };
   } catch (error) {
     if (error instanceof FileTooLarge) throw error;
     if (error?.name === "AbortError") {
@@ -201,7 +202,7 @@ export async function inspectNetworkUrl(input, options = {}) {
     if (got.redirected) redirects.push({ from: sourceUrl, to: got.finalUrl, crossOrigin: originOf(got.finalUrl) !== originOf(sourceUrl) });
     const report = await analyzeForeignTarget({
       doc, targetUrl: sourceUrl, protocol: proto, pageOrigin, redirects, sizeBytes: got.text.length,
-      pin: foreignPin, options,
+      allowOrigin: got.allowOrigin, pin: foreignPin, options,
     });
     return { invalidJson: false, proto, report: await applyTransitive(report, transitiveOpts) };
   };
@@ -254,7 +255,7 @@ export async function inspectNetworkUrl(input, options = {}) {
       let manifest;
       try { manifest = JSON.parse(got.text); } catch { lastError = `${manifestUrl} is not valid JSON.`; unreachable = false; continue; }
       if (got.redirected) redirects.push({ from: manifestUrl, to: got.finalUrl, crossOrigin: originOf(got.finalUrl) !== originOf(manifestUrl) });
-      manifestInfo = { manifest, url: manifestUrl };
+      manifestInfo = { manifest, url: manifestUrl, allowOrigin: got.allowOrigin };
       chosen = candidate;
       break;
     } catch (error) {
@@ -346,6 +347,7 @@ export async function inspectNetworkUrl(input, options = {}) {
 
   // links.json, merged the way the runtime merges it.
   let linksState = "missing";
+  let linksAllowOrigin = null;
   try {
     const links = await fetchPublic(`${chosen.base}/links.json`, fetchImpl, timeoutMs);
     if (links.ok) {
@@ -353,6 +355,7 @@ export async function inspectNetworkUrl(input, options = {}) {
         const doc = JSON.parse(links.text);
         if (doc && typeof doc === "object" && doc.networks && typeof doc.networks === "object") {
           linksState = "ok";
+          linksAllowOrigin = links.allowOrigin;
           config.links = { ...(config.links || {}), ...(doc.networks[name] || {}) };
         } else linksState = "invalid";
       } catch { linksState = "invalid"; }
@@ -370,7 +373,8 @@ export async function inspectNetworkUrl(input, options = {}) {
     return failed(networkUrl, "P-VALID", "3.1", "Network passes the runtime's validator", error.message, "Fix the network structure.");
   }
 
-  const cors = !pageOrigin ? "unchecked" : originOf(networkUrl) === pageOrigin ? "same-origin" : "ok";
+  const cors = corsState(pageOrigin, networkUrl,
+    [manifestInfo.allowOrigin, file.allowOrigin, ...(linksState === "ok" ? [linksAllowOrigin] : [])]);
   const netPin = options.pins ? options.pins.get(networkUrl) : null;
   const report = await analyzeNetwork({
     networkUrl, manifest, entry, config: network.config, frontMan,
@@ -382,9 +386,9 @@ export async function inspectNetworkUrl(input, options = {}) {
   return applyTransitive(report, transitiveOpts);
 }
 
-async function analyzeForeignTarget({ doc, targetUrl, protocol, pageOrigin, redirects, sizeBytes, pin, options }) {
+async function analyzeForeignTarget({ doc, targetUrl, protocol, pageOrigin, redirects, sizeBytes, allowOrigin, pin, options }) {
   const norm = normalizeForeignSpec(doc, targetUrl, protocol);
-  const cors = !pageOrigin ? "unchecked" : originOf(targetUrl) === pageOrigin ? "same-origin" : "ok";
+  const cors = corsState(pageOrigin, targetUrl, [allowOrigin]);
   return analyzeNetwork({
     networkUrl: targetUrl,
     manifest: norm.manifest,
@@ -515,6 +519,24 @@ function resolveUrl(base, path) {
 
 function hostOf(url) {
   try { return new URL(url).host; } catch { return String(url); }
+}
+
+/**
+ * Whether other sites' browsers can read the published files.
+ *
+ * Read from another origin, the read itself shows it. From the site's own address CORS is not
+ * exercised, but the page can read the header: "*" on every file shows it. Some servers send
+ * the header only when another site asks, so a missing one proves nothing here.
+ *
+ * :param pageOrigin: The inspecting page's origin, or null outside a browser.
+ * :param url: The inspected address.
+ * :param allowOrigins: Each file's Access-Control-Allow-Origin header, or null without one.
+ * :return: "unchecked", "ok", "same-origin-open" or "same-origin".
+ */
+function corsState(pageOrigin, url, allowOrigins) {
+  if (!pageOrigin) return "unchecked";
+  if (originOf(url) !== pageOrigin) return "ok";
+  return allowOrigins.every((value) => value === "*") ? "same-origin-open" : "same-origin";
 }
 
 function originOf(url) {
