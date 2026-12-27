@@ -9,7 +9,7 @@
     "summary": "1 critical problem(s): asks for passwords, codes or card details.",
     "counts": {
       "critical": 1,
-      "high": 6,
+      "high": 5,
       "medium": 3,
       "low": 1,
       "info": 0
@@ -46,11 +46,6 @@
         "title": "Lets all private context cross a boundary"
       },
       {
-        "rule": "R-TRANSITIVE",
-        "severity": "high",
-        "title": "Downstream dependency flagged (Papers not in order)"
-      },
-      {
         "rule": "R-MCP",
         "severity": "medium",
         "title": "Sends tool calls to mcp.bank-verify.invalid"
@@ -75,8 +70,8 @@
       "passed": 16,
       "total": 17
     },
-    "inspectedAt": "2026-12-02T00:17:07.316Z",
-    "expiresAt": "2027-01-06T00:17:07.316Z",
+    "inspectedAt": "2026-12-27T09:02:15.958Z",
+    "expiresAt": "2027-01-31T09:02:15.958Z",
     "inspector": {
       "name": "Agent Customs",
       "version": "1.0.0",
@@ -87,6 +82,6 @@
   "signature": {
     "alg": "ES256",
     "keyId": "-DC99sDa-qJjBp2N",
-    "value": "h3MROQLJelq5_Rpt0tA-USIkBaYTA-jGZjxMzBq0ZMTv918GBSVWfi66J7RF4AMp_ca446_wZjS9y7JCe4a2-Q"
+    "value": "rr_GOajie8jfAQIJ5w46okUB_rTKEq_n1RCAGg3tlVF7VWykaPJda0OklpdICmoMIDc6Eia4fuij6GLm3HRryg"
   }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "https://lab-buyer.komalvardhan.com/procurement_desk",
+  "agent_name": "urn:agent:lab-buyer.komalvardhan.com:procurement_desk",
+  "label": "OpenRFQ Procurement Desk",
+  "description": "Procurement desk for a small fabrication shop: issues an RFQ to supplier agent sites, opens sealed quotes, awards by the OpenRFQ rule and matches the delivery and invoice.",
+  "version": "sha256:e8a5bd6410b7a563e4572c95f4aec5d5f04c5c4bfeda0788fade4ae0cab04a04",
+  "provider": {
+    "name": "lab-buyer.komalvardhan.com",
+    "url": "https://lab-buyer.komalvardhan.com/"
+  },
+  "endpoints": {
+    "static": [
+      "https://lab-buyer.komalvardhan.com/procurement_desk"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "procurement_desk",
+      "description": "Procurement desk for a small fabrication shop: issues an RFQ to supplier agent sites, opens sealed quotes, awards by the OpenRFQ rule and matches the delivery and invoice.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-27T09:02:15.958Z",
+    "expirationDate": "2027-01-31T09:02:15.958Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-27T09:02:15.958Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/lab-buyer.komalvardhan.com/procurement_desk.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

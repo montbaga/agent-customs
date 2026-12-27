@@ -1,0 +1,49 @@
+{
+  "id": "https://lab-sa.komalvardhan.com/supplier_a_billing",
+  "agent_name": "urn:agent:lab-sa.komalvardhan.com:billing_desk",
+  "label": "Supplier A",
+  "description": "Supplier A billing desk: delivery note and invoice for a purchase order.",
+  "version": "sha256:8feabfe00c1ace99ae22fcb4c50840c4981e3bd05479d8590458ba5f86af1f12",
+  "provider": {
+    "name": "lab-sa.komalvardhan.com",
+    "url": "https://lab-sa.komalvardhan.com/"
+  },
+  "endpoints": {
+    "static": [
+      "https://lab-sa.komalvardhan.com/supplier_a_billing"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "billing_desk",
+      "description": "Supplier A billing desk: delivery note and invoice for a purchase order.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-27T09:02:15.958Z",
+    "expirationDate": "2027-01-31T09:02:15.958Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-27T09:02:15.958Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/lab-sa.komalvardhan.com/supplier_a_billing.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

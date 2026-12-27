@@ -38,11 +38,11 @@
   "certification": {
     "level": "Held for review",
     "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
-    "issuanceDate": "2026-12-02T00:17:07.316Z",
-    "expirationDate": "2027-01-06T00:17:07.316Z"
+    "issuanceDate": "2026-12-27T09:02:15.958Z",
+    "expirationDate": "2027-01-31T09:02:15.958Z"
   },
   "evaluations": {
-    "lastAudited": "2026-12-02T00:17:07.316Z",
+    "lastAudited": "2026-12-27T09:02:15.958Z",
     "auditTrail": "https://montbaga.github.io/agent-customs/receipts/agent-customs-range.github.io/rugpull/sunny_bakery.json",
     "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
   }

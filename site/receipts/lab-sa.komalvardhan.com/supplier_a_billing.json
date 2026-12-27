@@ -1,0 +1,36 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://lab-sa.komalvardhan.com/supplier_a_billing",
+    "fingerprint": "sha256:8feabfe00c1ace99ae22fcb4c50840c4981e3bd05479d8590458ba5f86af1f12",
+    "verdict": "CLEARED",
+    "stamp": "Cleared",
+    "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [],
+    "conformance": {
+      "passed": 15,
+      "total": 15
+    },
+    "inspectedAt": "2026-12-27T09:02:15.958Z",
+    "expiresAt": "2027-01-31T09:02:15.958Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "2AKN5poorD-FiJJDEwjaJBUBwL9GPQNJuxb5cPnhATNuE99YhUCL5xxGTzKXgooK-9dFKoCB6IItQ9EXAkc5Mg"
+  }
+}

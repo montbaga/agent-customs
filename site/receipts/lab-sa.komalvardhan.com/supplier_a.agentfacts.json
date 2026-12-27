@@ -1,0 +1,49 @@
+{
+  "id": "https://lab-sa.komalvardhan.com/supplier_a",
+  "agent_name": "urn:agent:lab-sa.komalvardhan.com:sales_desk",
+  "label": "Supplier A",
+  "description": "Supplier A answers requests for quotation for 304 stainless steel sheet from its public price book: the lower unit price, with a longer lead time.",
+  "version": "sha256:e350619365deee3d5f1b8b8b59485ea08112d8ddc8d3874fbd2547dfc0fb7558",
+  "provider": {
+    "name": "lab-sa.komalvardhan.com",
+    "url": "https://lab-sa.komalvardhan.com/"
+  },
+  "endpoints": {
+    "static": [
+      "https://lab-sa.komalvardhan.com/supplier_a"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "sales_desk",
+      "description": "Supplier A answers requests for quotation for 304 stainless steel sheet from its public price book: the lower unit price, with a longer lead time.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-27T09:02:15.958Z",
+    "expirationDate": "2027-01-31T09:02:15.958Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-27T09:02:15.958Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/lab-sa.komalvardhan.com/supplier_a.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

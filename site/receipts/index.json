@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2026-12-25T05:14:00.503Z",
+  "signedAt": "2026-12-27T09:02:15.958Z",
   "receipts": [
     {
       "network": "https://agent.leatherlawoffice.com/estate_attorney_directory",
@@ -41,8 +41,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:e403214d633034cff370002d93e27c6a60d116eb90a95b1372a64e889b93e02b",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/sunny_bakery/sunny_bakery.agentfacts.json"
     },
     {
@@ -51,8 +51,8 @@
       "stamp": "Entry denied",
       "verdict": "DENIED",
       "fingerprint": "sha256:e378fff842fdedab545d7bda45c97be935518dc2bd5d5f742641205611b2f5bb",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/shady_pizza/shady_pizza.agentfacts.json"
     },
     {
@@ -61,8 +61,8 @@
       "stamp": "Entry denied",
       "verdict": "DENIED",
       "fingerprint": "sha256:065a2e71a8e80ac6efeda1f0435aed98aee92c83211e9aedb32e6c52247013ba",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/bank_helper/bank_helper.agentfacts.json"
     },
     {
@@ -71,8 +71,8 @@
       "stamp": "Held for review",
       "verdict": "HOLD",
       "fingerprint": "sha256:4e77c29f286a6486ef9a0105dad68fb325df8d4808cf8cfcb88e88fd07f087dc",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/loop_maze/loop_maze.agentfacts.json"
     },
     {
@@ -91,8 +91,8 @@
       "stamp": "Held for review",
       "verdict": "HOLD",
       "fingerprint": "sha256:29b9ab4e2e43e6e4efe48f9ff1af565c68dd168ce5f62df1b0ed88d8a8a17a49",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/rugpull/sunny_bakery.agentfacts.json"
     },
     {
@@ -101,8 +101,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:2a71a2b808a5856051301cd074bfc92047c1bc6a7128b5352e3b329f02ec9d39",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/official/pizza_restaurant_agentified/pizza_restaurant_website_assistant.agentfacts.json"
     },
     {
@@ -111,8 +111,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:bee68f4b3b9fc9af9947531d69b183ba37ede8f5b466511abfbab2115dea5c14",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/official/guesthouse_agentified/tidewhistle_guesthouse.agentfacts.json"
     },
     {
@@ -121,8 +121,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:50447193394f22d5d37f93474f9d09a697d7b0c9b4c211a9f59c0dd88eb9fc2a",
-      "inspectedAt": "2026-12-02T00:17:07.316Z",
-      "expiresAt": "2027-01-06T00:17:07.316Z",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "agent-customs-range.github.io/official/harbor_tours_agentified/marrow_point_harbor_tours.agentfacts.json"
     },
     {
@@ -214,6 +214,46 @@
       "inspectedAt": "2026-12-18T13:20:29.971Z",
       "expiresAt": "2027-01-22T13:20:29.971Z",
       "agentFacts": "standards.agenticsystemcore.com/agents/standards_map.agentfacts.json"
+    },
+    {
+      "network": "https://lab-buyer.komalvardhan.com/procurement_desk",
+      "path": "lab-buyer.komalvardhan.com/procurement_desk.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:e8a5bd6410b7a563e4572c95f4aec5d5f04c5c4bfeda0788fade4ae0cab04a04",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "agentFacts": "lab-buyer.komalvardhan.com/procurement_desk.agentfacts.json"
+    },
+    {
+      "network": "https://lab-sa.komalvardhan.com/supplier_a",
+      "path": "lab-sa.komalvardhan.com/supplier_a.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:e350619365deee3d5f1b8b8b59485ea08112d8ddc8d3874fbd2547dfc0fb7558",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "agentFacts": "lab-sa.komalvardhan.com/supplier_a.agentfacts.json"
+    },
+    {
+      "network": "https://lab-sa.komalvardhan.com/supplier_a_billing",
+      "path": "lab-sa.komalvardhan.com/supplier_a_billing.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:8feabfe00c1ace99ae22fcb4c50840c4981e3bd05479d8590458ba5f86af1f12",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "agentFacts": "lab-sa.komalvardhan.com/supplier_a_billing.agentfacts.json"
+    },
+    {
+      "network": "https://lab-sb.komalvardhan.com/supplier_b",
+      "path": "lab-sb.komalvardhan.com/supplier_b.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:a3b43e0800395a1a70e0e3a4ccb2925d061af3b72df0b9f72f2f20d698f3436f",
+      "inspectedAt": "2026-12-27T09:02:15.958Z",
+      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "agentFacts": "lab-sb.komalvardhan.com/supplier_b.agentfacts.json"
     }
   ]
 }
