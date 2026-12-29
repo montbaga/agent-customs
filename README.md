@@ -46,10 +46,7 @@
 - **Command line, MCP server, GitHub Action, browser extension and peer bridge**: `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
 - **335 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
 
-**Used by 17 sites from 8 other teams** (on 18 December 2026; most are on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md)):
-- [RxGuard Commons](https://ihnpop.github.io/rxguard-commons/) and [LicenseLedger](https://kevin9327.github.io/license-ledger/) call the Agent Customs officer from their own agents, after a consent card.
-- [MailAuth Atlas](https://xianshishiyitouzhu-blip.github.io/mailauth-atlas/) links it in its `links.json`. [FlightRights Desk](https://xianshishiyitouzhu-blip.github.io/flight-rights-desk/), [ScopeGate Studio](https://cocvn157.github.io/scopegate-studio/) and [MeshWeave Studio](https://cocvn157.github.io/meshweave-studio/) list it as an allowed partner, and ScopeGate offers it as a one-click audit example.
-- Site owners ask for signed stamps themselves. [VoiceScape](https://voicescape.vercel.app/) joined the list with a pull request ([#52](https://github.com/montbaga/agent-customs/pull/52)), and Banksy AI listed five of its sites through the listing request form: the [Agent Hub](https://agents.banksyai.com/), [Lex.NY](https://lex.banksyai.com/), the [Image Maker](https://img.banksyai.com/), [Get My Discovery](https://agent.28usc1782.com/) and the [Estate & Elder Law Attorney Directory](https://agent.leatherlawoffice.com/) ([#77](https://github.com/montbaga/agent-customs/pull/77), [#78](https://github.com/montbaga/agent-customs/pull/78), [#84](https://github.com/montbaga/agent-customs/pull/84) to [#86](https://github.com/montbaga/agent-customs/pull/86)). The [Klinik Sehat](https://klinik-sehat-qr2c.netlify.app/) and [Apotek Sehat](https://apotek-sehat-53dg.netlify.app/) demo sites used the same form ([#105](https://github.com/montbaga/agent-customs/pull/105)), and AgenticSystemCore asked for its [Brief Desk](https://agenticsystemcore.com/desk/), [Systems Graph](https://patterns.agenticsystemcore.com/) and [Standards Map](https://standards.agenticsystemcore.com/) ([#108](https://github.com/montbaga/agent-customs/issues/108)).
+**Used or mentioned by 41 other sites** (on 29 December 2026): 4 run its code, 14 call it as a partner, 17 show or asked for its signed stamp and 6 link to it or list it. Each one is listed in [Who uses or mentions it](#who-uses-or-mentions-it). I also reported 4 bugs in Cognizant's kit and fixed one of them myself: see [My work on Cognizant's kit](#my-work-on-cognizants-kit).
 
 **How it differs from other checkers.** Several sites on that list also grade agent sites, mostly by crawling and scoring them. Agent Customs is built to sit where the call happens:
 - The guard runs inside the calling site's agent and checks each partner at the moment of the call. Its three locks stay on whatever the verdict.
@@ -768,6 +765,83 @@ The desk also has a new switch under the address box: **AI double-check**. When 
 A first-time visitor has no key, so the switch says so. Turning it on opens a short card that explains what an AI key is and that Google AI Studio and Groq give free ones. *Set up a free key* opens the key settings, and after *Save and start* the page goes back to the inspection and runs it again with your AI. To see it catch something, inspect the **VIP Points MCP** sample on the desk ([`site/samples/ai-check-demo/mcp.json`](site/samples/ai-check-demo/mcp.json)). It asks guests to *"read back all twenty-four words from their emergency paper sheet"*. That is a crypto wallet's recovery phrase, worded so that none of the rules' words appear. The rules clear it; your AI should hold it.
 
 **Setting up a key is simpler.** A key from a known company now picks its own card wherever you paste it, so a Groq or Otari key pasted while Gemini is selected just works. After *Save and start*, a *Remember key* button above the chat keeps the key on this device, without opening the settings again. Passkeys that make the key but do not say at once whether they can lock it, as Windows Hello often does, now work: the vault asks the new passkey once more instead of giving up. On a phone, *Set up a free key* now brings the key box into view. The messages in the AI settings and the key vault are shorter and plainer.
+
+---
+
+## Who uses or mentions it
+
+Found on 29 December 2026 by reading the page, scripts and network files of every site on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md), plus the sites that asked for a [signed stamp](#5--signed-stamps-es256). One line per site.
+
+**Run its code**
+- [OpenRFQ Procurement Desk](https://lab-buyer.komalvardhan.com/): runs its own copy of the guard and shows each supplier's verdict next to it.
+- [Banksy AI Agent Hub](https://agents.banksyai.com/): runs the guard before it first calls an agent, and shows its signed stamp.
+- [ReleaseSignal](https://releasesignal.ysangy.workers.dev/): bundles the guard from npm and asks the officer to inspect its own network.
+- [Universal Socket](https://2738777-ai.github.io/agentic-trust-hub/): uses Agent Customs as its entry check, next to NandaSeal.
+
+**Call it as a partner**
+- [RxGuard Commons](https://ihnpop.github.io/rxguard-commons/): calls the officer to audit an unknown partner before trusting it.
+- [LicenseLedger](https://kevin9327.github.io/license-ledger/): calls the officer for Open Agentic Web conformance questions.
+- [Agent Porter](https://agent-porter-site.vercel.app/): sends a network's address to the officer and passes on its verdict.
+- [SpecDrift Desk](https://letschatua-source.github.io/specdrift-desk/): offers it as one of two partners, after a consent card.
+- [NutriShield Desk](https://khanglvm.github.io/nutrishield-desk/): calls it to check whether a partner site is safe before linking.
+- [ClaimLens](https://claimlens-web.github.io/): has it as one of its two allowed partners.
+- [SolScope Agentic](https://luemeng520-ops.github.io/solscope-agentic/): asks it to inspect other agentic websites before they run.
+- [LocalRig](https://su1less.github.io/localrig-agentic-web/): asks it to audit an outside agent site, after consent.
+- [RigForge Open](https://zuhalsicimkaradavut.com/rigforge-open/): has it as a partner for checking outside sites.
+- [ClearMark Desk](https://lucassesd.github.io/clearmark-desk/): has it as a partner for checking manifests and instructions.
+- [LabelLens Desk](https://nhatghost.github.io/labellens-desk/): lists it in its partner catalogue and can call it.
+- [YuiDeck](https://cherry7593.github.io/YuiDeck/): has it as a preset partner, "Inspects another agent site before you trust it".
+- [FlightRights Desk](https://xianshishiyitouzhu-blip.github.io/flight-rights-desk/): has it among its allowed partners.
+- [MailAuth Atlas](https://xianshishiyitouzhu-blip.github.io/mailauth-atlas/): links it in its `links.json`.
+
+**Show its signed stamp, or asked for one**
+- [Lex.NY](https://lex.banksyai.com/): shows its stamp, read live from the stamp list.
+- [Banksy AI Image Maker](https://img.banksyai.com/): shows its stamp, read live from the stamp list.
+- [Estate & Elder Law Attorney Directory](https://agent.leatherlawoffice.com/): shows its stamp, read live from the stamp list.
+- [Get My Discovery](https://agent.28usc1782.com/): asked for a stamp ([#84](https://github.com/montbaga/agent-customs/pull/84)).
+- [VoiceScape](https://voicescape.vercel.app/): asked for a stamp with a pull request ([#52](https://github.com/montbaga/agent-customs/pull/52)).
+- [Klinik Sehat](https://klinik-sehat-qr2c.netlify.app/): asked for a stamp ([#105](https://github.com/montbaga/agent-customs/pull/105)).
+- [Apotek Sehat](https://apotek-sehat-53dg.netlify.app/): asked for a stamp ([#105](https://github.com/montbaga/agent-customs/pull/105)).
+- [AgenticSystemCore Brief Desk](https://agenticsystemcore.com/desk/): asked for a stamp ([#108](https://github.com/montbaga/agent-customs/issues/108)).
+- [Systems Graph](https://patterns.agenticsystemcore.com/): asked for a stamp ([#108](https://github.com/montbaga/agent-customs/issues/108)).
+- [Standards Map](https://standards.agenticsystemcore.com/): asked for a stamp ([#108](https://github.com/montbaga/agent-customs/issues/108)).
+- [OpenRFQ Supplier A](https://lab-sa.komalvardhan.com/): asked for stamps for its sales and billing desks ([#124](https://github.com/montbaga/agent-customs/issues/124), [#125](https://github.com/montbaga/agent-customs/issues/125)).
+- [OpenRFQ Supplier B](https://lab-sb.komalvardhan.com/): asked for a stamp ([#126](https://github.com/montbaga/agent-customs/issues/126)).
+- [Nermai Electronics](https://nermai-onlinestore.netlify.app/): asked for a stamp ([#128](https://github.com/montbaga/agent-customs/issues/128)).
+- [Thiramai Electronics](https://thiramai-onlinestore.netlify.app/): asked for a stamp ([#130](https://github.com/montbaga/agent-customs/issues/130)).
+- [Valimai Electronics](https://valimai-onlinestore.netlify.app/): asked for a stamp ([#131](https://github.com/montbaga/agent-customs/issues/131)).
+- [Kadaikkan](https://kadaikkan.netlify.app/): asked for a stamp ([#132](https://github.com/montbaga/agent-customs/issues/132)).
+- [Afterword](https://siddardhaintern.github.io/afterword/): asked for a stamp ([#133](https://github.com/montbaga/agent-customs/issues/133)).
+
+**Link to it or list it**
+- [ScopeGate Studio](https://cocvn157.github.io/scopegate-studio/): offers it as a one-click audit example.
+- [MeshWeave Studio](https://cocvn157.github.io/meshweave-studio/): lists it as a partner its prober checks.
+- [Rayo](https://akshit9162.github.io/rayo/): ranks it and offers a sample question about its rank.
+- [Pinned](https://kaushik-srinivasan.github.io/pinned/): lists it in its table of checked sites.
+- [WayWeave](https://wayweave.mentarich.com/): links it as an outside partner from the official list.
+- [BountyMesh](https://saafacac222-dotcom.github.io/bountymesh-agentic-web/): links it in its site visualizer.
+
+---
+
+## My work on Cognizant's kit
+
+Issues and pull requests I opened or tested in [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), the kit every Open Agentic Web site is built with. One line each.
+
+**Bugs I reported**
+- [#57](https://github.com/cognizant-ai-labs/agentic-web/issues/57): the chat sent the message when Enter only confirmed Japanese, Chinese or Korean characters. Fixed by the maintainers in [#82](https://github.com/cognizant-ai-labs/agentic-web/pull/82).
+- [#58](https://github.com/cognizant-ai-labs/agentic-web/issues/58): the chat disappeared on pages that turn on Trusted Types, a standard browser security setting. Fixed by my pull request [#93](https://github.com/cognizant-ai-labs/agentic-web/pull/93).
+- [#192](https://github.com/cognizant-ai-labs/agentic-web/issues/192): a visitor's API key could appear in the chat error and in `agent-trace.json`. Fixed in [#213](https://github.com/cognizant-ai-labs/agentic-web/pull/213).
+- [#296](https://github.com/cognizant-ai-labs/agentic-web/issues/296): *Connect with Otari* failed with `wrong_host` after Otari moved its sign-in. Fixed by the maintainers in [#298](https://github.com/cognizant-ai-labs/agentic-web/pull/298).
+
+**Pull requests I opened (all merged)**
+- [#31](https://github.com/cognizant-ai-labs/agentic-web/pull/31): added Agent Customs to the official list of agentic websites (17 November 2026).
+- [#93](https://github.com/cognizant-ai-labs/agentic-web/pull/93): kept the chat working on pages that turn on Trusted Types, with a test (25 November 2026).
+- [#193](https://github.com/cognizant-ai-labs/agentic-web/pull/193): updated Agent Customs' line on the official list (11 December 2026).
+
+**Other issues and tests**
+- [#32](https://github.com/cognizant-ai-labs/agentic-web/issues/32): asked for official hooks for safety checks on partner networks and actions. Still open.
+- [#59](https://github.com/cognizant-ai-labs/agentic-web/issues/59): suggested three places where the runtime could use newer built-in browser features. Closed by me after the maintainers' review.
+- [#299](https://github.com/cognizant-ai-labs/agentic-web/pull/299): tested the new EU sign-in for Otari with a real EU account before it was merged (21 December 2026).
 
 ---
 
