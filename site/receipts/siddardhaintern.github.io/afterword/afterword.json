@@ -1,0 +1,36 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://siddardhaintern.github.io/afterword/afterword",
+    "fingerprint": "sha256:1d36f8dd89bfa1e5644fac09e7ffd7c700f04130045dc162a9fe334e8307f059",
+    "verdict": "CLEARED",
+    "stamp": "Cleared",
+    "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [],
+    "conformance": {
+      "passed": 16,
+      "total": 16
+    },
+    "inspectedAt": "2026-12-29T14:47:45.330Z",
+    "expiresAt": "2027-02-02T14:47:45.330Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "2N1dsYNQrYSCRMWgUjrgtQBGnP_qsHQGFmXzppTJpJGqLgFKKCFRm3WcWj3FKHm8xYlczh4fbKML6pEe2c_aVg"
+  }
+}

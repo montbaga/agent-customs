@@ -1,0 +1,49 @@
+{
+  "id": "https://siddardhaintern.github.io/afterword/afterword",
+  "agent_name": "urn:agent:siddardhaintern.github.io:afterword_guide",
+  "label": "Afterword",
+  "description": "I explain what a bank statement shows a family can claim after a death, what a bank may ask for, and the safe order to do it all.",
+  "version": "sha256:1d36f8dd89bfa1e5644fac09e7ffd7c700f04130045dc162a9fe334e8307f059",
+  "provider": {
+    "name": "siddardhaintern.github.io",
+    "url": "https://siddardhaintern.github.io/"
+  },
+  "endpoints": {
+    "static": [
+      "https://siddardhaintern.github.io/afterword/afterword"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "afterword_guide",
+      "description": "I explain what a bank statement shows a family can claim after a death, what a bank may ask for, and the safe order to do it all.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-29T14:47:45.330Z",
+    "expirationDate": "2027-02-02T14:47:45.330Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-29T14:47:45.330Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/siddardhaintern.github.io/afterword/afterword.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

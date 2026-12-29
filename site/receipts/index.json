@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2026-12-29T07:54:18.466Z",
+  "signedAt": "2026-12-29T14:47:45.330Z",
   "receipts": [
     {
       "network": "https://agent.leatherlawoffice.com/estate_attorney_directory",
@@ -294,6 +294,16 @@
       "inspectedAt": "2026-12-29T07:54:18.466Z",
       "expiresAt": "2027-02-02T07:54:18.466Z",
       "agentFacts": "kadaikkan.netlify.app/kadaikkan.agentfacts.json"
+    },
+    {
+      "network": "https://siddardhaintern.github.io/afterword/afterword",
+      "path": "siddardhaintern.github.io/afterword/afterword.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:1d36f8dd89bfa1e5644fac09e7ffd7c700f04130045dc162a9fe334e8307f059",
+      "inspectedAt": "2026-12-29T14:47:45.330Z",
+      "expiresAt": "2027-02-02T14:47:45.330Z",
+      "agentFacts": "siddardhaintern.github.io/afterword/afterword.agentfacts.json"
     }
   ]
 }
