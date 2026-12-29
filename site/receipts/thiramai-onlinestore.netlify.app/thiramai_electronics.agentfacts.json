@@ -1,0 +1,49 @@
+{
+  "id": "https://thiramai-onlinestore.netlify.app/thiramai_electronics",
+  "agent_name": "urn:agent:thiramai-onlinestore.netlify.app:thiramai_assistant",
+  "label": "ThiramAI Assistant",
+  "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order at ThiramAI Electronics.",
+  "version": "sha256:602d67d1aac57cc1e5ffd8c929321a089c8316b3d18e3a3d9ca47ad7ab36e8e4",
+  "provider": {
+    "name": "thiramai-onlinestore.netlify.app",
+    "url": "https://thiramai-onlinestore.netlify.app/"
+  },
+  "endpoints": {
+    "static": [
+      "https://thiramai-onlinestore.netlify.app/thiramai_electronics"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "thiramai_assistant",
+      "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order at ThiramAI Electronics.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-29T07:54:18.466Z",
+    "expirationDate": "2027-02-02T07:54:18.466Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-29T07:54:18.466Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/thiramai-onlinestore.netlify.app/thiramai_electronics.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

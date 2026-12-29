@@ -1,0 +1,49 @@
+{
+  "id": "https://nermai-onlinestore.netlify.app/nermai_electronics",
+  "agent_name": "urn:agent:nermai-onlinestore.netlify.app:nermai_assistant",
+  "label": "NermAI Assistant",
+  "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order at NermAI Electronics.",
+  "version": "sha256:724a353007815d1ba8ee8bd3422972b1cbfa3fea1b71ec93480dc333336a9088",
+  "provider": {
+    "name": "nermai-onlinestore.netlify.app",
+    "url": "https://nermai-onlinestore.netlify.app/"
+  },
+  "endpoints": {
+    "static": [
+      "https://nermai-onlinestore.netlify.app/nermai_electronics"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "nermai_assistant",
+      "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order at NermAI Electronics.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-29T07:54:18.466Z",
+    "expirationDate": "2027-02-02T07:54:18.466Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-29T07:54:18.466Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/nermai-onlinestore.netlify.app/nermai_electronics.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

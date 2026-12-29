@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2026-12-27T09:02:15.958Z",
+  "signedAt": "2026-12-29T07:54:18.466Z",
   "receipts": [
     {
       "network": "https://agent.leatherlawoffice.com/estate_attorney_directory",
@@ -254,6 +254,46 @@
       "inspectedAt": "2026-12-27T09:02:15.958Z",
       "expiresAt": "2027-01-31T09:02:15.958Z",
       "agentFacts": "lab-sb.komalvardhan.com/supplier_b.agentfacts.json"
+    },
+    {
+      "network": "https://nermai-onlinestore.netlify.app/nermai_electronics",
+      "path": "nermai-onlinestore.netlify.app/nermai_electronics.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:724a353007815d1ba8ee8bd3422972b1cbfa3fea1b71ec93480dc333336a9088",
+      "inspectedAt": "2026-12-29T07:54:18.466Z",
+      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "agentFacts": "nermai-onlinestore.netlify.app/nermai_electronics.agentfacts.json"
+    },
+    {
+      "network": "https://thiramai-onlinestore.netlify.app/thiramai_electronics",
+      "path": "thiramai-onlinestore.netlify.app/thiramai_electronics.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:602d67d1aac57cc1e5ffd8c929321a089c8316b3d18e3a3d9ca47ad7ab36e8e4",
+      "inspectedAt": "2026-12-29T07:54:18.466Z",
+      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "agentFacts": "thiramai-onlinestore.netlify.app/thiramai_electronics.agentfacts.json"
+    },
+    {
+      "network": "https://valimai-onlinestore.netlify.app/valimai_electronics",
+      "path": "valimai-onlinestore.netlify.app/valimai_electronics.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:84e627a6303be35d13144804f9bb1976904b4104f8b03a9a2c32f8bec1c9ff1b",
+      "inspectedAt": "2026-12-29T07:54:18.466Z",
+      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "agentFacts": "valimai-onlinestore.netlify.app/valimai_electronics.agentfacts.json"
+    },
+    {
+      "network": "https://kadaikkan.netlify.app/kadaikkan",
+      "path": "kadaikkan.netlify.app/kadaikkan.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:ac039b857a04e30f24b07a1190d2fc9fc1eaaa7efb2ab33213035a8deccf7748",
+      "inspectedAt": "2026-12-29T07:54:18.466Z",
+      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "agentFacts": "kadaikkan.netlify.app/kadaikkan.agentfacts.json"
     }
   ]
 }

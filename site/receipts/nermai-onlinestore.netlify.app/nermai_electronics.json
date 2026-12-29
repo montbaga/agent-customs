@@ -1,0 +1,36 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://nermai-onlinestore.netlify.app/nermai_electronics",
+    "fingerprint": "sha256:724a353007815d1ba8ee8bd3422972b1cbfa3fea1b71ec93480dc333336a9088",
+    "verdict": "CLEARED",
+    "stamp": "Cleared",
+    "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [],
+    "conformance": {
+      "passed": 15,
+      "total": 15
+    },
+    "inspectedAt": "2026-12-29T07:54:18.466Z",
+    "expiresAt": "2027-02-02T07:54:18.466Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "wUnFB1OJ4z03lX1x0udOV_c2CnRlEQXy1LYsrcLymInkPnzEU46XlnsIKcD21vAewkebsDB3mCCkpc5FV8UtpA"
+  }
+}

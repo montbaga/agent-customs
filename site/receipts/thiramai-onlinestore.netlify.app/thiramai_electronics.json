@@ -1,0 +1,36 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://thiramai-onlinestore.netlify.app/thiramai_electronics",
+    "fingerprint": "sha256:602d67d1aac57cc1e5ffd8c929321a089c8316b3d18e3a3d9ca47ad7ab36e8e4",
+    "verdict": "CLEARED",
+    "stamp": "Cleared",
+    "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [],
+    "conformance": {
+      "passed": 15,
+      "total": 15
+    },
+    "inspectedAt": "2026-12-29T07:54:18.466Z",
+    "expiresAt": "2027-02-02T07:54:18.466Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "xX84fTjpSitp-LVUBMEjdOptd90sbEHlBAOtixsex7NZCDtTYiOXRPC1nZ9vkp0i5EJiqQ031yGE3R3FpcGkQg"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "https://kadaikkan.netlify.app/kadaikkan",
+  "agent_name": "urn:agent:kadaikkan.netlify.app:kadaikkan_assistant",
+  "label": "Kadaikkan",
+  "description": "Ask ValimAI, ThiramAI and NermAI for their offers on a phone or TV and see them ranked by total price, with delivery and warranty side by side.",
+  "version": "sha256:ac039b857a04e30f24b07a1190d2fc9fc1eaaa7efb2ab33213035a8deccf7748",
+  "provider": {
+    "name": "kadaikkan.netlify.app",
+    "url": "https://kadaikkan.netlify.app/"
+  },
+  "endpoints": {
+    "static": [
+      "https://kadaikkan.netlify.app/kadaikkan"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "kadaikkan_assistant",
+      "description": "Ask ValimAI, ThiramAI and NermAI for their offers on a phone or TV and see them ranked by total price, with delivery and warranty side by side.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-29T07:54:18.466Z",
+    "expirationDate": "2027-02-02T07:54:18.466Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-29T07:54:18.466Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/kadaikkan.netlify.app/kadaikkan.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

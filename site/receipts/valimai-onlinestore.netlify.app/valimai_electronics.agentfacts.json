@@ -1,0 +1,49 @@
+{
+  "id": "https://valimai-onlinestore.netlify.app/valimai_electronics",
+  "agent_name": "urn:agent:valimai-onlinestore.netlify.app:valimai_assistant",
+  "label": "ValimAI Assistant",
+  "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order at ValimAI Electronics.",
+  "version": "sha256:84e627a6303be35d13144804f9bb1976904b4104f8b03a9a2c32f8bec1c9ff1b",
+  "provider": {
+    "name": "valimai-onlinestore.netlify.app",
+    "url": "https://valimai-onlinestore.netlify.app/"
+  },
+  "endpoints": {
+    "static": [
+      "https://valimai-onlinestore.netlify.app/valimai_electronics"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "valimai_assistant",
+      "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order at ValimAI Electronics.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2026-12-29T07:54:18.466Z",
+    "expirationDate": "2027-02-02T07:54:18.466Z"
+  },
+  "evaluations": {
+    "lastAudited": "2026-12-29T07:54:18.466Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/valimai-onlinestore.netlify.app/valimai_electronics.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}
