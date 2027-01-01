@@ -151,11 +151,47 @@ label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--mute
 .brand::after { content: "BORDER CONTROL" / ""; margin-left: 4px; padding-left: 12px; border-left: 1px solid color-mix(in oklab, var(--c3) 30%, transparent);
   font: 500 0.6875rem var(--mono); letter-spacing: .2em; color: color-mix(in oklab, var(--c3) 62%, var(--c1)); }
 @media (max-width: 77.4375em) { .brand::after { content: none; } }
+/* The little planet rolls in beside the name, then keeps turning. A click opens the big one (passport-planet/). */
+.nav-planet { position: relative; flex: none; width: 48px; height: 38px; margin-block: -1px; color: var(--ink); text-decoration: none; border-radius: 19px; }
+.nav-planet::before { content: ""; position: absolute; inset: -7px -4px; }
+.planet-roll { position: absolute; inset: 0; transition: transform 200ms var(--ease-out); }
+.planet-ball { position: absolute; left: 8px; top: 3px; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: var(--c1); transform: rotate(-12deg);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c3) 55%, transparent), 0 0 14px color-mix(in oklab, var(--c3) 45%, transparent); transition: box-shadow 200ms ease; }
+.planet-ball svg { display: block; width: 64px; height: 32px; fill: none; stroke: var(--c2); stroke-width: 1.9; stroke-linejoin: round; }
+.planet-ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, transparent 30%, color-mix(in oklab, var(--c1) 82%, transparent) 78%); }
+.planet-belt { position: absolute; inset: 0; width: 48px; height: 38px; overflow: visible; transform: rotate(-12deg); fill: none; stroke: var(--c3); stroke-width: 2.4; stroke-dasharray: 2.4 1.5; }
+.planet-tip { position: absolute; top: calc(100% + 13px); left: 50%; translate: -50% 0; padding: 5px 11px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--c3) 40%, transparent); background: var(--c1); color: var(--c2);
+  font-size: 13px; font-weight: 500; line-height: 1.2; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 150ms ease; }
+.nav-planet:focus-visible .planet-tip { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-planet:hover .planet-tip { opacity: 1; }
+  .nav-planet:hover .planet-roll { transform: scale(1.14); }
+  .nav-planet:hover .planet-ball { box-shadow: 0 0 0 1px var(--c3), 0 0 22px color-mix(in oklab, var(--c3) 75%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planet-ball svg { animation: planet-turn 7s linear infinite; }
+  .planet-belt path { animation: planet-belt 1.6s linear infinite; }
+  .planet-belt + .planet-ball + .planet-belt path { animation-direction: reverse; }
+  .nav-planet[aria-busy="true"] .planet-ball svg { animation-duration: 1.2s; }
+  .planet-roll { animation: planet-arrive 700ms var(--ease-out) 500ms backwards; }
+  .planet-tip { animation: planet-hint 5s ease 2.2s; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 77.5em) { .planet-roll { animation: planet-roll-in 1700ms cubic-bezier(.3, .7, .3, 1) 500ms backwards; } }
+@keyframes planet-turn { to { transform: translateX(-50%); } }
+@keyframes planet-belt { to { stroke-dashoffset: -15.6; } }
+@keyframes planet-arrive { from { opacity: 0; transform: scale(.4); } }
+/* 170 px is one and two-thirds turns of a 32 px ball. */
+@keyframes planet-roll-in { from { opacity: 0; transform: translateX(170px) rotate(609deg); } 25% { opacity: 1; } }
+@keyframes planet-hint { 12%, 85% { opacity: 1; } }
 .nav-links { display: flex; gap: 24px; margin-left: auto; margin-right: 8px; }
 .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 4px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 150ms var(--ease-out), color 150ms ease; }
 @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--ink); background-size: 100% 1px; } }
 .nav-links a[aria-current] { color: var(--c3); background-size: 100% 1px; }
 .nav-cta { border-radius: 999px; font-size: 14px; }
+.nav-cta.button { gap: .27em; }
+/* Room for the planet: first closer together, then the button shows one word and is still read out in full. */
+@media (max-width: 81.1875em) { .nav { gap: 10px; } .nav-links { gap: 16px; margin-right: 0; } }
+@media (max-width: 62.5em) { .nav-cta-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 /* The 2-minute tour, next to the main button. A soft tint of the accent sets it apart from the
    links without competing with the main button. Where the bar is tight it keeps only its icon. */
 .nav-tour { flex: none; gap: 7px; border-radius: 999px; font-size: 14px; color: var(--c3);
@@ -990,7 +1026,7 @@ footer.closing > .wrap { display: grid; grid-template-rows: 1fr auto; gap: 64px;
   .bench-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 60em) { .mp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 47.5em) { .nav-links { display: none; } .nav { justify-content: space-between; } .nav-tour { margin-left: auto; } .nav-cta { white-space: nowrap; } }
+@media (max-width: 47.5em) { .nav-links { display: none; } .nav { justify-content: space-between; } .nav-tour { margin-left: auto; } .nav-cta { white-space: nowrap; } .nav-planet { margin-right: auto; } }
 /* On narrow phones the bar holds the name, the tour's icon and the main button on one line. */
 @media (max-width: 26.25em) { .nav { gap: 8px; padding-left: 14px; } .nav-cta { padding: 0 12px; } }
 /* Touch: small links and tabs get a larger hit area that does not move anything. */
