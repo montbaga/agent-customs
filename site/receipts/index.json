@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2027-01-01T10:43:43.496Z",
+  "signedAt": "2027-01-01T11:08:51.370Z",
   "receipts": [
     {
       "network": "https://agent.leatherlawoffice.com/estate_attorney_directory",
@@ -314,6 +314,16 @@
       "inspectedAt": "2027-01-01T10:43:43.496Z",
       "expiresAt": "2027-02-05T10:43:43.496Z",
       "agentFacts": "scenerelay.vercel.app/scene_network.agentfacts.json"
+    },
+    {
+      "network": "https://openbrief-desk.vercel.app/brief_desk",
+      "path": "openbrief-desk.vercel.app/brief_desk.json",
+      "stamp": "Cleared",
+      "verdict": "CLEARED",
+      "fingerprint": "sha256:7e33f43a83a6179bc184fcfc8ab2c7733f5415955ea62094b9394f43c8df9c7c",
+      "inspectedAt": "2027-01-01T11:08:51.370Z",
+      "expiresAt": "2027-02-05T11:08:51.370Z",
+      "agentFacts": "openbrief-desk.vercel.app/brief_desk.agentfacts.json"
     }
   ]
 }

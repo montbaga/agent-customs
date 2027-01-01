@@ -1,0 +1,49 @@
+{
+  "id": "https://openbrief-desk.vercel.app/brief_desk",
+  "agent_name": "urn:agent:openbrief-desk.vercel.app:brief_desk",
+  "label": "Brief Desk Assistant",
+  "description": "Ask the freelancer sites in Brief Desk's directory whether they can do your project, with your consent for each site, and compare their own answers. Your budget stays on the page.",
+  "version": "sha256:7e33f43a83a6179bc184fcfc8ab2c7733f5415955ea62094b9394f43c8df9c7c",
+  "provider": {
+    "name": "openbrief-desk.vercel.app",
+    "url": "https://openbrief-desk.vercel.app/"
+  },
+  "endpoints": {
+    "static": [
+      "https://openbrief-desk.vercel.app/brief_desk"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "brief_desk",
+      "description": "Ask the freelancer sites in Brief Desk's directory whether they can do your project, with your consent for each site, and compare their own answers. Your budget stays on the page.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2027-01-01T11:08:51.370Z",
+    "expirationDate": "2027-02-05T11:08:51.370Z"
+  },
+  "evaluations": {
+    "lastAudited": "2027-01-01T11:08:51.370Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/openbrief-desk.vercel.app/brief_desk.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}
