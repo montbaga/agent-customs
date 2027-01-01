@@ -38,11 +38,11 @@
   "certification": {
     "level": "Cleared",
     "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
-    "issuanceDate": "2026-12-08T21:22:42.293Z",
-    "expirationDate": "2027-01-12T21:22:42.293Z"
+    "issuanceDate": "2027-01-01T13:55:28.311Z",
+    "expirationDate": "2027-02-05T13:55:28.311Z"
   },
   "evaluations": {
-    "lastAudited": "2026-12-08T21:22:42.293Z",
+    "lastAudited": "2027-01-01T13:55:28.311Z",
     "auditTrail": "https://montbaga.github.io/agent-customs/receipts/img.banksyai.com/image_maker.json",
     "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
   }

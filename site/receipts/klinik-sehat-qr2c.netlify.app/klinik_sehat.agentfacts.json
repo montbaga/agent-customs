@@ -38,11 +38,11 @@
   "certification": {
     "level": "Cleared",
     "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
-    "issuanceDate": "2026-12-14T13:17:57.219Z",
-    "expirationDate": "2027-01-18T13:17:57.219Z"
+    "issuanceDate": "2027-01-01T13:55:28.311Z",
+    "expirationDate": "2027-02-05T13:55:28.311Z"
   },
   "evaluations": {
-    "lastAudited": "2026-12-14T13:17:57.219Z",
+    "lastAudited": "2027-01-01T13:55:28.311Z",
     "auditTrail": "https://montbaga.github.io/agent-customs/receipts/klinik-sehat-qr2c.netlify.app/klinik_sehat.json",
     "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
   }

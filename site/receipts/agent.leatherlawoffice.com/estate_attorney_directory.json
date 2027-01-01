@@ -19,8 +19,8 @@
       "passed": 16,
       "total": 16
     },
-    "inspectedAt": "2026-12-08T21:22:42.293Z",
-    "expiresAt": "2027-01-12T21:22:42.293Z",
+    "inspectedAt": "2027-01-01T13:55:28.311Z",
+    "expiresAt": "2027-02-05T13:55:28.311Z",
     "inspector": {
       "name": "Agent Customs",
       "version": "1.0.0",
@@ -31,6 +31,6 @@
   "signature": {
     "alg": "ES256",
     "keyId": "-DC99sDa-qJjBp2N",
-    "value": "avP4qWIYP1q5FQtXfs9QdeyVOmncnXvkWLq7QWDaZr5NNyEi7x2kci6R-2YpeKjPtoxaLciNDkeq2XDdnAxtdA"
+    "value": "30y17befPES71srGp8s1n3u8MH5fOY4KUSGntPoGto40uSarZT5fBcuSLwhbtiExbTru712GCmF2zWozHjIqNg"
   }
 }

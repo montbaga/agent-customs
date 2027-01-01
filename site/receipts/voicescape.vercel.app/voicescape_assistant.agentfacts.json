@@ -38,11 +38,11 @@
   "certification": {
     "level": "Cleared with conditions",
     "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
-    "issuanceDate": "2026-12-11T15:37:44.713Z",
-    "expirationDate": "2027-01-15T15:37:44.713Z"
+    "issuanceDate": "2027-01-01T13:55:28.311Z",
+    "expirationDate": "2027-02-05T13:55:28.311Z"
   },
   "evaluations": {
-    "lastAudited": "2026-12-11T15:37:44.713Z",
+    "lastAudited": "2027-01-01T13:55:28.311Z",
     "auditTrail": "https://montbaga.github.io/agent-customs/receipts/voicescape.vercel.app/voicescape_assistant.json",
     "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
   }

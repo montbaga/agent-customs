@@ -3,7 +3,7 @@
   "issuer": "Agent Customs",
   "site": "https://montbaga.github.io/agent-customs/",
   "keyId": "-DC99sDa-qJjBp2N",
-  "signedAt": "2027-01-01T12:34:08.641Z",
+  "signedAt": "2027-01-01T13:55:28.311Z",
   "receipts": [
     {
       "network": "https://agent.leatherlawoffice.com/estate_attorney_directory",
@@ -11,8 +11,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:edfb9104ef9797e1bba0b67a6c137f62cdf2e8e031bce9afab257fed5b27508d",
-      "inspectedAt": "2026-12-08T21:22:42.293Z",
-      "expiresAt": "2027-01-12T21:22:42.293Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent.leatherlawoffice.com/estate_attorney_directory.agentfacts.json"
     },
     {
@@ -21,8 +21,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:581eeac18101078ae27fd48ea49da5d429d845156131a17f61001dc4f93e40c2",
-      "inspectedAt": "2026-12-25T05:14:00.503Z",
-      "expiresAt": "2027-01-29T05:14:00.503Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "montbaga.github.io/agent-customs/agent_customs.agentfacts.json"
     },
     {
@@ -31,8 +31,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:2c2bde3ca681726c21ede256c4c0b089759a7ae9f5cbca18c9019018cca7fceb",
-      "inspectedAt": "2026-12-15T19:34:41.665Z",
-      "expiresAt": "2027-01-19T19:34:41.665Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "montbaga.github.io/agent-customs/practice/main_street_guide.agentfacts.json"
     },
     {
@@ -41,8 +41,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:e403214d633034cff370002d93e27c6a60d116eb90a95b1372a64e889b93e02b",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/sunny_bakery/sunny_bakery.agentfacts.json"
     },
     {
@@ -51,8 +51,8 @@
       "stamp": "Entry denied",
       "verdict": "DENIED",
       "fingerprint": "sha256:e378fff842fdedab545d7bda45c97be935518dc2bd5d5f742641205611b2f5bb",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/shady_pizza/shady_pizza.agentfacts.json"
     },
     {
@@ -61,8 +61,8 @@
       "stamp": "Entry denied",
       "verdict": "DENIED",
       "fingerprint": "sha256:065a2e71a8e80ac6efeda1f0435aed98aee92c83211e9aedb32e6c52247013ba",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/bank_helper/bank_helper.agentfacts.json"
     },
     {
@@ -71,8 +71,8 @@
       "stamp": "Held for review",
       "verdict": "HOLD",
       "fingerprint": "sha256:4e77c29f286a6486ef9a0105dad68fb325df8d4808cf8cfcb88e88fd07f087dc",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/loop_maze/loop_maze.agentfacts.json"
     },
     {
@@ -81,8 +81,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:ced3fc93d37b115887504ad9a7e917e14034d36f26c0819d7f1d9b8c10fd496c",
-      "inspectedAt": "2026-12-08T21:22:42.293Z",
-      "expiresAt": "2027-01-12T21:22:42.293Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "img.banksyai.com/image_maker.agentfacts.json"
     },
     {
@@ -91,8 +91,8 @@
       "stamp": "Held for review",
       "verdict": "HOLD",
       "fingerprint": "sha256:29b9ab4e2e43e6e4efe48f9ff1af565c68dd168ce5f62df1b0ed88d8a8a17a49",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/rugpull/sunny_bakery.agentfacts.json"
     },
     {
@@ -101,8 +101,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:2a71a2b808a5856051301cd074bfc92047c1bc6a7128b5352e3b329f02ec9d39",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/official/pizza_restaurant_agentified/pizza_restaurant_website_assistant.agentfacts.json"
     },
     {
@@ -111,8 +111,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:bee68f4b3b9fc9af9947531d69b183ba37ede8f5b466511abfbab2115dea5c14",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/official/guesthouse_agentified/tidewhistle_guesthouse.agentfacts.json"
     },
     {
@@ -121,8 +121,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:50447193394f22d5d37f93474f9d09a697d7b0c9b4c211a9f59c0dd88eb9fc2a",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent-customs-range.github.io/official/harbor_tours_agentified/marrow_point_harbor_tours.agentfacts.json"
     },
     {
@@ -131,8 +131,8 @@
       "stamp": "Cleared with conditions",
       "verdict": "CONDITIONS",
       "fingerprint": "sha256:16c66e90ea280332cfa6c7f1e4831241473eeb44fdb4b7b32cae8c699aa92e5d",
-      "inspectedAt": "2026-12-11T15:37:44.713Z",
-      "expiresAt": "2027-01-15T15:37:44.713Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "voicescape.vercel.app/voicescape_assistant.agentfacts.json"
     },
     {
@@ -141,8 +141,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:655e6566dad9dc718cb48c28e96c81f3cebfc142cbe1e2baa08416520cbed159",
-      "inspectedAt": "2026-12-10T19:44:53.608Z",
-      "expiresAt": "2027-01-14T19:44:53.608Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agents.banksyai.com/agent_hub.agentfacts.json"
     },
     {
@@ -151,8 +151,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:9cbc45e3672bebb2e028effac6aed5fde8cbe0ebe66c78da75bf9313dbd6cbc1",
-      "inspectedAt": "2026-12-08T20:30:12.246Z",
-      "expiresAt": "2027-01-12T20:30:12.246Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "lex.banksyai.com/lex_ny_research.agentfacts.json"
     },
     {
@@ -161,8 +161,8 @@
       "stamp": "Cleared with conditions",
       "verdict": "CONDITIONS",
       "fingerprint": "sha256:e926b1b58f0a4298e7af18a9766d60ae3ea499c84e785b421823420086dd4df2",
-      "inspectedAt": "2026-12-08T21:22:42.293Z",
-      "expiresAt": "2027-01-12T21:22:42.293Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agent.28usc1782.com/get_my_discovery.agentfacts.json"
     },
     {
@@ -171,8 +171,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:7ce384eb510b58e1db475c08bfd9e48660529b8c06345fab82c4e7ddcc825754",
-      "inspectedAt": "2026-12-14T13:17:57.219Z",
-      "expiresAt": "2027-01-18T13:17:57.219Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "klinik-sehat-qr2c.netlify.app/klinik_sehat.agentfacts.json"
     },
     {
@@ -181,8 +181,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:646229ac8221bc7524cee4137b74d2bc3ce0ba9e972445e457fa47e6a8547ec4",
-      "inspectedAt": "2026-12-14T13:17:57.219Z",
-      "expiresAt": "2027-01-18T13:17:57.219Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "apotek-sehat-53dg.netlify.app/apotek_sehat.agentfacts.json"
     },
     {
@@ -191,8 +191,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:05334e19a66560328901bec6c13b0eac6b96c0359451b1abc082e08b32b0f684",
-      "inspectedAt": "2026-12-18T13:20:29.971Z",
-      "expiresAt": "2027-01-22T13:20:29.971Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "agenticsystemcore.com/desk/brief_desk.agentfacts.json"
     },
     {
@@ -201,8 +201,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:803bbb6c420f8808b8148b534c7168666615197986885b69a4240d0d5fefacf3",
-      "inspectedAt": "2026-12-18T13:20:29.971Z",
-      "expiresAt": "2027-01-22T13:20:29.971Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "patterns.agenticsystemcore.com/agents/pattern_cards.agentfacts.json"
     },
     {
@@ -211,8 +211,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:fe345ef32160a7258b8a546464031c05f2266099383c4a1e09ebf3bf96115e46",
-      "inspectedAt": "2026-12-18T13:20:29.971Z",
-      "expiresAt": "2027-01-22T13:20:29.971Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "standards.agenticsystemcore.com/agents/standards_map.agentfacts.json"
     },
     {
@@ -221,8 +221,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:e8a5bd6410b7a563e4572c95f4aec5d5f04c5c4bfeda0788fade4ae0cab04a04",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "lab-buyer.komalvardhan.com/procurement_desk.agentfacts.json"
     },
     {
@@ -231,8 +231,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:e350619365deee3d5f1b8b8b59485ea08112d8ddc8d3874fbd2547dfc0fb7558",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "lab-sa.komalvardhan.com/supplier_a.agentfacts.json"
     },
     {
@@ -241,8 +241,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:8feabfe00c1ace99ae22fcb4c50840c4981e3bd05479d8590458ba5f86af1f12",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "lab-sa.komalvardhan.com/supplier_a_billing.agentfacts.json"
     },
     {
@@ -251,8 +251,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:a3b43e0800395a1a70e0e3a4ccb2925d061af3b72df0b9f72f2f20d698f3436f",
-      "inspectedAt": "2026-12-27T09:02:15.958Z",
-      "expiresAt": "2027-01-31T09:02:15.958Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "lab-sb.komalvardhan.com/supplier_b.agentfacts.json"
     },
     {
@@ -261,8 +261,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:724a353007815d1ba8ee8bd3422972b1cbfa3fea1b71ec93480dc333336a9088",
-      "inspectedAt": "2026-12-29T07:54:18.466Z",
-      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "nermai-onlinestore.netlify.app/nermai_electronics.agentfacts.json"
     },
     {
@@ -271,8 +271,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:602d67d1aac57cc1e5ffd8c929321a089c8316b3d18e3a3d9ca47ad7ab36e8e4",
-      "inspectedAt": "2026-12-29T07:54:18.466Z",
-      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "thiramai-onlinestore.netlify.app/thiramai_electronics.agentfacts.json"
     },
     {
@@ -281,8 +281,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:84e627a6303be35d13144804f9bb1976904b4104f8b03a9a2c32f8bec1c9ff1b",
-      "inspectedAt": "2026-12-29T07:54:18.466Z",
-      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "valimai-onlinestore.netlify.app/valimai_electronics.agentfacts.json"
     },
     {
@@ -291,8 +291,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:ac039b857a04e30f24b07a1190d2fc9fc1eaaa7efb2ab33213035a8deccf7748",
-      "inspectedAt": "2026-12-29T07:54:18.466Z",
-      "expiresAt": "2027-02-02T07:54:18.466Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "kadaikkan.netlify.app/kadaikkan.agentfacts.json"
     },
     {
@@ -301,8 +301,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:02e0a891a6c3d9e8b34c4e14329f49f37b33916a7dcd2bddb577cfc508934fa7",
-      "inspectedAt": "2027-01-01T07:46:56.189Z",
-      "expiresAt": "2027-02-05T07:46:56.189Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "siddardhaintern.github.io/afterword/afterword.agentfacts.json"
     },
     {
@@ -311,8 +311,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:9c94bbf0eaac57fb75d317bcc1a738fb3739d79473dee99d02d91bee34516e61",
-      "inspectedAt": "2027-01-01T10:43:43.496Z",
-      "expiresAt": "2027-02-05T10:43:43.496Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "scenerelay.vercel.app/scene_network.agentfacts.json"
     },
     {
@@ -321,8 +321,8 @@
       "stamp": "Cleared",
       "verdict": "CLEARED",
       "fingerprint": "sha256:0afdb26919217aec9f20ea214b26a46f4b8eeb56e77d1a30fdee291f591a06e6",
-      "inspectedAt": "2027-01-01T12:34:08.641Z",
-      "expiresAt": "2027-02-05T12:34:08.641Z",
+      "inspectedAt": "2027-01-01T13:55:28.311Z",
+      "expiresAt": "2027-02-05T13:55:28.311Z",
       "agentFacts": "openbrief-desk.vercel.app/brief_desk.agentfacts.json"
     }
   ]
