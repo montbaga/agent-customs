@@ -3,7 +3,7 @@
     "type": "agent-customs-receipt",
     "version": 1,
     "network": "https://agenticsystemcore.com/desk/brief_desk",
-    "fingerprint": "sha256:05334e19a66560328901bec6c13b0eac6b96c0359451b1abc082e08b32b0f684",
+    "fingerprint": "sha256:fb903ea6f053accf545be555c819481e490fb7caacb225b984f8cb59a4ab878d",
     "verdict": "CLEARED",
     "stamp": "Cleared",
     "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
@@ -19,8 +19,8 @@
       "passed": 16,
       "total": 16
     },
-    "inspectedAt": "2027-01-01T13:55:28.311Z",
-    "expiresAt": "2027-02-05T13:55:28.311Z",
+    "inspectedAt": "2027-01-01T20:51:36.728Z",
+    "expiresAt": "2027-02-05T20:51:36.728Z",
     "inspector": {
       "name": "Agent Customs",
       "version": "1.0.0",
@@ -31,6 +31,6 @@
   "signature": {
     "alg": "ES256",
     "keyId": "-DC99sDa-qJjBp2N",
-    "value": "N6_6aXKVVJgfsXMC-hQBTw5BTJRBUVgKWlgBCVP3XQsfJtQ92EWznZj5BooGse2tJZ8fMoDlLRLKH6Oh1WaE8w"
+    "value": "tQB--cLmedQTjxJ4CjxaJt9kQmJB856q7fDQdf7ZiBKabZxFaq6nYlNxZtAfVh3_ccv_VVWvq5zklc8cgWtiTw"
   }
 }
