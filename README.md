@@ -46,7 +46,9 @@
 - **Command line, MCP server, GitHub Action, browser extension and peer bridge**: `npx agent-customs check` (bulk URLs, JSON and SARIF), `npx -y agent-customs mcp` ([11 tools and 4 resources](#use-it-as-an-mcp-server) for Claude Code, Cursor and Antigravity), [`action.yml`](action.yml) for pull requests, the Chrome/Edge [`extension/`](extension/), and [`site/bridge/bridge-actions.js`](site/bridge/bridge-actions.js) so other agentic websites can call Agent Customs across origins for live read-only inspections and diffs.
 - **335 tests, reproducible benchmark and paper**: **87/98 (88.8%)** benchmark attacks blocked or held with **0/61** honest controls blocked (`npm run bench`), **870** saved public MCP servers and A2A cards tested across five batches (plus five more fresh batches), documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`PAPER.md`](PAPER.md).
 
-**Used or mentioned by 41 other sites** (on 29 December 2026): 4 run its code, 14 call it as a partner, 17 show or asked for its signed stamp and 6 link to it or list it. Each one is listed in [Who uses or mentions it](#who-uses-or-mentions-it). I also reported 4 bugs in Cognizant's kit and fixed one of them myself: see [My work on Cognizant's kit](#my-work-on-cognizants-kit).
+**The most-called entry on the challenge's [Connections Map](https://worldwideagenticweb.org/connections-map/)**: other teams' agents call it from 12 entries, more than any other of the 65 (map data of 30 December 2026).
+
+**Used or mentioned by 47 other sites** (on 1 January 2027): 4 run its code, 20 call it as a partner, 17 show or asked for its signed stamp and 6 link to it or list it. Each one is listed in [Who uses or mentions it](#who-uses-or-mentions-it). I also reported 4 bugs in Cognizant's kit and fixed one of them myself: see [My work on Cognizant's kit](#my-work-on-cognizants-kit).
 
 **How it differs from other checkers.** Several sites on that list also grade agent sites, mostly by crawling and scoring them. Agent Customs is built to sit where the call happens:
 - The guard runs inside the calling site's agent and checks each partner at the moment of the call. Its three locks stay on whatever the verdict.
@@ -770,7 +772,7 @@ A first-time visitor has no key, so the switch says so. Turning it on opens a sh
 
 ## Who uses or mentions it
 
-Found on 29 December 2026 by reading the page, scripts and network files of every site on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md), plus the sites that asked for a [signed stamp](#5--signed-stamps-es256). One line per site.
+Found by reading the page, scripts and network files of every site on the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md) (29 December 2026), every entry that calls it on the challenge's [Connections Map](https://worldwideagenticweb.org/connections-map/) (30 December 2026), and the sites that asked for a [signed stamp](#5--signed-stamps-es256). One line per site.
 
 **Run its code**
 - [OpenRFQ Procurement Desk](https://lab-buyer.komalvardhan.com/): runs its own copy of the guard and shows each supplier's verdict next to it.
@@ -793,6 +795,12 @@ Found on 29 December 2026 by reading the page, scripts and network files of ever
 - [YuiDeck](https://cherry7593.github.io/YuiDeck/): has it as a preset partner, "Inspects another agent site before you trust it".
 - [FlightRights Desk](https://xianshishiyitouzhu-blip.github.io/flight-rights-desk/): has it among its allowed partners.
 - [MailAuth Atlas](https://xianshishiyitouzhu-blip.github.io/mailauth-atlas/): links it in its `links.json`.
+- [LeaseLight](https://aya71404.github.io/leaselight-agentic-web/): asks it to inspect an outside agentic website's safety before trusting it.
+- [Earshot](https://earshot-86l.pages.dev/): asks it whether another agentic website is safe before contacting it.
+- [AgentLens](https://agentlens-murex.vercel.app/): asks it for instruction safety checks, next to Pinned.
+- [AgentMesh Trust](https://momenshort.github.io/agentmesh-trust/): asks it for a second-opinion instruction security check.
+- [AllergyLens Desk](https://ashurahen123.github.io/allergylens-desk/): has it as a partner for inspecting other networks for hidden instructions.
+- [ScamShield SEA](https://lezimx.github.io/scamshield-sea/): has it as its only outside partner, contacted after a consent card.
 
 **Show its signed stamp, or asked for one**
 - [Lex.NY](https://lex.banksyai.com/): shows its stamp, read live from the stamp list.
