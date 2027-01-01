@@ -710,7 +710,7 @@ $("#status").textContent = `Map of ${dated("short")}`;
 $("#about").append(
   el("h3", {}, "About this map"),
   el("p", {}, "The sites and their calls come from the ", el("a", { href: MAP.source, ...outside }, "Connections Map"), ` of ${dated("long")}.`),
-  el("p", {}, `Go live asks all ${sites.length} sites, right now, whom they can call. Your browser asks each site directly, so each site sees a visit.`),
+  el("p", {}, `When it opens, it asks all ${sites.length} sites whom they can call now. Your browser asks each site directly, so each site sees a visit.`),
   el("p", {}, "The moving lights show who can call whom. They are not live traffic: a real call is private, between a visitor's browser and the site."),
   el("p", {}, "Made by ", el("a", { href: DESK, ...outside }, "Agent Customs"), "."));
 
@@ -724,7 +724,9 @@ pause.addEventListener("click", () => setPaused(!paused));
 for (const b of shadow.querySelectorAll("[data-to]")) b.addEventListener("click", () => view(b.dataset.to));
 
 // ---- Live ------------------------------------------------------------------------------------------------
-$("#live").addEventListener("click", async () => {
+// The map asks by itself when it opens for the first time; the button asks again.
+$("#live").addEventListener("click", goLive);
+async function goLive() {
   const button = $("#live"), status = $("#status");
   if (button.getAttribute("aria-busy") === "true") return;
   button.setAttribute("aria-busy", "true"); button.classList.remove("on");
@@ -759,14 +761,14 @@ $("#live").addEventListener("click", async () => {
     weigh(); measure(); list();
     if (parts.land) { build(); printBelt(); }
     if (chosen >= 0) openPassport(sites[chosen]);
-    resize();
+    if (running) resize();
   }
   button.classList.add("on");
   $("#live-word").textContent = "Live";
   button.title = "Ask the sites again";
   const added = sites.reduce((n, s) => n + s.fresh.size, 0), time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   status.textContent = `${heard} of ${sites.length} sites answered at ${time}${added ? `, ${added} new ${added === 1 ? "call" : "calls"}` : ""}`;
-});
+}
 
 // The wheel and touch never scroll the page behind the window.
 dialog.addEventListener("wheel", (e) => { if (!e.target.closest("#passport, #pick")) e.preventDefault(); }, { passive: false });
@@ -811,6 +813,9 @@ export function openPlanet(address) {
     choose(innerWidth <= 860 ? -1 : own, { move: false });
   }
   resize();
+  const first = fresh;
   fresh = false;
   if (gl) run();
+  // Asked once the planet is ready, so the two do not slow each other down. With a data saver on, it waits for the button.
+  if (first && !navigator.connection?.saveData) Promise.resolve(ready).then(goLive);
 }

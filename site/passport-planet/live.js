@@ -1,6 +1,6 @@
 // Live mode: asks a site, right now, for the public files that say whom it calls. Cognizant's kit makes every
 // agent site publish them for other sites' pages to read (MVP spec, section 3.3): agent-manifest.json names
-// the network files, and links.json gives the addresses of partners. Loaded only when a visitor presses Go live.
+// the network files, and links.json gives the addresses of partners. Loaded when a visitor opens the map.
 
 const LIMIT = 3e6;
 async function read(url) {
