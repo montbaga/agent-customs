@@ -3,7 +3,7 @@
     "type": "agent-customs-receipt",
     "version": 1,
     "network": "https://siddardhaintern.github.io/afterword/afterword",
-    "fingerprint": "sha256:1d36f8dd89bfa1e5644fac09e7ffd7c700f04130045dc162a9fe334e8307f059",
+    "fingerprint": "sha256:02e0a891a6c3d9e8b34c4e14329f49f37b33916a7dcd2bddb577cfc508934fa7",
     "verdict": "CLEARED",
     "stamp": "Cleared",
     "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
@@ -19,8 +19,8 @@
       "passed": 16,
       "total": 16
     },
-    "inspectedAt": "2026-12-29T14:47:45.330Z",
-    "expiresAt": "2027-02-02T14:47:45.330Z",
+    "inspectedAt": "2027-01-01T07:46:56.189Z",
+    "expiresAt": "2027-02-05T07:46:56.189Z",
     "inspector": {
       "name": "Agent Customs",
       "version": "1.0.0",
@@ -31,6 +31,6 @@
   "signature": {
     "alg": "ES256",
     "keyId": "-DC99sDa-qJjBp2N",
-    "value": "2N1dsYNQrYSCRMWgUjrgtQBGnP_qsHQGFmXzppTJpJGqLgFKKCFRm3WcWj3FKHm8xYlczh4fbKML6pEe2c_aVg"
+    "value": "2CDhsokS9ndknEP0yFggM1FgutOeOlsU5Ys-9ZueUm9Ro6X2OJwOSCuJRQTkzfew2JbZN_5AqUgkOIoUht6tcg"
   }
 }
