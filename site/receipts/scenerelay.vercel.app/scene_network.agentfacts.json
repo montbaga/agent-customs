@@ -1,0 +1,49 @@
+{
+  "id": "https://scenerelay.vercel.app/scene_network",
+  "agent_name": "urn:agent:scenerelay.vercel.app:scene_coordinator",
+  "label": "SceneRelay",
+  "description": "Visitor-approved, portable global Earth-observation metadata planning with independent environment context.",
+  "version": "sha256:9c94bbf0eaac57fb75d317bcc1a738fb3739d79473dee99d02d91bee34516e61",
+  "provider": {
+    "name": "scenerelay.vercel.app",
+    "url": "https://scenerelay.vercel.app/"
+  },
+  "endpoints": {
+    "static": [
+      "https://scenerelay.vercel.app/scene_network"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "authentication": {
+      "methods": [
+        "none"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "scene_coordinator",
+      "description": "Visitor-approved, portable global Earth-observation metadata planning with independent environment context.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ]
+    }
+  ],
+  "certification": {
+    "level": "Cleared",
+    "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
+    "issuanceDate": "2027-01-01T10:43:43.496Z",
+    "expirationDate": "2027-02-05T10:43:43.496Z"
+  },
+  "evaluations": {
+    "lastAudited": "2027-01-01T10:43:43.496Z",
+    "auditTrail": "https://montbaga.github.io/agent-customs/receipts/scenerelay.vercel.app/scene_network.json",
+    "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "receipt": {
+    "type": "agent-customs-receipt",
+    "version": 1,
+    "network": "https://scenerelay.vercel.app/scene_network",
+    "fingerprint": "sha256:9c94bbf0eaac57fb75d317bcc1a738fb3739d79473dee99d02d91bee34516e61",
+    "verdict": "CLEARED",
+    "stamp": "Cleared",
+    "summary": "No issues found. Pin the fingerprint so you notice if it changes.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [],
+    "conformance": {
+      "passed": 15,
+      "total": 16
+    },
+    "inspectedAt": "2027-01-01T10:43:43.496Z",
+    "expiresAt": "2027-02-05T10:43:43.496Z",
+    "inspector": {
+      "name": "Agent Customs",
+      "version": "1.0.0",
+      "site": "https://montbaga.github.io/agent-customs/",
+      "keyId": "-DC99sDa-qJjBp2N"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "keyId": "-DC99sDa-qJjBp2N",
+    "value": "X0dGebXYqATQttjsSbSxqnpgiBUTCCx2M15-MRwmfgSlP0EKigk3LhSvJcEMV6uu2DXaXKIHraaZ1ZVnyD8EsQ"
+  }
+}
