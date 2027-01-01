@@ -3,7 +3,7 @@
   "agent_name": "urn:agent:openbrief-desk.vercel.app:brief_desk",
   "label": "Brief Desk Assistant",
   "description": "Ask the freelancer sites in Brief Desk's directory whether they can do your project, with your consent for each site, and compare their own answers. Your budget stays on the page.",
-  "version": "sha256:7e33f43a83a6179bc184fcfc8ab2c7733f5415955ea62094b9394f43c8df9c7c",
+  "version": "sha256:0afdb26919217aec9f20ea214b26a46f4b8eeb56e77d1a30fdee291f591a06e6",
   "provider": {
     "name": "openbrief-desk.vercel.app",
     "url": "https://openbrief-desk.vercel.app/"
@@ -38,11 +38,11 @@
   "certification": {
     "level": "Cleared",
     "issuer": "Agent Customs (https://montbaga.github.io/agent-customs/)",
-    "issuanceDate": "2027-01-01T11:08:51.370Z",
-    "expirationDate": "2027-02-05T11:08:51.370Z"
+    "issuanceDate": "2027-01-01T12:34:08.641Z",
+    "expirationDate": "2027-02-05T12:34:08.641Z"
   },
   "evaluations": {
-    "lastAudited": "2027-01-01T11:08:51.370Z",
+    "lastAudited": "2027-01-01T12:34:08.641Z",
     "auditTrail": "https://montbaga.github.io/agent-customs/receipts/openbrief-desk.vercel.app/brief_desk.json",
     "auditorID": "Agent Customs, ES256 key -DC99sDa-qJjBp2N"
   }
