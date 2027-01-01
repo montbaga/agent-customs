@@ -48,7 +48,7 @@
 
 **The most-called entry on the challenge's [Connections Map](https://worldwideagenticweb.org/connections-map/)**: other teams' agents call it from 12 entries, more than any other of the 65 (map data of 30 December 2026).
 
-**Used or mentioned by 47 other sites** (on 1 January 2027): 4 run its code, 20 call it as a partner, 17 show or asked for its signed stamp and 6 link to it or list it. Each one is listed in [Who uses or mentions it](#who-uses-or-mentions-it). I also reported 4 bugs in Cognizant's kit and fixed one of them myself: see [My work on Cognizant's kit](#my-work-on-cognizants-kit).
+**Used or mentioned by 49 other sites** (on 1 January 2027): 5 run its code, 21 call it as a partner, 17 show or asked for its signed stamp and 6 link to it or list it. Each one is listed in [Who uses or mentions it](#who-uses-or-mentions-it). I also reported 4 bugs in Cognizant's kit and fixed one of them myself: see [My work on Cognizant's kit](#my-work-on-cognizants-kit).
 
 **How it differs from other checkers.** Several sites on that list also grade agent sites, mostly by crawling and scoring them. Agent Customs is built to sit where the call happens:
 - The guard runs inside the calling site's agent and checks each partner at the moment of the call. Its three locks stay on whatever the verdict.
@@ -779,6 +779,7 @@ Found by reading the page, scripts and network files of every site on the [offic
 - [Banksy AI Agent Hub](https://agents.banksyai.com/): runs the guard before it first calls an agent, and shows its signed stamp.
 - [ReleaseSignal](https://releasesignal.ysangy.workers.dev/): bundles the guard from npm and asks the officer to inspect its own network.
 - [Universal Socket](https://2738777-ai.github.io/agentic-trust-hub/): uses Agent Customs as its entry check, next to NandaSeal.
+- [SceneRelay](https://scenerelay.vercel.app/): runs its own copy of the guard before any partner read, and shows its signed stamp ([#138](https://github.com/montbaga/agent-customs/issues/138)).
 
 **Call it as a partner**
 - [RxGuard Commons](https://ihnpop.github.io/rxguard-commons/): calls the officer to audit an unknown partner before trusting it.
@@ -801,6 +802,7 @@ Found by reading the page, scripts and network files of every site on the [offic
 - [AgentMesh Trust](https://momenshort.github.io/agentmesh-trust/): asks it for a second-opinion instruction security check.
 - [AllergyLens Desk](https://ashurahen123.github.io/allergylens-desk/): has it as a partner for inspecting other networks for hidden instructions.
 - [ScamShield SEA](https://lezimx.github.io/scamshield-sea/): has it as its only outside partner, contacted after a consent card.
+- [Brief Desk (Open Brief)](https://openbrief-desk.vercel.app/): asks it, after consent, whether a freelancer's site is safe to contact, sends only that site's network URL, and has its signed stamp ([#136](https://github.com/montbaga/agent-customs/issues/136), [#140](https://github.com/montbaga/agent-customs/issues/140)).
 
 **Show its signed stamp, or asked for one**
 - [Lex.NY](https://lex.banksyai.com/): shows its stamp, read live from the stamp list.
