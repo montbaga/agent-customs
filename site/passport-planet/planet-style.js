@@ -122,6 +122,7 @@ button:active, .button:active { transform: translateY(1px) scale(.98); }
 .passport-facts dt { font-size: 12px; line-height: 1.5; color: var(--muted); }
 .passport-facts dd { margin: 0; font-weight: 500; line-height: 1.3; }
 #passport h3 { margin-top: 12px; font-size: 14px; }
+.passport-about { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
 .passport-none { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 /* Visas glow in one ink, the lime of the flights they stand for. */
