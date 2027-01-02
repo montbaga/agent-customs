@@ -1,0 +1,47 @@
+# Once a day: renews the saved copy that the planet in the header starts from
+# (site/passport-planet/map-data.js). It reads the challenge's list of websites and its Connections
+# Map, and asks every site whom it can call. New teams and new calls are on the planet after that.
+# Nothing is saved when nothing changed, or when too little could be read.
+# Visitors see newer facts anyway: the planet asks again, live, when it opens.
+name: Renew the planet map
+
+on:
+  schedule:
+    - cron: "23 4 * * *" # every day at 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: planet
+  cancel-in-progress: false
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm run planet
+      # A push made with this workflow's token does not start other workflows, so the
+      # publishing workflow is started by name. It runs all the tests first.
+      - name: Test, save the map and publish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/passport-planet/map-data.js
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          node --test tests/planet.test.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Renew the planet map"
+          git pull --rebase
+          git push
+          gh workflow run pages.yml --ref main

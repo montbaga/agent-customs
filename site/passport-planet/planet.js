@@ -1,16 +1,15 @@
 // The planet window, loaded by passport-planet.js when a visitor opens the map. It draws the Open
-// Agentic Web Challenge's Connections Map as a planet of banknote lines: sites are cities, calls are
-// flights, and the more teams call a site, the higher its mountain.
+// Agentic Web Challenge as a planet of banknote lines: every team's site is on it, calls are flights, and
+// the more sites call a site, the higher its mountain. A site without calls is a small island.
 // No libraries. The flat map and the planet are one surface: uK bends it from 0 (flat) to 1 (round).
 // Everything lives in a shadow tree, so the host page's styles and this window's never mix.
+import { askAll, keyOf, LIST, readList, sameTeam } from "./live.js";
 import { MAP } from "./map-data.js";
 import { STYLE } from "./planet-style.js";
 
 const DESK = "https://montbaga.github.io/agent-customs/";
 const SVG = "http://www.w3.org/2000/svg";
 const { sites, calls } = MAP;
-const MOST_CALLED = sites.reduce((best, s, i) => (countIn(i) > countIn(best) ? i : best), 0);
-function countIn(i) { return calls.filter((c) => c[1] === i).length; }
 
 const host = document.createElement("passport-planet-window");
 const shadow = host.attachShadow({ mode: "open" });
@@ -63,14 +62,22 @@ const ease = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---- What the map says -----------------------------------------------------------------------
-const weigh = () => sites.forEach((s, i) => {
-  s.in = calls.filter((c) => c[1] === i).map((c) => c[0]);
-  s.out = calls.filter((c) => c[0] === i).map((c) => c[1]);
-  s.short = shortName(s.name);
-  s.fresh ??= new Set(); // callers found live that the official map does not have yet
-  s.peak = s.in.length ? 0.045 + 0.27 * (s.in.length / 12) ** 0.85 : 0.012;
-  s.width = s.in.length ? 0.085 + 0.055 * (s.in.length / 12) : 0.06;
-});
+let most = 1; // the highest number of sites that call one site
+function weigh() {
+  for (const s of sites) { s.in = []; s.out = []; }
+  for (const [from, to] of calls) { sites[from].out.push(to); sites[to].in.push(from); }
+  most = Math.max(1, ...sites.map((s) => s.in.length));
+  for (const s of sites) {
+    s.key ??= keyOf(s.site);
+    s.short ??= shortName(s.name);
+    s.ball ??= ball(s.lon, s.lat);
+    s.fresh ??= new Set(); // callers found just now, that the saved copy does not have yet
+    s.linked = s.in.length + s.out.length > 0;
+    s.peak = s.in.length ? 0.018 + 0.297 * s.in.length / most : 0.006;
+    s.width = s.in.length ? 0.06 + 0.08 * (s.in.length / most) ** 0.7 : 0.045;
+    s.coast = s.linked ? 0.0135 : 0.0028; // how far its land reaches: a shared coast, or an island
+  }
+}
 
 // "Name — what it does" becomes "Name". A part in Latin letters wins, as the fonts have no other script.
 export function shortName(name) {
@@ -84,18 +91,19 @@ export function mrz(text, length) {
 }
 
 const ball = (lon, lat) => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
-for (const s of sites) s.ball = ball(s.lon, s.lat);
 weigh();
-// How high a place is, and whether it is land (above 0.5). Every site stands on land, and neighbours share a coast.
-// This runs for 65,000 places before the first picture, so it works with straight-line distances, not angles.
-function groundAt(lon, lat) {
+// How high a place is, and whether it is land (above 0.5). Every site stands on land, and connected neighbours share a coast.
+// This runs for 65,000 places before the first picture, so it works with straight-line distances, not angles,
+// and looks only at the sites around that latitude.
+const REACH = 0.36, around = (lat) => sites.filter((s) => Math.abs(s.lat - lat) < REACH);
+function groundAt(lon, lat, near_ = around(lat)) {
   const [x, y, z] = ball(lon, lat);
   let high = 0, near = 0;
-  for (const { ball: b, peak, width } of sites) {
+  for (const { ball: b, peak, width, coast } of near_) {
     const d = 2 - 2 * (x * b[0] + y * b[1] + z * b[2]);
-    if (d > 0.8) continue;
-    near += Math.exp(-d / 0.0676);
-    if (d < 0.25) high += peak * Math.exp(-d / (width * width));
+    if (d > 0.125) continue;
+    near += Math.exp(-d / coast);
+    high += peak * Math.exp(-d / (width * width));
   }
   const rough = Math.sin(9 * x + 4 * y) * Math.sin(8 * y - 5 * z) * 0.5 + Math.sin(21 * x - 13 * z) * Math.sin(19 * y + 11 * x) * 0.28 + Math.sin(43 * z + 31 * y) * Math.sin(47 * x) * 0.12;
   return [high, Math.min(near, 1.3) * (1 + 0.36 * rough) + 0.12 * rough];
@@ -201,10 +209,10 @@ const SHADERS = {
       vec3 g = (a * sin((1. - s) * t) + b * sin(s * t)) / max(sin(t), 1e-4);
       vec2 flat_ = mix(aLeg.xy, aLeg.zw, s), round_ = vec2(atan(g.x, g.z), asin(clamp(g.y, -1., 1.)));
       round_.x += 6.28318531 * floor((flat_.x - round_.x) / 6.28318531 + .5);
-      return place(mix(flat_, round_, uK), mix(aInfo.x, aInfo.y, s) + .012 + (.05 + .3 * min(t, 1.1)) * 4. * s * (1. - s) * .8);
+      return place(mix(flat_, round_, uK), mix(aInfo.x, aInfo.y, s) + .012 + (.05 + .22 * min(t, 1.1)) * 4. * s * (1. - s) * .8);
     }
     void main() {
-      float from = floor(aInfo.z / 1000.), to = mod(aInfo.z, 1000.);
+      float from = floor(aInfo.z / 4096.), to = mod(aInfo.z, 4096.);
       vOn = abs(from - uChosen) < .5 || abs(to - uChosen) < .5 ? 1. : 0.;
       vS = aStep.x; vSide = aStep.y; vSeed = aInfo.w;
       vec4 p = see(path(aStep.x)), q = see(path(aStep.x + .01));
@@ -216,9 +224,9 @@ const SHADERS = {
     void main() {
       float k = smoothstep(.15, .8, uK), behind = fract(uTime * .16 + vSeed) * 1.5 - vS;
       float pulse = behind > 0. ? exp(-behind * 11.) : 0.;
-      float quiet = uChosen < 0. ? .5 : .24;
+      float quiet = uChosen < 0. ? .3 : .09;
       vec3 color = mix(mix(${INK}, ${MOSS}, vOn), mix(${PAPER}, ${LIME}, vOn), k);
-      float a = mix(quiet, .8, vOn) + pulse * mix(.6, 1., vOn);
+      float a = mix(quiet, .8, vOn) + pulse * mix(uChosen < 0. ? .6 : .3, 1., vOn);
       a *= 1. - smoothstep(.45, 1., abs(vSide));
       oColor = vec4(mix(color, mix(color, vec3(1), .5), pulse * k), 1) * clamp(a, 0., 1.);
     }`],
@@ -229,7 +237,7 @@ const SHADERS = {
       vKind = aMark.x; vOn = abs(aCity.w - uChosen) < .5 ? 1. : abs(aCity.w - uOver) < .5 ? .6 : 0.;
       float flight = fract(uTime * .16 + aMark.y) * 1.5;
       vAge = vKind > .5 ? clamp((flight - 1.) / .5, 0., 1.) : 0.;
-      float size = vKind > .5 ? (flight < 1. ? 0. : 10. + 30. * vAge) : 9. + 9. * aMark.y + 7. * vOn;
+      float size = vKind > .5 ? (flight < 1. ? 0. : 10. + 30. * vAge) : (9. + 9. * aMark.y) * clamp(uRadius / 250., .7, 1.) + 7. * vOn;
       if (vKind > 1.5) { vAge = (uTime - aMark.y) / 1.5; size = vAge > 0. && vAge < 1. ? 14. + 54. * vAge : 0.; vAge = clamp(vAge, 0., 1.); }
       vState = aMark.z;
       vSize = size * uPixel;
@@ -329,9 +337,11 @@ function build() {
   const W = 360, H = 180;
   const land = new Float32Array((W + 1) * (H + 1) * 6);
   const at = (x, y) => (y * (W + 1) + x) * 6;
+  let row;
   for (let y = 0; y <= H; y++) for (let x = 0; x <= W; x++) {
     const lon = (x / W - 0.5) * 2 * Math.PI, lat = (y / H - 0.5) * Math.PI, o = at(x, y);
-    land[o] = lon; land[o + 1] = lat; [land[o + 2], land[o + 5]] = groundAt(lon, lat);
+    if (!x) row = around(lat);
+    land[o] = lon; land[o + 1] = lat; [land[o + 2], land[o + 5]] = groundAt(lon, lat, row);
   }
   const step = Math.PI / H;
   for (let y = 0; y <= H; y++) for (let x = 0; x <= W; x++) {
@@ -349,7 +359,7 @@ function build() {
   const STEPS = 40, route = [];
   calls.forEach(([a, b], n) => {
     const A = sites[a], B = sites[b], seed = (n * 0.618034) % 1;
-    const info = [A.lon, A.lat, B.lon, B.lat, A.h, B.h, a * 1000 + b, seed];
+    const info = [A.lon, A.lat, B.lon, B.lat, A.h, B.h, a * 4096 + b, seed];
     for (let i = 0; i < STEPS; i++) {
       const s = i / STEPS, e = (i + 1) / STEPS;
       for (const [t, side] of [[s, -1], [s, 1], [e, -1], [e, -1], [s, 1], [e, 1]]) route.push(t, side, ...info);
@@ -367,10 +377,11 @@ function build() {
 // with a lit centre when the site answered and a faint one when it did not.
 function lights() {
   const marks = [];
-  calls.forEach(([, b], n) => marks.push(sites[b].lon, sites[b].lat, sites[b].h, b, 1, (n * 0.618034) % 1, 0));
+  // A few landing rings for each site are enough: a busy one would flicker.
+  for (const [b, s] of sites.entries()) for (let n = 0; n < Math.min(s.in.length, 3); n++) marks.push(s.lon, s.lat, s.h, b, 1, ((b + 7 * n) * 0.618034) % 1, 0);
   sites.forEach((s, i) => {
     if (s.seen !== undefined) marks.push(s.lon, s.lat, s.h, i, 2, s.seen, 0);
-    marks.push(s.lon, s.lat, s.h, i, 0, s.in.length / 12, s.state ?? 0);
+    marks.push(s.lon, s.lat, s.h, i, 0, s.in.length ? s.in.length / most : s.linked ? -0.2 : -0.5, s.state ?? 0);
   });
   part("city", new Float32Array(marks), [["aCity", 4], ["aMark", 3]], gl.POINTS);
   dirty = true;
@@ -388,6 +399,7 @@ async function printBelt() {
   const ranked = [...sites].sort((a, b) => b.in.length - a.in.length);
   let text = "P<AGENTIC<WEB<<";
   for (const s of ranked) {
+    if (!s.in.length) break;
     const next = `${mrz(s.short)}<${s.in.length}<<<`;
     if (text.length + next.length > room) break;
     text += next;
@@ -424,7 +436,7 @@ function draw(name, extra = {}) {
 const pixel = () => canvas.width / cam.w;
 
 // ---- The view -----------------------------------------------------------------------------------------
-let own = -1, running = false, fresh = true, coming = 0, ready = null, chosen = -1, over = -1, clock = 3, paused = still.matches, dirty = true, last = 0, bend = null, fly = null, target = 1, sway = 0;
+let answered = false, live = false, own = -1, running = false, fresh = true, coming = 0, ready = null, chosen = -1, over = -1, clock = 3, paused = still.matches, dirty = true, last = 0, bend = null, fly = null, target = 1, sway = 0;
 const passport = $("#passport");
 
 function resize() {
@@ -464,6 +476,7 @@ function frame(now) {
     dirty = true;
     if (t === 1) fly = null;
   }
+  if (answered && parts.city) { answered = false; lights(); }
   if (paused && !dirty) return;
   dirty = false;
   const rest = cam.yaw;
@@ -484,24 +497,29 @@ function frame(now) {
   cam.yaw = rest;
 }
 
-const names = sites.map((s, i) => {
-  const el = document.createElement("span");
-  el.textContent = s.short;
-  $("#labels").append(el);
-  return { el, i, wide: 0 };
-});
+const names = [];
+function nameAll() {
+  for (let i = names.length; i < sites.length; i++) {
+    const el = document.createElement("span");
+    el.textContent = sites[i].short;
+    $("#labels").append(el);
+    names.push({ el, i, wide: 0 });
+  }
+}
+nameAll();
 // The chosen site first, then the one under the pointer, its partners, and the most called. No name covers another.
 function label() {
-  const near = chosen < 0 ? [] : [...sites[chosen].in, ...sites[chosen].out];
-  const rank = (i) => (i === chosen ? 1000 : i === over ? 900 : (near.includes(i) ? 100 : 0) + sites[i].in.length);
-  const taken = [];
+  const near = new Set(chosen < 0 ? [] : [...sites[chosen].in, ...sites[chosen].out]);
+  const rank = (i) => (i === chosen ? 1000 : i === over ? 900 : (near.has(i) ? 100 : 0) + sites[i].in.length);
+  const taken = [], room = (cam.w <= 860 ? 7 : 13) * Math.max(1, cam.zoom) ** 2;
+  // All widths are read before anything is moved, so the browser lays the page out once.
+  for (const n of names) n.wide ||= n.el.offsetWidth;
   const bound = passport.hidden || cam.w <= 860 ? cam.w : cam.w - 424;
   for (const n of [...names].sort((a, b) => rank(b.i) - rank(a.i))) {
     const s = sites[n.i], r = rank(n.i);
-    let show = r >= 3 || cam.zoom > 1.7;
+    let show = taken.length < room && (r >= 4 || cam.zoom > 1.7);
     if (show) {
       const at = s.at = locate(s.lon, s.lat, s.h + 0.012);
-      n.wide ||= n.el.offsetWidth;
       const wide = n.wide * (n.i === chosen ? 1.25 : 1), x = at.x - wide / 2, y = at.y + 11;
       show = at.facing > 0.16 && x > 4 && x + wide < bound
         && (n.i === chosen || !taken.some((t) => x < t[2] + 5 && x + wide > t[0] - 5 && y < t[3] && y + 17 > t[1]));
@@ -567,10 +585,10 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 // The picture in a passport is the site's own mountain, engraved like the planet, with its flights.
-// It is as high as on the planet, and the small hills around it come from the entry number.
+// It is as high as on the planet, and the small hills around it come from its address.
 function portrait(s) {
-  const size = s.in.length / 12, middle = 194, ground = 112, high = s.in.length ? 14 + 62 * size ** 0.85 : 4, wide = 30 + 26 * size, top = ground - high;
-  const hills = [0, 1, 2].map((n) => { const d = Number(s.id.slice(n + 2, n + 5)); return { x: [60, 318, 262][n] + (d % 50) - 25, row: 3 + (d % 14), high: 4 + (d % 9), wide: 20 + (d % 23) }; });
+  const size = s.in.length / most, middle = 194, ground = 112, high = s.in.length ? 14 + 62 * size ** 0.85 : 4, wide = 30 + 26 * size, top = ground - high;
+  const hills = [0, 1, 2].map((n) => { const d = [...s.key].reduce((sum, c) => (sum * (31 + n) + c.charCodeAt(0)) % 997, n); return { x: [60, 318, 262][n] + (d % 50) - 25, row: 3 + (d % 14), high: 4 + (d % 9), wide: 20 + (d % 23) }; });
   const box = el("svg", { viewBox: "0 0 388 150", class: "portrait", "aria-hidden": "true" });
   for (let row = 0; row < 24; row++) {
     const base = 62 + row * 4.5, hill = (x, h) => h.high * Math.exp(-(((x - h.x) / h.wide) ** 2) - (((row - h.row) / 3.2) ** 2));
@@ -606,7 +624,7 @@ function visa(i, n, fresh) {
   const s = sites[i], lines = stampLines(s.short);
   const stamp = el("svg", { viewBox: "0 0 84 84", "aria-hidden": "true" }, el("circle", { cx: 42, cy: 42, r: 39 }), el("circle", { cx: 42, cy: 42, r: 35, "stroke-dasharray": "1.5 3", "stroke-width": "1.2" }));
   lines.forEach((line, row) => stamp.append(el("text", { x: 42, y: 45.5 + (row - (lines.length - 1) / 2) * 11.5, ...(line.length > 9 ? { textLength: 60, lengthAdjust: "spacingAndGlyphs" } : {}) }, line)));
-  return el("li", {}, el("button", { type: "button", class: fresh ? "fresh" : "", title: fresh ? `${s.name}: found live, newer than the Connections Map` : s.name, "aria-label": `Fly to ${s.short}${fresh ? ", new" : ""}`, "--lean": `${((i * 37) % 25) - 12}deg`, "--n": n, onclick: () => choose(i) }, stamp));
+  return el("li", {}, el("button", { type: "button", class: fresh ? "fresh" : "", title: fresh ? `${s.name}: found just now` : s.name, "aria-label": `Fly to ${s.short}${fresh ? ", new" : ""}`, "--lean": `${((i * 37) % 25) - 12}deg`, "--n": n, onclick: () => choose(i) }, stamp));
 }
 const words = (t) => t.replace("_", " ").replace(/^./, (c) => c.toUpperCase());
 
@@ -617,18 +635,19 @@ function openPassport(s) {
     portrait(s),
     el("button", { type: "button", class: "card-close", "aria-label": "Hide the passport", title: "Hide the passport", onclick: () => { choose(-1); canvas.focus({ preventScroll: true }); } },
       icon(ASIDE)),
-    el("p", { class: "passport-kind" }, `${s === sites[own] ? "This site" : "Passport"} · ${s.id}`),
+    el("p", { class: "passport-kind" }, `${s === sites[own] ? "This site" : "Passport"}${s.id ? ` · ${s.id}` : ""}`),
     el("h2", {}, s.name),
+    ...(s.about ? [el("p", { class: "passport-about" }, s.about)] : []),
     el("dl", { class: "passport-facts" },
-      el("div", {}, el("dt", {}, "Called by"), el("dd", {}, `${s.in.length} ${s.in.length === 1 ? "team" : "teams"}`)),
+      el("div", {}, el("dt", {}, "Called by"), el("dd", {}, `${s.in.length} ${s.in.length === 1 ? "site" : "sites"}`)),
       el("div", {}, el("dt", {}, "Calls"), el("dd", {}, `${s.out.length} ${s.out.length === 1 ? "site" : "sites"}`)),
-      el("div", {}, el("dt", {}, "Works in"), el("dd", {}, words(s.tags[0] || "other")))),
-    el("h3", {}, "Visas from teams that call it"),
-    s.in.length ? el("ul", { class: "visas" }, ...[...s.in].sort((a, b) => s.fresh.has(b) - s.fresh.has(a)).map((i, n) => visa(i, n, s.fresh.has(i)))) : el("p", { class: "passport-none" }, "No visas yet. No team on the map calls this site."),
+      ...(s.tags?.length ? [el("div", {}, el("dt", {}, "Works in"), el("dd", {}, words(s.tags[0])))] : [])),
+    el("h3", {}, "Visas from sites that call it"),
+    s.in.length ? el("ul", { class: "visas" }, ...[...s.in].sort((a, b) => s.fresh.has(b) - s.fresh.has(a)).map((i, n) => visa(i, n, s.fresh.has(i)))) : el("p", { class: "passport-none" }, "No visas yet. No other team's site calls this one."),
     ...(s.out.length ? [el("h3", {}, "Flies to"), el("ul", { class: "calls" }, ...s.out.map((i) => el("li", {}, el("button", { type: "button", onclick: () => choose(i) }, sites[i].short))))] : []),
     el("div", { class: "passport-go" }, el("a", { class: "button primary", href: inspect, ...outside }, "Inspect this site"), el("a", { class: "button ghost", href: s.site, ...outside }, "Open site")),
     el("p", { class: "passport-fine" }, "Visas show who calls whom. They are not a safety verdict; the inspection is."),
-    el("p", { class: "passport-mrz", "aria-hidden": "true" }, `P<WWW${name}`.padEnd(44, "<").slice(0, 44), "\n", `${s.id}<${String(s.in.length).padStart(2, "0")}IN${String(s.out.length).padStart(2, "0")}OUT<${MAP.updated.replaceAll("-", "")}`.padEnd(44, "<")),
+    el("p", { class: "passport-mrz", "aria-hidden": "true" }, `P<WWW${name}`.padEnd(44, "<").slice(0, 44), "\n", `${(s.id ?? "").padEnd(7, "<")}<${String(s.in.length).padStart(2, "0")}IN${String(s.out.length).padStart(2, "0")}OUT<${MAP.updated.replaceAll("-", "")}`.padEnd(44, "<")),
   );
   passport.scrollTop = 0;
   passport.classList.remove("turn");
@@ -695,22 +714,23 @@ function zoomBy(f) { cam.zoom = clamp(cam.zoom * f, 0.7, 4); dirty = true; }
 // style a list (appearance: base-select) show their own list with the same words.
 const option = (s) => el("option", { value: String(sites.indexOf(s)) }, el("span", { class: "name" }, s.short), " ", el("span", { class: "run" }), el("span", { class: "count" }, String(s.in.length)));
 function list() {
-  const byCalls = [...sites].sort((a, b) => b.in.length - a.in.length || a.short.localeCompare(b.short));
+  const connected = sites.filter((s) => s.linked).length, byCalls = [...sites].sort((a, b) => b.in.length - a.in.length || a.short.localeCompare(b.short));
   $("#pick").replaceChildren(el("button", {}, el("selectedcontent")), el("option", { value: "" }, el("span", { class: "name" }, "Pick a site"), el("span", { class: "run" })),
     el("optgroup", { label: "Called by other teams" }, ...byCalls.filter((s) => s.in.length).map(option)),
-    el("optgroup", { label: "Calling others" }, ...byCalls.filter((s) => !s.in.length).map(option)));
+    el("optgroup", { label: "Calling others" }, ...byCalls.filter((s) => s.linked && !s.in.length).map(option)),
+    el("optgroup", { label: "No calls yet" }, ...byCalls.filter((s) => !s.linked).map(option)));
   $("#pick").value = chosen < 0 ? "" : String(chosen);
-  $("#lead").textContent = `${sites.length} agent sites and ${calls.length} calls between them. The more teams call a site, the higher its mountain.`;
+  $("#lead").textContent = `${sites.length} agent sites. ${connected} are connected, by ${calls.length} calls between teams. The more sites call one, the higher its mountain.`;
 }
 list();
 $("#pick").addEventListener("change", (e) => choose(e.target.value === "" ? -1 : Number(e.target.value)));
 
 const dated = (month) => new Date(`${MAP.updated}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month, year: "numeric", timeZone: "UTC" });
-$("#status").textContent = `Map of ${dated("short")}`;
+$("#status").textContent = `Saved copy of ${dated("short")}`;
 $("#about").append(
   el("h3", {}, "About this map"),
-  el("p", {}, "The sites and their calls come from the ", el("a", { href: MAP.source, ...outside }, "Connections Map"), ` of ${dated("long")}.`),
-  el("p", {}, `When it opens, it asks all ${sites.length} sites whom they can call now. Your browser asks each site directly, so each site sees a visit.`),
+  el("p", {}, "The sites come from the challenge's ", el("a", { href: LIST.replace("raw.githubusercontent.com", "github.com").replace("/main/", "/blob/main/"), ...outside }, "public list"), " and its ", el("a", { href: MAP.source, ...outside }, "Connections Map"), "."),
+  el("p", {}, "When it opens, it reads that list and asks every site whom it can call now. Your browser asks each site directly, so each site sees a visit. Calls between two sites of one team are left out."),
   el("p", {}, "The moving lights show who can call whom. They are not live traffic: a real call is private, between a visitor's browser and the site."),
   el("p", {}, "Made by ", el("a", { href: DESK, ...outside }, "Agent Customs"), "."));
 
@@ -724,50 +744,86 @@ pause.addEventListener("click", () => setPaused(!paused));
 for (const b of shadow.querySelectorAll("[data-to]")) b.addEventListener("click", () => view(b.dataset.to));
 
 // ---- Live ------------------------------------------------------------------------------------------------
-// The map asks by itself when it opens for the first time; the button asks again.
+// The map asks by itself when it opens, until it is live; the button asks again.
 $("#live").addEventListener("click", goLive);
 async function goLive() {
   const button = $("#live"), status = $("#status");
   if (button.getAttribute("aria-busy") === "true") return;
   button.setAttribute("aria-busy", "true"); button.classList.remove("on");
   $("#live-word").textContent = "Asking";
+  status.textContent = "Reading the list of sites";
+  const joined = await readList().then(welcome, () => 0);
+  if (joined) redraw();
+
   let heard = 0, done = 0;
-  const known = new Set(calls.map(String)), fresh = [];
-  try {
-    const { askSite } = await import("./live.js");
-    await Promise.all(sites.map(async (s, i) => {
-      const addresses = await askSite(s.site).catch(() => null);
-      done++;
-      s.state = addresses ? 1 : -1;
-      if (addresses) { heard++; s.seen = clock; }
-      for (const to of new Set((addresses ?? []).map(siteAt))) {
-        if (to < 0 || to === i || known.has(String([i, to]))) continue;
-        known.add(String([i, to])); fresh.push([i, to]);
-      }
-      status.textContent = `${done} of ${sites.length} sites`;
-      if (parts.city) lights();
-    }));
-  } catch (error) { console.error("Passport Planet:", error); }
+  const known = new Set(calls.map(String)), found = [];
+  const hear = (s, addresses) => {
+    const i = sites.indexOf(s);
+    done++;
+    s.state = addresses ? 1 : -1;
+    if (addresses) { heard++; s.seen = clock; }
+    for (const to of new Set((addresses ?? []).map(siteAt))) {
+      if (to < 0 || to === i || known.has(String([i, to])) || sameTeam(s, sites[to])) continue;
+      known.add(String([i, to])); found.push([i, to]);
+    }
+    status.textContent = `${done} of ${sites.length} sites`;
+    answered = true;
+    if (first.delete(s) && !first.size) news();
+  };
+  let shown = 0;
+  const news = () => {
+    const more = found.slice(shown);
+    shown = found.length;
+    for (const [from, to] of more) { calls.push([from, to]); sites[to].fresh.add(from); }
+    if (more.length) redraw();
+  };
+  // The connected sites first, and their news as soon as they have spoken: most of it comes from them.
+  // Nobody is asked any more once the window is closed.
+  const first = new Set(sites.filter((s) => s.linked));
+  await askAll([...first, ...sites.filter((s) => !s.linked)], hear, { wanted: () => running });
+  news();
   button.removeAttribute("aria-busy");
-  if (!heard) {
+  if (!heard || done < sites.length) {
     for (const s of sites) s.state = 0;
-    if (parts.city) lights();
+    answered = true;
     $("#live-word").textContent = "Go live";
-    status.textContent = navigator.onLine ? "This website does not let the map ask other sites" : "You are offline";
+    status.textContent = done < sites.length ? `Saved copy of ${dated("short")}` : navigator.onLine ? "This website does not let the map ask other sites" : "You are offline";
     return;
   }
-  if (fresh.length) {
-    for (const [from, to] of fresh) { calls.push([from, to]); sites[to].fresh.add(from); }
-    weigh(); measure(); list();
-    if (parts.land) { build(); printBelt(); }
-    if (chosen >= 0) openPassport(sites[chosen]);
-    if (running) resize();
-  }
+  live = true;
   button.classList.add("on");
   $("#live-word").textContent = "Live";
   button.title = "Ask the sites again";
-  const added = sites.reduce((n, s) => n + s.fresh.size, 0), time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  status.textContent = `${heard} of ${sites.length} sites answered at ${time}${added ? `, ${added} new ${added === 1 ? "call" : "calls"}` : ""}`;
+  const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const added = [[joined, "new site"], [found.length, "new call"]].filter(([n]) => n).map(([n, word]) => `, ${n} ${word}${n === 1 ? "" : "s"}`).join("");
+  status.textContent = `${heard} of ${sites.length} sites answered at ${time}${added}`;
+}
+// Takes what the list says now. A site the saved copy does not have yet gets the widest gap near a place of its own.
+function welcome(rows) {
+  const have = new Map(sites.map((s) => [s.key, s])), before = sites.length;
+  for (const { name, site, about, team, agent } of rows) {
+    const key = keyOf(site), s = have.get(key);
+    if (s) { Object.assign(s, { about, team, agent }); continue; }
+    if (sites.length >= 4096) break;
+    let best = -1, place;
+    for (let n = 1; n <= 60; n++) {
+      const turn = [...key].reduce((sum, c) => (sum * 33 + c.charCodeAt(0) + n * 7919) % 1000003, n);
+      const lon = ((turn % 997) / 997 * 2 - 1) * 2.9, lat = Math.asin(((turn % 991) / 991 * 2 - 1) * 0.85), at = ball(lon, lat);
+      const room = Math.min(...sites.map((o) => 2 - 2 * (at[0] * o.ball[0] + at[1] * o.ball[1] + at[2] * o.ball[2])));
+      if (room > best) { best = room; place = { lon, lat, ball: at }; }
+    }
+    const s_ = { name, site, about, team, agent, key, ...place };
+    sites.push(s_); have.set(key, s_);
+  }
+  if (chosen >= 0) openPassport(sites[chosen]);
+  return sites.length - before;
+}
+// After new sites or calls: heights, lines, names, list and the open passport.
+function redraw() {
+  weigh(); measure(); nameAll(); list();
+  if (parts.land) { build(); printBelt(); }
+  if (chosen >= 0) openPassport(sites[chosen]);
+  if (running) resize();
 }
 
 // The wheel and touch never scroll the page behind the window.
@@ -776,12 +832,15 @@ dialog.addEventListener("close", () => { running = false; cancelAnimationFrame(c
 addEventListener("resize", () => { if (running) resize(); });
 if (!gl) $(".foot").hidden = true;
 
-// Which site on the map is this page part of: the longest address on the map that this one starts with.
+// Which site on the map an address belongs to: the longest address on the map that it starts with.
 export function siteAt(address) {
-  const clean = (url) => { const u = new URL(url); return (u.host + u.pathname).replace(/index\.html$/, "").replace(/\/*$/, "/"); };
-  const here = clean(address);
-  const fits = sites.filter((s) => here.startsWith(clean(s.site))).sort((a, b) => b.site.length - a.site.length);
-  return fits.length ? sites.indexOf(fits[0]) : -1;
+  let key;
+  try { key = keyOf(address); } catch { return -1; }
+  for (; key; key = key.slice(0, key.lastIndexOf("/", key.length - 2) + 1)) {
+    const i = sites.findIndex((s) => s.key === key);
+    if (i >= 0) return i;
+  }
+  return -1;
 }
 
 // Draw until the window closes. It may already be closed again by the time the graphics card is ready.
@@ -805,7 +864,7 @@ export function openPlanet(address) {
   running = true;
   if (fresh) {
     own = siteAt(address);
-    const front = sites[own < 0 ? MOST_CALLED : own];
+    const front = sites[own] ?? sites.find((s) => s.in.length === most);
     intro = Boolean(gl) && !still.matches;
     cam.yaw = -front.lon; cam.pitch = lean(front); cam.k = intro ? 0 : 1;
     dialog.dataset.view = intro ? "flat" : "planet";
@@ -813,9 +872,8 @@ export function openPlanet(address) {
     choose(innerWidth <= 860 ? -1 : own, { move: false });
   }
   resize();
-  const first = fresh;
   fresh = false;
   if (gl) run();
   // Asked once the planet is ready, so the two do not slow each other down. With a data saver on, it waits for the button.
-  if (first && !navigator.connection?.saveData) Promise.resolve(ready).then(goLive);
+  if (!live && !navigator.connection?.saveData) Promise.resolve(ready).then(goLive);
 }

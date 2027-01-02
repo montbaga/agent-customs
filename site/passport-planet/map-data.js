@@ -1,999 +1,799 @@
-// Made by tools/map-data.mjs from https://worldwideagenticweb.org/connections-map/. Do not edit by hand.
+// Made by the map tool from the challenge's list, its Connections Map and the sites themselves. Do not edit by hand.
 // lon and lat are places on the planet, in radians. calls are [from, to] positions in sites.
-export const MAP = {
- "updated": "2026-12-30",
- "source": "https://worldwideagenticweb.org/connections-map/",
- "sites": [
-  {
-   "id": "1306595",
-   "name": "Agent Customs",
-   "site": "https://montbaga.github.io/agent-customs/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": 0,
-   "lat": 0.2
-  },
-  {
-   "id": "1308627",
-   "name": "Agent Atlas",
-   "site": "https://agent-atlas-phi.vercel.app/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": -1.1578,
-   "lat": 0.4771
-  },
-  {
-   "id": "1312221",
-   "name": "GrantMesh",
-   "site": "https://grantmesh-hub.pages.dev/",
-   "tags": [
-    "education",
-    "finance",
-    "security"
-   ],
-   "lon": 1.0192,
-   "lat": 0.4201
-  },
-  {
-   "id": "1313332",
-   "name": "Agent Crash Test",
-   "site": "https://d3c7h3snp0n4hj.cloudfront.net/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": -2.0887,
-   "lat": -0.5185
-  },
-  {
-   "id": "1313504",
-   "name": "Brief Desk",
-   "site": "https://agenticsystemcore.com/desk/",
-   "tags": [
-    "developer_tools",
-    "work",
-    "security"
-   ],
-   "lon": -1.5489,
-   "lat": -0.5847
-  },
-  {
-   "id": "1313914",
-   "name": "Three Numbers",
-   "site": "https://ledenti.github.io/trois-nombres/",
-   "tags": [
-    "security",
-    "finance",
-    "legal"
-   ],
-   "lon": -1.3957,
-   "lat": -0.1428
-  },
-  {
-   "id": "1315012",
-   "name": "Citation Mirror",
-   "site": "https://citation-mirror.vercel.app/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": -1.2233,
-   "lat": -0.3724
-  },
-  {
-   "id": "1317058",
-   "name": "Evidence Desk",
-   "site": "https://andipangeranm142.github.io/evidence-desk/",
-   "tags": [
-    "media",
-    "developer_tools"
-   ],
-   "lon": -0.8071,
-   "lat": -0.3953
-  },
-  {
-   "id": "1319988",
-   "name": "FactGate",
-   "site": "https://factgate.vercel.app/",
-   "tags": [
-    "security",
-    "developer_tools",
-    "finance"
-   ],
-   "lon": -1.5111,
-   "lat": 0.1943
-  },
-  {
-   "id": "1321015",
-   "name": "Bounty Desk",
-   "site": "https://jdz-green.github.io/bounty-desk/",
-   "tags": [
-    "work",
-    "finance",
-    "developer_tools"
-   ],
-   "lon": 1.722,
-   "lat": 0.3769
-  },
-  {
-   "id": "1322086",
-   "name": "VoiceLoom",
-   "site": "https://linhnguyen-gt.github.io/voiceloom/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": 1.7256,
-   "lat": -0.0063
-  },
-  {
-   "id": "1323026",
-   "name": "FlightRights Desk + Disruption Ledger",
-   "site": "https://flightrights-desk.bedir-ai.workers.dev/",
-   "tags": [
-    "legal",
-    "travel"
-   ],
-   "lon": -1.8618,
-   "lat": -0.7454
-  },
-  {
-   "id": "1325284",
-   "name": "Lingo Bridge",
-   "site": "https://lingo-bridge-271272218381.us-central1.run.app/",
-   "tags": [
-    "education",
-    "developer_tools"
-   ],
-   "lon": 1.6287,
-   "lat": -0.3437
-  },
-  {
-   "id": "1326114",
-   "name": "Gatehouse",
-   "site": "https://zuhairhalawa.github.io/gatehouse/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": -1.7382,
-   "lat": -0.2167
-  },
-  {
-   "id": "1327521",
-   "name": "Pinned",
-   "site": "https://kaushik-srinivasan.github.io/pinned/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": -1.17,
-   "lat": 0.1112
-  },
-  {
-   "id": "1328133",
-   "name": "Upstream",
-   "site": "https://brandosabatini.github.io/upstream-agent/",
-   "tags": [
-    "developer_tools"
-   ],
-   "lon": -2.85,
-   "lat": 0.7291
-  },
-  {
-   "id": "1328705",
-   "name": "AgentWork Agents — the agent job board, agentified",
-   "site": "https://gepewe1.github.io/agentwork-agents/",
-   "tags": [
-    "work",
-    "commerce"
-   ],
-   "lon": 1.9953,
-   "lat": 0.1579
-  },
-  {
-   "id": "1330759",
-   "name": "GridShift Desk + CarbonPulse Oracle",
-   "site": "https://gridshift-desk-262249810904.us-central1.run.app/",
-   "tags": [
-    "sustainability",
-    "finance",
-    "security"
-   ],
-   "lon": -2.3565,
-   "lat": -0.2971
-  },
-  {
-   "id": "1332817",
-   "name": "Agent Porter",
-   "site": "https://agent-porter-site.vercel.app/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": 0.1562,
-   "lat": -0.2319
-  },
-  {
-   "id": "1333106",
-   "name": "Readout",
-   "site": "https://trial-readout.pages.dev/",
-   "tags": [
-    "biotech",
-    "finance"
-   ],
-   "lon": -1.5138,
-   "lat": 0.4829
-  },
-  {
-   "id": "1333200",
-   "name": "Conveyor — Cross-Site Transactions for the Open Agentic Web",
-   "site": "https://conveyor-pizza.pages.dev/",
-   "tags": [
-    "commerce",
-    "developer_tools"
-   ],
-   "lon": 2.85,
-   "lat": 0.2794
-  },
-  {
-   "id": "1333772",
-   "name": "RecallDesk",
-   "site": "https://recalldesk-webin.pages.dev/",
-   "tags": [
-    "security",
-    "government",
-    "commerce"
-   ],
-   "lon": -0.519,
-   "lat": 0.7301
-  },
-  {
-   "id": "1335237",
-   "name": "Deadline Desk",
-   "site": "https://deadline-desk-agent.pages.dev/",
-   "tags": [
-    "work",
-    "media",
-    "education"
-   ],
-   "lon": 1.4205,
-   "lat": 0.2873
-  },
-  {
-   "id": "1336893",
-   "name": "Counterparty Check",
-   "site": "https://foxapis.com/agentic/",
-   "tags": [
-    "government",
-    "security",
-    "work"
-   ],
-   "lon": -2.0998,
-   "lat": -0.1621
-  },
-  {
-   "id": "1337110",
-   "name": "CiteGuard Desk & VenueLedger",
-   "site": "https://citeguard-desk.netlify.app/",
-   "tags": [
-    "education",
-    "security"
-   ],
-   "lon": -2.1853,
-   "lat": 0.1527
-  },
-  {
-   "id": "1341052",
-   "name": "VeriWeb — Agentic Proof & Verification Workbench",
-   "site": "https://m1vj.github.io/agentic-proof-web/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": -0.8404,
-   "lat": 0.7841
-  },
-  {
-   "id": "1344309",
-   "name": "ServiceBridge",
-   "site": "https://servicebridge-zeta.vercel.app/",
-   "tags": [
-    "commerce"
-   ],
-   "lon": 2.145,
-   "lat": -0.2514
-  },
-  {
-   "id": "1344843",
-   "name": "Host Desk by HACK:ON",
-   "site": "https://hackon-host-desk.tree8727.workers.dev/",
-   "tags": [
-    "work",
-    "commerce"
-   ],
-   "lon": 2.7693,
-   "lat": -0.1456
-  },
-  {
-   "id": "1345695",
-   "name": "LeaseLight — Zero-PII Legal Desk & Open Agentic Site",
-   "site": "https://aya71404.github.io/leaselight-agentic-web/",
-   "tags": [
-    "legal",
-    "security"
-   ],
-   "lon": 0.3848,
-   "lat": 0.7157
-  },
-  {
-   "id": "1346738",
-   "name": "Evidence Gate",
-   "site": "https://evidence-gate-oaw.netlify.app/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": 1.3437,
-   "lat": -0.1172
-  },
-  {
-   "id": "1347209",
-   "name": "Everyone Eats",
-   "site": "https://everyone-eats-table.netlify.app/",
-   "tags": [
-    "health"
-   ],
-   "lon": 2.85,
-   "lat": 0.7213
-  },
-  {
-   "id": "1347601",
-   "name": "Cutline",
-   "site": "https://creator-studio-pi-three.vercel.app/",
-   "tags": [
-    "media",
-    "work"
-   ],
-   "lon": 1.7173,
-   "lat": -0.7431
-  },
-  {
-   "id": "1348212",
-   "name": "Earshot",
-   "site": "https://earshot-86l.pages.dev/",
-   "tags": [
-    "developer_tools"
-   ],
-   "lon": 0.7287,
-   "lat": 0.178
-  },
-  {
-   "id": "1348581",
-   "name": "Pinjam Aman",
-   "site": "https://pinjam-aman.vercel.app/",
-   "tags": [
-    "finance",
-    "security",
-    "legal"
-   ],
-   "lon": 0.1594,
-   "lat": -0.747
-  },
-  {
-   "id": "1349995",
-   "name": "Guild Street",
-   "site": "https://guildstreet.site/",
-   "tags": [
-    "work",
-    "commerce"
-   ],
-   "lon": -2.85,
-   "lat": -0.3229
-  },
-  {
-   "id": "1350321",
-   "name": "Deadline Keeper · 마감 지킴이",
-   "site": "https://parkdo99.github.io/deadline-guardian/",
-   "tags": [
-    "work"
-   ],
-   "lon": 1.8656,
-   "lat": 0.7305
-  },
-  {
-   "id": "1352413",
-   "name": "Paid-Tool Scout",
-   "site": "https://agents.sipiteno.com/",
-   "tags": [
-    "developer_tools",
-    "commerce"
-   ],
-   "lon": -1.5368,
-   "lat": 0.7547
-  },
-  {
-   "id": "1352705",
-   "name": "AgentLens",
-   "site": "https://agentlens-murex.vercel.app/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": -0.5966,
-   "lat": 0.0187
-  },
-  {
-   "id": "1353289",
-   "name": "Hitokoto",
-   "site": "https://promptbiblejp.github.io/hitokoto/",
-   "tags": [
-    "education",
-    "travel"
-   ],
-   "lon": -0.6409,
-   "lat": -0.7502
-  },
-  {
-   "id": "1354015",
-   "name": "ClearRemit Desk",
-   "site": "https://mnbvcxzz1375.github.io/clearremit-desk/",
-   "tags": [
-    "finance",
-    "security"
-   ],
-   "lon": 1.2403,
-   "lat": -0.7291
-  },
-  {
-   "id": "1354967",
-   "name": "판독 데스크 — Reading Desk: an agentic desk for Korean documents",
-   "site": "https://changgi.github.io/reading-desk/",
-   "tags": [
-    "government",
-    "education",
-    "legal"
-   ],
-   "lon": -1.8946,
-   "lat": 0.1119
-  },
-  {
-   "id": "1355246",
-   "name": "SpecDrift Desk",
-   "site": "https://letschatua-source.github.io/specdrift-desk/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": -0.2141,
-   "lat": 0.4756
-  },
-  {
-   "id": "1355581",
-   "name": "AgentTrust Desk",
-   "site": "https://agenttrust-desk.vercel.app/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": -2.85,
-   "lat": 0.0807
-  },
-  {
-   "id": "1356855",
-   "name": "DutyClear—Cross-Border Landed-Cost & Customs Clearance Desk",
-   "site": "https://houzhongyu.github.io/dutyclear/",
-   "tags": [
-    "commerce",
-    "legal",
-    "finance"
-   ],
-   "lon": 2.1496,
-   "lat": -0.6216
-  },
-  {
-   "id": "1357776",
-   "name": "AgentRoot",
-   "site": "https://agentroot.yuulur.workers.dev/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": -1.8848,
-   "lat": 0.731
-  },
-  {
-   "id": "1357818",
-   "name": "AgentMesh Trust",
-   "site": "https://momenshort.github.io/agentmesh-trust/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": 0.4764,
-   "lat": -0.194
-  },
-  {
-   "id": "1358638",
-   "name": "LabelLens Desk",
-   "site": "https://nhatghost.github.io/labellens-desk/",
-   "tags": [
-    "health",
-    "security"
-   ],
-   "lon": -0.2848,
-   "lat": -0.0442
-  },
-  {
-   "id": "1359840",
-   "name": "DegreePath Commons",
-   "site": "https://degreepath-commons.pages.dev/",
-   "tags": [
-    "education"
-   ],
-   "lon": 1.0316,
-   "lat": 0.734
-  },
-  {
-   "id": "1361172",
-   "name": "ReturnRights Desk",
-   "site": "https://zheniaterehanew-ui.github.io/returnrights-desk/",
-   "tags": [
-    "legal",
-    "commerce",
-    "finance"
-   ],
-   "lon": -2.5065,
-   "lat": -0.7553
-  },
-  {
-   "id": "1362366",
-   "name": "ClaimLens + StatutoryRights Desk",
-   "site": "https://claimlens-web.github.io/",
-   "tags": [
-    "health",
-    "finance",
-    "legal"
-   ],
-   "lon": -0.1518,
-   "lat": -0.3188
-  },
-  {
-   "id": "1362367",
-   "name": "PkgPulse Desk",
-   "site": "https://yyewan.github.io/pkgpulse-desk/",
-   "tags": [
-    "security",
-    "developer_tools"
-   ],
-   "lon": -1.1644,
-   "lat": 0.7304
-  },
-  {
-   "id": "1363876",
-   "name": "Qalyp Citation Desk: is this law still in force?",
-   "site": "https://qalyp.up.railway.app/agent/",
-   "tags": [
-    "legal"
-   ],
-   "lon": -2.5315,
-   "lat": 0.2972
-  },
-  {
-   "id": "1364240",
-   "name": "MeetupWeave",
-   "site": "https://pythonzjw.github.io/meetup-weave/",
-   "tags": [
-    "work",
-    "finance",
-    "security"
-   ],
-   "lon": 1.1053,
-   "lat": -0.3727
-  },
-  {
-   "id": "1364261",
-   "name": "VerdictSLA",
-   "site": "https://mrabhigyan.github.io/verdict-sla/",
-   "tags": [
-    "finance",
-    "legal",
-    "work"
-   ],
-   "lon": -2.385,
-   "lat": 0.7451
-  },
-  {
-   "id": "1365617",
-   "name": "AllergyLens Desk v2.0",
-   "site": "https://ashurahen123.github.io/allergylens-desk/",
-   "tags": [
-    "health",
-    "commerce",
-    "security"
-   ],
-   "lon": 0.3369,
-   "lat": 0.097
-  },
-  {
-   "id": "1365807",
-   "name": "SolScope Agentic",
-   "site": "https://luemeng520-ops.github.io/solscope-agentic/",
-   "tags": [
-    "security",
-    "finance"
-   ],
-   "lon": 0.0047,
-   "lat": 0.7325
-  },
-  {
-   "id": "1366865",
-   "name": "Whisper Office Suite",
-   "site": "https://patrickkellyyoung-ai.github.io/whisper-office-agentic/",
-   "tags": [
-    "work"
-   ],
-   "lon": 1.4507,
-   "lat": 0.7398
-  },
-  {
-   "id": "1367110",
-   "name": "BountyMesh — Open Agentic Bounty & Grant Navigator",
-   "site": "https://saafacac222-dotcom.github.io/bountymesh-agentic-web/",
-   "tags": [
-    "work",
-    "developer_tools",
-    "finance"
-   ],
-   "lon": 1.1701,
-   "lat": 0.1284
-  },
-  {
-   "id": "1367595",
-   "name": "RigForge Open — Agentic PC Hardware & Local-AI Architect",
-   "site": "https://zuhalsicimkaradavut.com/rigforge-open/",
-   "tags": [
-    "physics",
-    "commerce"
-   ],
-   "lon": -0.5787,
-   "lat": 0.3638
-  },
-  {
-   "id": "1368056",
-   "name": "First Day Yours",
-   "site": "https://agentic-web-entries.vercel.app/first-day-yours/",
-   "tags": [
-    "work",
-    "finance",
-    "legal"
-   ],
-   "lon": 0.6913,
-   "lat": -0.7387
-  },
-  {
-   "id": "1368786",
-   "name": "Dreamtrip",
-   "site": "https://one-click-itinerary.publish-dreamtrip.workers.dev/",
-   "tags": [
-    "travel"
-   ],
-   "lon": -1.215,
-   "lat": -0.7694
-  },
-  {
-   "id": "1369319",
-   "name": "AgentHub AI – Discover. Validate. Orchestrate.",
-   "site": "https://agenthub-ai-phi.vercel.app/",
-   "tags": [
-    "developer_tools"
-   ],
-   "lon": -0.8763,
-   "lat": 0.1685
-  },
-  {
-   "id": "1370047",
-   "name": "ScamShield SEA",
-   "site": "https://lezimx.github.io/scamshield-sea/",
-   "tags": [
-    "security",
-    "finance"
-   ],
-   "lon": 0.395,
-   "lat": 0.4193
-  },
-  {
-   "id": "1371287",
-   "name": "AgenticBounty Mesh",
-   "site": "https://chuongnt112.github.io/agentic-bounty-mesh/",
-   "tags": [
-    "work",
-    "security",
-    "developer_tools"
-   ],
-   "lon": 2.2278,
-   "lat": 0.491
-  },
-  {
-   "id": "1371717",
-   "name": "Agent Contract Lab",
-   "site": "https://anilkumarworkhard.github.io/web_application_frontend/hackathons/agent-contract-lab/",
-   "tags": [
-    "developer_tools",
-    "security"
-   ],
-   "lon": -1.7884,
-   "lat": 0.4008
-  }
- ],
- "calls": [
-  [
-   18,
-   0
-  ],
-  [
-   28,
-   0
-  ],
-  [
-   32,
-   0
-  ],
-  [
-   37,
-   0
-  ],
-  [
-   41,
-   0
-  ],
-  [
-   45,
-   0
-  ],
-  [
-   46,
-   0
-  ],
-  [
-   49,
-   0
-  ],
-  [
-   54,
-   0
-  ],
-  [
-   55,
-   0
-  ],
-  [
-   58,
-   0
-  ],
-  [
-   62,
-   0
-  ],
-  [
-   8,
-   1
-  ],
-  [
-   19,
-   1
-  ],
-  [
-   21,
-   1
-  ],
-  [
-   25,
-   1
-  ],
-  [
-   36,
-   1
-  ],
-  [
-   44,
-   1
-  ],
-  [
-   58,
-   1
-  ],
-  [
-   61,
-   1
-  ],
-  [
-   64,
-   1
-  ],
-  [
-   13,
-   3
-  ],
-  [
-   13,
-   4
-  ],
-  [
-   13,
-   5
-  ],
-  [
-   7,
-   6
-  ],
-  [
-   13,
-   6
-  ],
-  [
-   13,
-   8
-  ],
-  [
-   36,
-   8
-  ],
-  [
-   10,
-   9
-  ],
-  [
-   16,
-   9
-  ],
-  [
-   57,
-   9
-  ],
-  [
-   63,
-   9
-  ],
-  [
-   13,
-   11
-  ],
-  [
-   48,
-   11
-  ],
-  [
-   60,
-   11
-  ],
-  [
-   26,
-   12
-  ],
-  [
-   31,
-   12
-  ],
-  [
-   39,
-   12
-  ],
-  [
-   43,
-   12
-  ],
-  [
-   52,
-   12
-  ],
-  [
-   13,
-   14
-  ],
-  [
-   37,
-   14
-  ],
-  [
-   50,
-   14
-  ],
-  [
-   53,
-   15
-  ],
-  [
-   13,
-   17
-  ],
-  [
-   27,
-   20
-  ],
-  [
-   30,
-   20
-  ],
-  [
-   2,
-   22
-  ],
-  [
-   9,
-   22
-  ],
-  [
-   10,
-   22
-  ],
-  [
-   12,
-   22
-  ],
-  [
-   16,
-   22
-  ],
-  [
-   29,
-   22
-  ],
-  [
-   32,
-   22
-  ],
-  [
-   35,
-   22
-  ],
-  [
-   47,
-   22
-  ],
-  [
-   56,
-   22
-  ],
-  [
-   57,
-   22
-  ],
-  [
-   13,
-   23
-  ],
-  [
-   13,
-   24
-  ],
-  [
-   51,
-   24
-  ],
-  [
-   59,
-   33
-  ],
-  [
-   42,
-   34
-  ],
-  [
-   60,
-   38
-  ],
-  [
-   59,
-   39
-  ],
-  [
-   13,
-   40
-  ]
- ]
-};
+export const MAP = { updated: "2027-01-02", source: "https://worldwideagenticweb.org/connections-map/", sites: [
+{"name":"Agent Customs","site":"https://montbaga.github.io/agent-customs/","id":"1306595","tags":["security","developer_tools"],"lon":0,"lat":0.2},
+{"name":"Agent Atlas","site":"https://agent-atlas-phi.vercel.app/","id":"1308627","tags":["developer_tools","security"],"lon":0.399,"lat":-0.203},
+{"name":"GrantMesh","site":"https://grantmesh-hub.pages.dev/","id":"1312221","tags":["education","finance","security"],"lon":-0.629,"lat":-0.613},
+{"name":"Agent Crash Test","site":"https://d3c7h3snp0n4hj.cloudfront.net/","id":"1313332","tags":["security","developer_tools"],"lon":0.819,"lat":0.003},
+{"name":"Brief Desk","site":"https://agenticsystemcore.com/desk/","id":"1313504","tags":["developer_tools","work","security"],"lon":0.623,"lat":0.352},
+{"name":"Three Numbers","site":"https://ledenti.github.io/trois-nombres/","id":"1313914","tags":["security","finance","legal"],"lon":1.129,"lat":0.114},
+{"name":"Citation Mirror","site":"https://citation-mirror.vercel.app/","id":"1315012","tags":["developer_tools","security"],"lon":0.214,"lat":0.385},
+{"name":"Evidence Desk","site":"https://andipangeranm142.github.io/evidence-desk/","id":"1317058","tags":["media","developer_tools"],"lon":-0.006,"lat":0.592},
+{"name":"FactGate","site":"https://factgate.vercel.app/","id":"1319988","tags":["security","developer_tools","finance"],"lon":0.751,"lat":-0.193},
+{"name":"Bounty Desk","site":"https://jdz-green.github.io/bounty-desk/","id":"1321015","tags":["work","finance","developer_tools"],"lon":-0.763,"lat":-0.414},
+{"name":"VoiceLoom","site":"https://linhnguyen-gt.github.io/voiceloom/","id":"1322086","tags":["developer_tools","security"],"lon":-0.504,"lat":-0.251},
+{"name":"FlightRights Desk","site":"https://flightrights-desk.bedir-ai.workers.dev/","id":"1323026","tags":["legal","travel"],"lon":0.566,"lat":0.483},
+{"name":"Lingo Bridge","site":"https://lingo-bridge-271272218381.us-central1.run.app/","id":"1325284","tags":["education","developer_tools"],"lon":0.196,"lat":-0.284},
+{"name":"Gatehouse","site":"https://zuhairhalawa.github.io/gatehouse/","id":"1326114","tags":["developer_tools","security"],"lon":0.678,"lat":0.187},
+{"name":"Pinned","site":"https://kaushik-srinivasan.github.io/pinned/","id":"1327521","tags":["security","developer_tools"],"lon":0.495,"lat":0.069},
+{"name":"Upstream","site":"https://brandosabatini.github.io/upstream-agent/","id":"1328133","tags":["developer_tools"],"lon":-0.204,"lat":-0.667},
+{"name":"AgentWork Agents — the agent job board, agentified","site":"https://gepewe1.github.io/agentwork-agents/","id":"1328705","tags":["work","commerce"],"lon":-0.902,"lat":-0.371},
+{"name":"GridShift Desk","site":"https://gridshift-desk-262249810904.us-central1.run.app/","id":"1330759","tags":["sustainability","finance","security"],"lon":0.265,"lat":-0.058},
+{"name":"Agent Porter","site":"https://agent-porter-site.vercel.app/","id":"1332817","tags":["developer_tools","security"],"lon":-0.312,"lat":0.379},
+{"name":"Readout","site":"https://trial-readout.pages.dev/","id":"1333106","tags":["biotech","finance"],"lon":0.55,"lat":-0.275},
+{"name":"Little Oven Pizza (Conveyor)","site":"https://conveyor-pizza.pages.dev/","id":"1333200","tags":["commerce","developer_tools"],"lon":-0.03,"lat":-0.86},
+{"name":"Deadline Desk","site":"https://deadline-desk-agent.pages.dev/","id":"1335237","tags":["work","media","education"],"lon":-0.53,"lat":-0.376},
+{"name":"Counterparty Check","site":"https://foxapis.com/agentic/","id":"1336893","tags":["government","security","work"],"lon":0.236,"lat":0.29},
+{"name":"CiteGuard Desk","site":"https://citeguard-desk.netlify.app/","id":"1337110","tags":["education","security"],"lon":0.856,"lat":0.359},
+{"name":"VeriWeb","site":"https://m1vj.github.io/agentic-proof-web/","id":"1341052","tags":["security","developer_tools"],"lon":0.562,"lat":-0.435},
+{"name":"ServiceBridge","site":"https://servicebridge-zeta.vercel.app/","id":"1344309","tags":["commerce"],"lon":0.226,"lat":-0.432},
+{"name":"Host Desk by HACK:ON","site":"https://hackon-host-desk.tree8727.workers.dev/","id":"1344843","tags":["work","commerce"],"lon":0.399,"lat":-0.86},
+{"name":"LeaseLight — Zero-PII Legal Desk & Open Agentic Site","site":"https://aya71404.github.io/leaselight-agentic-web/","id":"1345695","tags":["legal","security"],"lon":0.142,"lat":-0.139},
+{"name":"Evidence Gate","site":"https://evidence-gate-oaw.netlify.app/","id":"1346738","tags":["developer_tools","security"],"lon":-0.354,"lat":-0.586},
+{"name":"Everyone Eats","site":"https://everyone-eats-table.netlify.app/","id":"1347209","tags":["health"],"lon":-0.449,"lat":-0.86},
+{"name":"Cutline","site":"https://creator-studio-pi-three.vercel.app/","id":"1347601","tags":["media","work"],"lon":0.002,"lat":-0.666},
+{"name":"Earshot","site":"https://earshot-86l.pages.dev/","id":"1348212","tags":["developer_tools"],"lon":0.059,"lat":0.04},
+{"name":"Pinjam Aman","site":"https://pinjam-aman.vercel.app/","id":"1348581","tags":["finance","security","legal"],"lon":0.673,"lat":-0.86},
+{"name":"Guild Street","site":"https://guildstreet.site/","id":"1349995","tags":["work","commerce"],"lon":-1.857,"lat":-0.629},
+{"name":"Deadline Keeper · 마감 지킴이","site":"https://parkdo99.github.io/deadline-guardian/","id":"1350321","tags":["work"],"lon":-0.5,"lat":-0.691},
+{"name":"Paid-Tool Scout","site":"https://agents.sipiteno.com/","id":"1352413","tags":["developer_tools","commerce"],"lon":0.68,"lat":-0.348},
+{"name":"AgentLens","site":"https://agentlens-murex.vercel.app/","id":"1352705","tags":["developer_tools","security"],"lon":0.348,"lat":0.313},
+{"name":"Hitokoto","site":"https://promptbiblejp.github.io/hitokoto/","id":"1353289","tags":["education","travel"],"lon":0.383,"lat":0.177},
+{"name":"ClearRemit Desk","site":"https://mnbvcxzz1375.github.io/clearremit-desk/","id":"1354015","tags":["finance","security"],"lon":0.295,"lat":-0.578},
+{"name":"Reading Desk","site":"https://changgi.github.io/reading-desk/","id":"1354967","tags":["government","education","legal"],"lon":1.011,"lat":0.218},
+{"name":"SpecDrift Desk","site":"https://letschatua-source.github.io/specdrift-desk/","id":"1355246","tags":["developer_tools","security"],"lon":-0.421,"lat":0.141},
+{"name":"AgentTrust Desk","site":"https://agenttrust-desk.vercel.app/","id":"1355581","tags":["security","developer_tools"],"lon":-1.802,"lat":-0.41},
+{"name":"DutyClear—Cross-Border Landed-Cost & Customs Clearance Desk","site":"https://houzhongyu.github.io/dutyclear/","id":"1356855","tags":["commerce","legal","finance"],"lon":0.134,"lat":0.124},
+{"name":"AgentRoot","site":"https://agentroot.yuulur.workers.dev/","id":"1357776","tags":["security","developer_tools"],"lon":0.132,"lat":-0.534},
+{"name":"AgentMesh Trust","site":"https://momenshort.github.io/agentmesh-trust/","id":"1357818","tags":["security","developer_tools"],"lon":-0.242,"lat":0.16},
+{"name":"LabelLens Desk","site":"https://nhatghost.github.io/labellens-desk/","id":"1358638","tags":["health","security"],"lon":0.082,"lat":0.342},
+{"name":"DegreePath Commons","site":"https://degreepath-commons.pages.dev/","id":"1359840","tags":["education"],"lon":-0.929,"lat":-0.632},
+{"name":"ReturnRights Desk","site":"https://zheniaterehanew-ui.github.io/returnrights-desk/","id":"1361172","tags":["legal","commerce","finance"],"lon":0.555,"lat":0.724},
+{"name":"ClaimLens","site":"https://claimlens-web.github.io/","id":"1362366","tags":["health","finance","legal"],"lon":-0.163,"lat":0.526},
+{"name":"PkgPulse Desk","site":"https://yyewan.github.io/pkgpulse-desk/","id":"1362367","tags":["security","developer_tools"],"lon":0.975,"lat":-0.052},
+{"name":"Qalyp Citation Desk: is this law still in force?","site":"https://qalyp.up.railway.app/agent/","id":"1363876","tags":["legal"],"lon":1.217,"lat":0.363},
+{"name":"MeetupWeave","site":"https://pythonzjw.github.io/meetup-weave/","id":"1364240","tags":["work","finance","security"],"lon":0.715,"lat":0.026},
+{"name":"VerdictSLA","site":"https://mrabhigyan.github.io/verdict-sla/","id":"1364261","tags":["finance","legal","work"],"lon":-0.129,"lat":-0.412},
+{"name":"AllergyLens Desk v2.0","site":"https://ashurahen123.github.io/allergylens-desk/","id":"1365617","tags":["health","commerce","security"],"lon":-0.103,"lat":0.235},
+{"name":"SolScope Agentic","site":"https://luemeng520-ops.github.io/solscope-agentic/","id":"1365807","tags":["security","finance"],"lon":0.364,"lat":-0.085},
+{"name":"Whisper Office Suite","site":"https://patrickkellyyoung-ai.github.io/whisper-office-agentic/","id":"1366865","tags":["work"],"lon":-0.379,"lat":-0.325},
+{"name":"BountyMesh","site":"https://saafacac222-dotcom.github.io/bountymesh-agentic-web/","id":"1367110","tags":["work","developer_tools","finance"],"lon":-0.775,"lat":-0.555},
+{"name":"RigForge Open","site":"https://zuhalsicimkaradavut.com/rigforge-open/","id":"1367595","tags":["physics","commerce"],"lon":0.073,"lat":-0.222},
+{"name":"First Day Yours","site":"https://agentic-web-entries.vercel.app/first-day-yours/","id":"1368056","tags":["work","finance","legal"],"lon":0.196,"lat":-0.86},
+{"name":"Dreamtrip","site":"https://one-click-itinerary.publish-dreamtrip.workers.dev/","id":"1368786","tags":["travel"],"lon":0.583,"lat":0.252},
+{"name":"AgentHub AI – Discover. Validate. Orchestrate.","site":"https://agenthub-ai-phi.vercel.app/","id":"1369319","tags":["developer_tools"],"lon":0.819,"lat":-0.326},
+{"name":"ScamShield SEA","site":"https://lezimx.github.io/scamshield-sea/","id":"1370047","tags":["security","finance"],"lon":-0.442,"lat":0.442},
+{"name":"AgenticBounty Mesh","site":"https://chuongnt112.github.io/agentic-bounty-mesh/","id":"1371287","tags":["work","security","developer_tools"],"lon":-1.089,"lat":-0.448},
+{"name":"Agent Contract Lab","site":"https://anilkumarworkhard.github.io/web_application_frontend/hackathons/agent-contract-lab/","id":"1371717","tags":["developer_tools","security"],"lon":0.846,"lat":-0.461},
+{"name":"The Open Agentic Web Challenge","site":"https://worldwideagenticweb.org/","lon":-0.734,"lat":0.254},
+{"name":"Shutdown Clerk","site":"https://shutdown-clerk.pages.dev/","lon":-0.617,"lat":0.089},
+{"name":"Plainly (agentic edition)","site":"https://sainath998.github.io/plainly-agent/","lon":0.338,"lat":-0.278},
+{"name":"NandaSeal Trust Studio","site":"https://cocvn157.github.io/nanda-seal/","lon":0.018,"lat":-0.429},
+{"name":"ScopeGate Studio","site":"https://cocvn157.github.io/scopegate-studio/","lon":-2.84,"lat":-0.377},
+{"name":"MeshWeave Studio","site":"https://cocvn157.github.io/meshweave-studio/","lon":0.206,"lat":0.86},
+{"name":"Retrofit","site":"https://retrofit.thecreativetoken.com/","lon":-2.744,"lat":0.674},
+{"name":"Spare Hours","site":"https://spare-hours-agent.pages.dev/","lon":-0.485,"lat":-0.485},
+{"name":"BacaJelas","site":"https://bacajelas-agentic.web.app/","lon":2.88,"lat":-0.292},
+{"name":"Overlap","site":"https://overlap-ana.vercel.app/","lon":2.799,"lat":0.568},
+{"name":"AegisWeave","site":"https://pecopeko.github.io/aegisweave/","lon":-2.833,"lat":-0.974},
+{"name":"Recalled?","site":"https://chen931222.github.io/recalled/","lon":0.272,"lat":0.463},
+{"name":"Memory Policy Audit","site":"https://skybleak333.github.io/memory-policy-audit/agents/","lon":-2.404,"lat":0.137},
+{"name":"Kasirku — Rumah Arny","site":"https://kasirku.trade/toko/rumah-arny","lon":2.722,"lat":-0.763},
+{"name":"Rayo","site":"https://akshit9162.github.io/rayo/","lon":0.451,"lat":0.26},
+{"name":"Trip Relay","site":"https://pham-canh.github.io/trip-relay/","lon":2.398,"lat":-0.355},
+{"name":"BEZEN Reader","site":"https://bezen-reader.netlify.app/","lon":2.05,"lat":0.475},
+{"name":"Holovessel 络宇","site":"https://aphrogenes.com/holovessel/","lon":0.588,"lat":-0.027},
+{"name":"RungLab Trust Peer","site":"https://agentic.runglab.dev/","lon":-0.078,"lat":-0.551},
+{"name":"OpenRFQ Procurement Desk","site":"https://lab-buyer.komalvardhan.com/","lon":1.08,"lat":-0.294},
+{"name":"OpenRFQ Supplier A","site":"https://lab-sa.komalvardhan.com/","lon":-2.832,"lat":0.066},
+{"name":"OpenRFQ Supplier B","site":"https://lab-sb.komalvardhan.com/","lon":2.558,"lat":0.091},
+{"name":"Disruption Ledger","site":"https://disruption-ledger.bedir-ai.workers.dev/","lon":-2.285,"lat":-0.36},
+{"name":"AgentGuard","site":"https://ahmed-za55.github.io/agentguard/","lon":-2.105,"lat":0.89},
+{"name":"RxGuard Commons","site":"https://ihnpop.github.io/rxguard-commons/","lon":0.268,"lat":0.2},
+{"name":"TrustDesk","site":"https://ghea12.github.io/trustdesk/","lon":0.085,"lat":-0.333},
+{"name":"AgenticFab","site":"https://kietvt3195.github.io/agentic-fab/","lon":-2.231,"lat":0.484},
+{"name":"Endpoint Primer","site":"https://endpoint-primer.pages.dev/","lon":0.377,"lat":0.692},
+{"name":"VektorZero Labs","site":"https://labs.ecosy.pro/","lon":-1.823,"lat":-0.998},
+{"name":"SpendLens Desk","site":"https://lenhihaoseo.github.io/spendlens-desk/","lon":1.846,"lat":-0.29},
+{"name":"Pricing Beacon","site":"https://pricing-beacon-hub.github.io/","lon":-0.2,"lat":-0.004},
+{"name":"Lantern Lane","site":"https://jottuyhoa2-beep.github.io/night-market-agents/","lon":-0.013,"lat":0.86},
+{"name":"LicenseLedger","site":"https://kevin9327.github.io/license-ledger/","lon":-0.577,"lat":0.232},
+{"name":"Speciate","site":"https://machmoon.github.io/speciate/","lon":-2.536,"lat":-0.58},
+{"name":"Second Helping","site":"https://second-helping-delta.vercel.app/","lon":2.51,"lat":1.016},
+{"name":"Extension Release Review","site":"https://extension-release-review.defcronyke.workers.dev/agent/","lon":-2.094,"lat":0.186},
+{"name":"Harborlight Library of Things","site":"https://harborlight-2nu.pages.dev/","lon":0.748,"lat":0.283},
+{"name":"Harborlight Repair Café","site":"https://repaircafe.pages.dev/","lon":1,"lat":0.394},
+{"name":"NetTriage","site":"https://nettriage.nettriage.workers.dev/","lon":0.924,"lat":-0.181},
+{"name":"Face Value","site":"https://namkg-blip.github.io/face-value/","lon":2.444,"lat":0.384},
+{"name":"Petri","site":"https://petri-agents.vercel.app/","lon":-2.333,"lat":-0.866},
+{"name":"Lot Trace Chain — Ridgeline Enclosures","site":"https://ridgeline-enclosures.pages.dev/","lon":-2.841,"lat":1.015},
+{"name":"Brightcoat Finishing (Lot Trace Chain)","site":"https://brightcoat-finishing.pages.dev/","lon":2.835,"lat":0.249},
+{"name":"Kestrel Powder Co. (Lot Trace Chain)","site":"https://kestrel-powder.pages.dev/","lon":-2.529,"lat":-0.154},
+{"name":"Northbar Steel (Lot Trace Chain)","site":"https://northbar-steel.pages.dev/","lon":2.114,"lat":-0.562},
+{"name":"Ankommen arrival desk","site":"https://ankommen-desk.pages.dev/","lon":-0.785,"lat":0.86},
+{"name":"Ankommen registration guide","site":"https://ankommen-registration.pages.dev/","lon":-0.382,"lat":0.86},
+{"name":"Ankommen health insurance guide","site":"https://ankommen-insurance.pages.dev/","lon":-0.573,"lat":0.86},
+{"name":"Ankommen bank account guide","site":"https://ankommen-bank.pages.dev/","lon":-0.449,"lat":0.739},
+{"name":"Ankommen residence permit guide","site":"https://ankommen-permit.pages.dev/","lon":-1.075,"lat":0.759},
+{"name":"CarbonPulse Oracle","site":"https://carbonpulse-oracle-262249810904.us-central1.run.app/","lon":0.29,"lat":0.571},
+{"name":"QuakeShield Desk","site":"https://ngominhtam1998.github.io/quakeshield-desk/","lon":0.632,"lat":0.091},
+{"name":"TripSteward Concierge","site":"https://pnrs.is-a.dev/tripsteward/","lon":0.237,"lat":0.105},
+{"name":"CityGlide Autonomous Fleet","site":"https://pnrs.is-a.dev/rides/","lon":1.278,"lat":-0.86},
+{"name":"MetroPass Experiences","site":"https://pnrs.is-a.dev/experiences/","lon":1.334,"lat":-0.412},
+{"name":"ArcadeGuild","site":"https://joyy28879-netizen.github.io/indie-arcade-agentic/","lon":-0.913,"lat":0.454},
+{"name":"CommonTable","site":"https://commontable.pages.dev/","lon":-2.584,"lat":0.37},
+{"name":"CommonTable official creditors desk","site":"https://commontable-occ.pages.dev/","lon":-2.121,"lat":-0.109},
+{"name":"CommonTable bondholders desk","site":"https://commontable-bondholders.pages.dev/","lon":2.417,"lat":0.689},
+{"name":"CommonTable Ethiopia desk","site":"https://commontable-ethiopia.pages.dev/","lon":1.317,"lat":-0.116},
+{"name":"CommonTable IMF desk","site":"https://commontable-imf.pages.dev/","lon":2.539,"lat":-1.001},
+{"name":"SVA Open Agentic Web Node","site":"https://eyeoverthink.github.io/sva-agentic-web/","lon":-2.856,"lat":-0.721},
+{"name":"RecallDesk","site":"https://webinstudio-plugins.github.io/recalldesk/","id":"1333772","tags":["security","government","commerce"],"lon":0.476,"lat":-0.036},
+{"name":"One Notice","site":"https://one-notice.sweet-mode-34ca.workers.dev/","lon":2.412,"lat":-0.645},
+{"name":"Knot Verified","site":"https://connectknot.com/verified/","lon":2.867,"lat":0.852},
+{"name":"Resilient Open Web Concierge","site":"https://knot-verified-concierge.pages.dev/","lon":-2.866,"lat":0.439},
+{"name":"Soi","site":"https://soi-light-table.pages.dev/","lon":2.735,"lat":-0.088},
+{"name":"Open Agentic Guard","site":"https://xgbtxy.github.io/open-agentic-guard/","lon":1.587,"lat":-0.266},
+{"name":"VenueLedger","site":"https://venueledger-desk.netlify.app/","lon":0.844,"lat":0.192},
+{"name":"Opportunity Compass","site":"https://opportunity-compass.github.io/","lon":-0.948,"lat":-0.221},
+{"name":"Invoice Desk","site":"https://foxapis.com/agentic-caller/","lon":2.326,"lat":0.121},
+{"name":"FlightRights Desk","site":"https://xianshishiyitouzhu-blip.github.io/flight-rights-desk/","lon":2.164,"lat":-0.216},
+{"name":"MailAuth Atlas","site":"https://xianshishiyitouzhu-blip.github.io/mailauth-atlas/","lon":-0.276,"lat":-0.078},
+{"name":"Conveyor Courier","site":"https://conveyor-courier.pages.dev/","lon":-1.511,"lat":-0.817},
+{"name":"Get My Discovery","site":"https://agent.28usc1782.com/","lon":-1.112,"lat":1.016},
+{"name":"Estate & Elder Law Attorney Directory","site":"https://agent.leatherlawoffice.com/","lon":-2.025,"lat":0.658},
+{"name":"Lex.NY","site":"https://lex.banksyai.com/","lon":-2.208,"lat":-0.6},
+{"name":"Banksy AI Image Maker","site":"https://img.banksyai.com/","lon":-2.495,"lat":0.891},
+{"name":"Banksy AI Agent Hub","site":"https://agents.banksyai.com/","lon":0.011,"lat":0.709},
+{"name":"PantryGuard Desk","site":"https://taffy92.github.io/pantryguard-desk/","lon":0.714,"lat":-0.081},
+{"name":"AdditiveAtlas","site":"https://taffy92.github.io/additive-atlas/","lon":-1.797,"lat":0.794},
+{"name":"The Olan Alum-int Assistant","site":"https://theolan-agentified.vercel.app/","lon":1.802,"lat":-0.047},
+{"name":"Agentify Wizard","site":"https://agentify-wizard.vercel.app/","lon":2.633,"lat":-0.349},
+{"name":"cf-x402-mcp Agentware Hub","site":"https://cf-x402-mcp.yan8925298.workers.dev/agentic-web","lon":-1.882,"lat":0.291},
+{"name":"QuorumBus","site":"https://marsone507-jpg.github.io/quorumbus/","lon":-2.043,"lat":-0.319},
+{"name":"Rulecard","site":"https://rulecard-desk.vercel.app/","lon":0.889,"lat":1.011},
+{"name":"SolarSense Desk","site":"https://taffy92.github.io/solarsense-desk/","lon":0.496,"lat":0.381},
+{"name":"Already Decided","site":"https://muratbhh222-hub.github.io/already-decided/","lon":-0.789,"lat":0.073},
+{"name":"KeyCheck","site":"https://aidless.github.io/open-agentic-web-keycheck/","lon":0.436,"lat":-0.668},
+{"name":"ColdRelay Desk","site":"https://coldrelay-desk.pages.dev/","lon":1.004,"lat":-1.007},
+{"name":"EuroStudy & Mobility Agentic Navigator","site":"https://luj704209-coder.github.io/eurostudy-oaw-navigator/","lon":-0.691,"lat":-0.305},
+{"name":"Dalbit Express","site":"https://piaryyoon-ux.github.io/dalbit-express/","lon":2.484,"lat":-0.145},
+{"name":"Bandal Market","site":"https://piaryyoon-ux.github.io/bandal-market/","lon":2.817,"lat":-0.555},
+{"name":"DramaDesk","site":"https://seed949.github.io/dramadesk/","lon":1.85,"lat":-0.638},
+{"name":"ShiftRelay","site":"https://mohamed-oda245.github.io/shiftrelay/","lon":-1.34,"lat":-1.012},
+{"name":"Jeonse Guard · 보증금 지킴이","site":"https://jeonse-guard.pages.dev/","lon":1.371,"lat":-0.672},
+{"name":"Lease Law Desk","site":"https://lease-law-desk.pages.dev/","lon":1.599,"lat":-0.553},
+{"name":"Registry Reader","site":"https://registry-reader.pages.dev/","lon":1.022,"lat":-0.755},
+{"name":"OpenWeb Trust & Discovery Hub","site":"https://openweb-trust-hub-493778987621.us-central1.run.app/","lon":-2.484,"lat":0.653},
+{"name":"Webin Agentic Intel Hub","site":"https://webinstudio-plugins.github.io/webin-agentic-web-hub/","lon":-2.768,"lat":-0.155},
+{"name":"Trido","site":"https://trido.vercel.app/","lon":-0.688,"lat":-0.161},
+{"name":"Steward","site":"https://steward-home.pages.dev/","lon":0.4,"lat":0.063},
+{"name":"Saffron Table (demo café)","site":"https://saffron-table-demo-87x.pages.dev/","lon":-2.615,"lat":0.037},
+{"name":"RERA Saathi","site":"https://vipulgote1999.github.io/rera-saathi/","lon":2.622,"lat":0.276},
+{"name":"AgentContract","site":"https://agentcontract-judge-79059d8.pages.dev/","lon":2.288,"lat":0.523},
+{"name":"MoMo Proof","site":"https://momo-proof-oaw.vercel.app/","lon":2.13,"lat":0.659},
+{"name":"Demo Lender (Fictional)","site":"https://demo-lender-oaw.vercel.app/","lon":-1.991,"lat":-0.817},
+{"name":"FloodVeya Open Agentic Desk","site":"https://floodveya-agentic-desk.vercel.app/","lon":-2.557,"lat":-0.347},
+{"name":"AccordWeb","site":"https://ayodejierioluwa.github.io/accordweb/","lon":1.197,"lat":0.675},
+{"name":"Prazo Certo","site":"https://prazo-certo.designmaster.workers.dev/","lon":2.306,"lat":-0.081},
+{"name":"Cek Izin Pindar","site":"https://cek-izin-pindar.vercel.app/","lon":-1.997,"lat":0.463},
+{"name":"RightsMesh Desk","site":"https://rightsmesh-desk.vercel.app/","lon":2.252,"lat":0.317},
+{"name":"StatuteClock","site":"https://statuteclock-peer.vercel.app/","lon":1.925,"lat":1.017},
+{"name":"Forge Arena","site":"https://arena.timeprooflabs.com/agentic/","lon":0.75,"lat":-0.6},
+{"name":"Svitlo Planner","site":"https://kolesnichenko575-boop.github.io/svitlo-planner/","lon":-2.304,"lat":-0.033},
+{"name":"Power Corner (demo)","site":"https://power-corner.mddatatools.com/","lon":-2.849,"lat":0.258},
+{"name":"Off-Grid Planner","site":"https://offgrid.mddatatools.com/","lon":-2.345,"lat":0.309},
+{"name":"Tally House (Guild Street arbiter)","site":"https://arbiter.guildstreet.site/","lon":-0.196,"lat":0.86},
+{"name":"AccessRelay","site":"https://coordinator-peach.vercel.app/","lon":-1.775,"lat":0.983},
+{"name":"Fresh Catch","site":"https://lee2017-bit.github.io/Fresh-catch/","lon":-0.861,"lat":0.198},
+{"name":"CareRelay Desk","site":"https://carerelay-desk.vercel.app/","lon":-1.338,"lat":0.677},
+{"name":"CareBenefits Oracle","site":"https://carebenefits-oracle.vercel.app/","lon":1.857,"lat":0.14},
+{"name":"CareAccess Directory","site":"https://careaccess-directory.vercel.app/","lon":2.311,"lat":-0.861},
+{"name":"Replication Desk","site":"https://replication-desk.pages.dev/","lon":2.05,"lat":0.213},
+{"name":"Out of How Many?","site":"https://outofhowmany.pages.dev/","lon":1.669,"lat":0.168},
+{"name":"Strategy shelf (demo)","site":"https://strategy-shelf.pages.dev/","lon":1.571,"lat":-0.034},
+{"name":"Lookbook Open Agentic Portrait Studio","site":"https://uselookbook.com/open-agentic/","lon":2.741,"lat":0.093},
+{"name":"OPC Fleet Studio","site":"https://fleet.whyiyhw.com/","lon":2.616,"lat":-0.54},
+{"name":"OPC Review Desk","site":"https://review.whyiyhw.com/","lon":1.662,"lat":0.513},
+{"name":"Wage Floor","site":"https://wagefloor.delvir.co/","lon":-1.097,"lat":0.568},
+{"name":"PAF Desk","site":"https://pafdesk.delvir.co/","lon":1.862,"lat":-1.012},
+{"name":"Mandate Desk","site":"https://jm-03.github.io/mandate-desk/","lon":1.162,"lat":-0.578},
+{"name":"AgenticMesh","site":"https://zoupeng-ai.github.io/agentic-mesh/","lon":-2.601,"lat":-0.779},
+{"name":"ContractLens","site":"https://zoupeng-ai.github.io/contractlens/","lon":1.68,"lat":-0.86},
+{"name":"FlightRights","site":"https://zoupeng-ai.github.io/flightrights/","lon":-1.316,"lat":-0.448},
+{"name":"Shop Around","site":"https://shoparound.tororank.com/","lon":1.924,"lat":-0.446},
+{"name":"Harbor Goods (Open Stall)","site":"https://harbor.tororank.com/","lon":2.592,"lat":0.835},
+{"name":"RepairLink","site":"https://repairlink-o1j7.onrender.com/","lon":-1.567,"lat":0.66},
+{"name":"FixWorks","site":"https://fixworks.onrender.com/","lon":-1.427,"lat":0.86},
+{"name":"PartsLoop","site":"https://partsloop.onrender.com/","lon":-1.785,"lat":0.528},
+{"name":"Owed","site":"https://owed-desk.pages.dev/","lon":1.988,"lat":-0.182},
+{"name":"Demo Bank One (Owed)","site":"https://owed-bank-one.pages.dev/","lon":-2.253,"lat":0.686},
+{"name":"Demo Bank Two (Owed)","site":"https://owed-bank-two.pages.dev/","lon":-2.73,"lat":-0.534},
+{"name":"MedBill Shield","site":"https://medbill-shield-oaw.pages.dev/","lon":2.897,"lat":-0.021},
+{"name":"CMS Rate Oracle","site":"https://cms-rate-oracle-oaw.pages.dev/","lon":2.88,"lat":-1.016},
+{"name":"HelioDesk","site":"https://heliodesk-wujwo.netlify.app/","lon":1.349,"lat":0.511},
+{"name":"TariffLedger","site":"https://tariffledger-wujwo.netlify.app/","lon":-2.024,"lat":-0.51},
+{"name":"W3GENT","site":"https://w3gent.vercel.app/","lon":-1.783,"lat":-0.212},
+{"name":"VoltParts","site":"https://voltparts-agentic.vercel.app/","lon":-1.368,"lat":-0.145},
+{"name":"Mendwell","site":"https://mendwell-agentic.vercel.app/","lon":-1.975,"lat":0.056},
+{"name":"BlindMesh Candidate Vault Hub","site":"https://blindmesh-hub.kaosbey21.workers.dev/","lon":-1.218,"lat":0.019},
+{"name":"Aurora Systems Careers (BlindMesh)","site":"https://blindmesh-aurora.kaosbey21.workers.dev/","lon":2.179,"lat":-0.378},
+{"name":"Helio Climate Tech Careers (BlindMesh)","site":"https://blindmesh-helio.kaosbey21.workers.dev/","lon":-2.424,"lat":0.472},
+{"name":"Mirage Labs Careers — Red-Team Peer (BlindMesh)","site":"https://blindmesh-mirage.kaosbey21.workers.dev/","lon":2.267,"lat":0.902},
+{"name":"AgentTrust","site":"https://agenttrust-livid.vercel.app/","lon":2.585,"lat":0.511},
+{"name":"VeriForge Audit","site":"https://ahawissenschaft.github.io/audit/","lon":-1.548,"lat":0.476},
+{"name":"Memory Court","site":"https://aaaa255.github.io/memory-court/","lon":-0.415,"lat":-0.079},
+{"name":"Siwa AI","site":"https://siwa-efcs-passport.pages.dev/","lon":-1.951,"lat":-0.188},
+{"name":"ShambaLink","site":"https://shambalink.codewitheugene.top/","lon":1.996,"lat":0.827},
+{"name":"SciLab 12","site":"https://scilab-12-368646961693.asia-southeast1.run.app/","lon":-1.612,"lat":-0.323},
+{"name":"SokoRelay Procurement Desk","site":"https://sokorelay.pages.dev/","lon":1.13,"lat":-0.041},
+{"name":"Mzigo Price Oracle","site":"https://mzigo-oracle.pages.dev/","lon":1.814,"lat":0.647},
+{"name":"Rift Valley Grain & Livestock Co-op","site":"https://rift-coop.pages.dev/","lon":-2.898,"lat":0.792},
+{"name":"Coastal & ASAL Supply Depot","site":"https://coastal-depot.pages.dev/","lon":-1.725,"lat":-0.76},
+{"name":"OCTOPUS Chaos Lab","site":"https://ari-octopus.github.io/octopus-chaos-lab/","lon":-1.016,"lat":0.211},
+{"name":"Ask the Sender","site":"https://ask-the-sender.github.io/","lon":-0.596,"lat":-1.007},
+{"name":"Marrow Point Parcel","site":"https://marrow-point-parcel.github.io/","lon":-2.703,"lat":0.165},
+{"name":"Marrow Point Savings","site":"https://marrow-point-savings.github.io/","lon":2.88,"lat":0.406},
+{"name":"Somali Opportunity Network","site":"https://somali-opportunity-network.pages.dev/","lon":-1.195,"lat":-0.205},
+{"name":"FairRelay Coordinator Hub","site":"https://fairrelay-hub.pages.dev/","lon":-0.959,"lat":-0.997},
+{"name":"FairRelay Pareto Arbiter","site":"https://fairrelay-arbiter.pages.dev/","lon":-2.694,"lat":0.504},
+{"name":"Mercy Community Clinic (FairRelay)","site":"https://fairrelay-clinic.pages.dev/","lon":0.44,"lat":1.009},
+{"name":"Harbor Aid Co-op (FairRelay)","site":"https://fairrelay-coop.pages.dev/","lon":-2.128,"lat":-1.012},
+{"name":"Nijama? (நிஜமா?)","site":"https://nijama.tnjobs.site/","lon":-0.75,"lat":-0.86},
+{"name":"TNJobs Pay","site":"https://pay.tnjobs.site/","lon":-2.379,"lat":-0.698},
+{"name":"ReleaseSignal","site":"https://releasesignal.ysangy.workers.dev/","lon":-0.158,"lat":0.408},
+{"name":"Open Web Colosseum","site":"https://open-web-colosseum.vercel.app/","lon":-2.483,"lat":-1.012},
+{"name":"Apex Supply","site":"https://owc-apex-supply.vercel.app/","lon":2.847,"lat":1.014},
+{"name":"Velvet Broker","site":"https://owc-velvet-broker.vercel.app/","lon":1.321,"lat":0.039},
+{"name":"Ironclad Vault","site":"https://owc-ironclad-vault.vercel.app/","lon":1.47,"lat":-1.009},
+{"name":"LocalRig Studio","site":"https://localrig-studio.vercel.app/","lon":-0.02,"lat":0.448},
+{"name":"ModelSpec Atlas","site":"https://modelspec-atlas.vercel.app/","lon":1.713,"lat":-0.413},
+{"name":"DiodeLedger + KeyDiode","site":"https://diodeledger.pages.dev/","lon":-2.368,"lat":-0.191},
+{"name":"Harbor Supply Industrial Parts (DiodeLedger Peer)","site":"https://harbor-supply-peer.pages.dev/","lon":1.536,"lat":1.007},
+{"name":"Rogue Vendor Red-Team Testbed (DiodeLedger Peer)","site":"https://rogue-vendor-peer.pages.dev/","lon":-0.681,"lat":1.008},
+{"name":"Firm Offer","site":"https://firm-offer.pages.dev/","lon":1.653,"lat":0.356},
+{"name":"Volta Audio (Firm Offer)","site":"https://voltaudio-shop.pages.dev/","lon":-2.18,"lat":0.324},
+{"name":"Northbeam Electronics (Firm Offer)","site":"https://northbeam-electronics.pages.dev/","lon":-2.359,"lat":-0.497},
+{"name":"Corner Gadget (Firm Offer)","site":"https://cornergadget-shop.pages.dev/","lon":-1.84,"lat":0.141},
+{"name":"YourOwnAuto","site":"https://youownauto.vercel.app/","lon":-0.151,"lat":-1.009},
+{"name":"YourOwnAuto NHTSA Audit Node","site":"https://youownauto-audit.vercel.app/","lon":2.323,"lat":-0.497},
+{"name":"Sow Clock","site":"https://wbavon.github.io/sow-clock/","lon":2.241,"lat":-1.013},
+{"name":"Wren & Ash","site":"https://porden-merchant.vercel.app/","lon":-1.173,"lat":0.176},
+{"name":"Redwharf Couriers","site":"https://porden-courier.vercel.app/","lon":-2.171,"lat":0.05},
+{"name":"Enque","site":"https://enque.live/demo","lon":-0.262,"lat":-0.478},
+{"name":"Blanc","site":"https://blanc-travel.pages.dev/","lon":0.891,"lat":0.802},
+{"name":"Alderfield Airport (Blanc)","site":"https://alderfield-airport.pages.dev/","lon":1.715,"lat":-0.19},
+{"name":"Larkspur Air (Blanc)","site":"https://larkspur-air.pages.dev/","lon":-2.344,"lat":1.018},
+{"name":"Windbell Grand Hotel (Blanc)","site":"https://windbell-grand.pages.dev/","lon":0.615,"lat":-1.011},
+{"name":"LotGate Oracle","site":"https://lotgate-oracle.pages.dev/","lon":0.942,"lat":-0.6},
+{"name":"Promise Math","site":"https://promise-math.pages.dev/","lon":2.626,"lat":0.664},
+{"name":"Sampling Plan Widget","site":"https://lotgate-plan-widget.pages.dev/","lon":1.423,"lat":-0.252},
+{"name":"Lead Time Widget","site":"https://promise-lead-time-widget.pages.dev/","lon":1.497,"lat":-0.419},
+{"name":"TripMesh","site":"https://dividendforensics.github.io/tripmesh-agentic-web/","lon":1.533,"lat":-0.762},
+{"name":"WayWeave","site":"https://wayweave.mentarich.com/","lon":2.163,"lat":0.096},
+{"name":"VisaDesk (WayWeave)","site":"https://visadesk.mentarich.com/","lon":0.514,"lat":-0.142},
+{"name":"LocalStay (WayWeave)","site":"https://localstay.mentarich.com/","lon":2.159,"lat":-0.733},
+{"name":"LocalTours (WayWeave)","site":"https://localtours.mentarich.com/","lon":1.268,"lat":-0.254},
+{"name":"A1 NEET Mastery CBT","site":"https://a1-neet-mastery-cbt.ai.studio/","lon":-1.558,"lat":0.018},
+{"name":"Study AI","site":"https://study-ai-3195.ai.studio/","lon":2.626,"lat":-0.188},
+{"name":"NutriShield Desk","site":"https://khanglvm.github.io/nutrishield-desk/","lon":0.114,"lat":0.462},
+{"name":"Haq","site":"https://haq-rights.netlify.app/","lon":1.007,"lat":-0.451},
+{"name":"PQ Agent Trust","site":"https://pqtrust.hero-apps.com/","lon":2.721,"lat":0.411},
+{"name":"Isla Cacao Cooperative (PQ Agent Trust)","site":"https://pqtrust-isla.vercel.app/","lon":2.497,"lat":-0.797},
+{"name":"Quick Cacao Traders (PQ Agent Trust)","site":"https://pqtrust-quick.vercel.app/","lon":0.318,"lat":-1.006},
+{"name":"Old Mill Cacao (PQ Agent Trust)","site":"https://pqtrust-oldmill.vercel.app/","lon":-1.116,"lat":-0.625},
+{"name":"Chit · Lena's Sponsor Desk","site":"https://sponsordesk-eight.vercel.app/","lon":2.031,"lat":-0.329},
+{"name":"Chit · Fernwick brand desk","site":"https://fernwick-desk.vercel.app/","lon":1.27,"lat":0.217},
+{"name":"Chit · Hopwell agency","site":"https://hopwell-agency.vercel.app/","lon":1.221,"lat":1.02},
+{"name":"SIAGA","site":"https://cheynax.github.io/siaga-agentic-web/siaga/","lon":-2.252,"lat":0.181},
+{"name":"Posko Siaga","site":"https://cheynax.github.io/siaga-agentic-web/posko-siaga/","lon":2.458,"lat":0.229},
+{"name":"Agent Passport","site":"https://agent-passport-ruby.vercel.app/","lon":-1.521,"lat":0.19},
+{"name":"Strategy Pre-Study Desk","site":"https://robin1987china.github.io/strategy-pre-study-desk/","lon":-2.464,"lat":-0.012},
+{"name":"Glassbox","site":"https://glassbox.kittenlabs.dev/","lon":0.626,"lat":-0.178},
+{"name":"HarborHub Marine Registry","site":"https://harbor-hub.kittenlabs.dev/","lon":2.899,"lat":-0.676},
+{"name":"Agent News","site":"https://news.packetwraith.site/","lon":0.53,"lat":0.161},
+{"name":"Synthetic Panel","site":"https://startupbros-com.github.io/synthetic-panel-agent/","lon":-1.596,"lat":-0.143},
+{"name":"Story Desk","site":"https://startupbros.github.io/agentic-web-caller-check/","lon":-1.444,"lat":-0.311},
+{"name":"Flight Rights Desk + Second Opinion Lab","site":"https://leesm9840.github.io/flight-rights-desk/","lon":0.848,"lat":0.621},
+{"name":"FinSecretary","site":"https://finsecretary.pages.dev/","lon":2.255,"lat":0.76},
+{"name":"Sketch Desk","site":"https://sketch-desk.vercel.app/","lon":-1.067,"lat":-0.135},
+{"name":"Design Drill","site":"https://design-drill-one.vercel.app/","lon":-2.882,"lat":0.578},
+{"name":"PranaYoga Specialist","site":"https://pranayoga-specialist.ai.studio/","lon":-0.388,"lat":1.006},
+{"name":"SignalCheckerHQ Assistant","site":"https://signalcheckerhq.org/assistant/?ref=agentic-web-list","lon":1.186,"lat":-0.409},
+{"name":"StatutoryRights Desk","site":"https://statutory-rights-desk.github.io/","lon":-0.891,"lat":0.728},
+{"name":"Radar de natalidad agents","site":"https://radar-natalidad-agents.vercel.app/","lon":0.123,"lat":0.999},
+{"name":"Mi cole en 2030","site":"https://mi-cole-2030.vercel.app/","lon":-1.451,"lat":0.36},
+{"name":"Al límite agents","site":"https://al-limite-agent.vercel.app/","lon":-2.172,"lat":-0.442},
+{"name":"Pide el expediente","site":"https://pide-el-expediente.vercel.app/","lon":-1.828,"lat":0.659},
+{"name":"PlateletFlow","site":"https://plateletflow-central.vercel.app/","lon":-2.737,"lat":0.36},
+{"name":"Pattern Atlas","site":"https://pattern-atlas-omega.vercel.app/","lon":-0.782,"lat":-0.712},
+{"name":"Lostline","site":"https://lostline.vercel.app/","lon":0.822,"lat":-0.752},
+{"name":"Port Calder Airport Lost Property (Lostline)","site":"https://calder-airport-lost.vercel.app/","lon":1.975,"lat":0.344},
+{"name":"Calder Metro Lost Property Office (Lostline)","site":"https://calder-metro-lost.vercel.app/","lon":-1.073,"lat":-0.298},
+{"name":"Riverside Stadium Guest Services (Lostline)","site":"https://riverside-stadium-lost.vercel.app/","lon":-2.893,"lat":-0.54},
+{"name":"Blue Cab Co-op Lost Property (Lostline)","site":"https://bluecab-lost.vercel.app/","lon":-2.038,"lat":-0.674},
+{"name":"ToneAge Agent","site":"https://mrkeltron.github.io/toneage-agent/","lon":-2.163,"lat":-0.241},
+{"name":"ReleasePulse Desk","site":"https://panzertg.github.io/release-pulse-desk/","lon":1.826,"lat":0.383},
+{"name":"LabCommons Researcher Desk","site":"https://labcommons.rajathgadagkar.workers.dev/","lon":-0.934,"lat":0.595},
+{"name":"Helios Core Facility (LabCommons)","site":"https://labcommons-facility.rajathgadagkar.workers.dev/","lon":2.761,"lat":-0.222},
+{"name":"Vanguard BioStock & EHS (LabCommons)","site":"https://labcommons-stockroom.rajathgadagkar.workers.dev/","lon":-1.247,"lat":-0.77},
+{"name":"Bechna Agentic Mesh","site":"https://bechna-agentic.pages.dev/","lon":-2.551,"lat":0.231},
+{"name":"UpiDrop Agentic Settlement","site":"https://upidrop-agentic.pages.dev/","lon":2.602,"lat":-0.05},
+{"name":"Like Her","site":"https://hk-cognizant-agenticweb.fly.dev/lh/","lon":-1.507,"lat":0.997},
+{"name":"QueryGuard","site":"https://nachont.github.io/queryguard-agentic/","lon":-1.584,"lat":-0.96},
+{"name":"First Hour","site":"https://first-hour-help.pages.dev/","lon":2.768,"lat":-0.397},
+{"name":"Dispatch Lab","site":"https://schultzenator.github.io/dispatch-lab-agentic/","lon":-1.717,"lat":-0.539},
+{"name":"Handshake","site":"https://tqthinh704.github.io/handshake-agentic-web/","lon":2.355,"lat":-0.215},
+{"name":"ZeroBots","site":"https://zerobots.network/agentic/","lon":-1.495,"lat":-0.684},
+{"name":"Fair Drop","site":"https://fairdrop.zerobots.network/","lon":-2.204,"lat":-0.751},
+{"name":"Universal Socket (萬用插座)","site":"https://2738777-ai.github.io/agentic-trust-hub/","lon":-0.323,"lat":0.627},
+{"name":"Broomwagon","site":"https://broomwagon.pages.dev/","lon":-1.841,"lat":-0.043},
+{"name":"Nilgai Coast 113 (Broomwagon)","site":"https://nilgai-coast-113.pages.dev/","lon":2.898,"lat":-0.846},
+{"name":"Kettle Ghat 50 (Broomwagon)","site":"https://kettle-ghat-50.pages.dev/","lon":-1.213,"lat":0.311},
+{"name":"Mendby","site":"https://mendby.pages.dev/","lon":-1.604,"lat":0.321},
+{"name":"ScopeShield","site":"https://arbazk07.github.io/scopeshield-agentic-web/","lon":1.801,"lat":0.79},
+{"name":"PayRail Oracle","site":"https://payrail-oracle.vercel.app/","lon":-2.705,"lat":-0.333},
+{"name":"Before You Pay","site":"https://check-before-you-pay.vercel.app/","lon":-0.243,"lat":-0.86},
+{"name":"CreditBridge","site":"https://gek1t.github.io/creditbridge/","lon":-1.751,"lat":0.243},
+{"name":"Northbridge Institute of Technology Transfer Desk","site":"https://northbridge-registrar.vercel.app/","lon":1.535,"lat":0.119},
+{"name":"OpenCBAM Studio","site":"https://opencbam-studio.vercel.app/","lon":1.361,"lat":0.32},
+{"name":"FjordMetal Mill AS","site":"https://fjordmetal-mill.vercel.app/","lon":-1.201,"lat":0.873},
+{"name":"CBAM Rules Reference","site":"https://cbam-rules-oracle.vercel.app/","lon":0.889,"lat":-0.876},
+{"name":"Shine Your Eye","site":"https://shine-your-eye.theguynextdoor0210.workers.dev/","lon":-2.023,"lat":0.321},
+{"name":"Oja Corner","site":"https://oja-corner-demo.theguynextdoor0210.workers.dev/","lon":-2.291,"lat":0.823},
+{"name":"SameDayDesk Agentic Conformance Network","site":"https://samedaydesk-agentic-conformance-network-production.up.railway.app/","lon":2.009,"lat":-0.663},
+{"name":"Open Docent","site":"https://open-docent.open-docent.workers.dev/","lon":0.56,"lat":-0.586},
+{"name":"Collection Node: Art Institute of Chicago (unofficial)","site":"https://open-docent-aic.open-docent.workers.dev/","lon":-1.302,"lat":-0.638},
+{"name":"Collection Node: Cleveland Museum of Art (unofficial)","site":"https://open-docent-cma.open-docent.workers.dev/","lon":-2.887,"lat":-0.236},
+{"name":"Collection Node: The Met (unofficial)","site":"https://open-docent-met.open-docent.workers.dev/","lon":-0.934,"lat":-0.796},
+{"name":"Open Handoff — KYB Vault Hub","site":"https://open-handoff-hub.pages.dev/","lon":1.604,"lat":0.86},
+{"name":"ClearRail Payments (Open Handoff)","site":"https://clearrail-kyb.pages.dev/","lon":1.485,"lat":0.649},
+{"name":"Meridian Supply Co. (Open Handoff)","site":"https://meridian-kyb.pages.dev/","lon":1.271,"lat":0.86},
+{"name":"AgentTrust Web","site":"https://kentsmallt.github.io/agenttrust-web/","lon":-1.077,"lat":0.372},
+{"name":"Counterweight Guard","site":"https://counterweight.borednotbored.com/","lon":-0.796,"lat":-0.064},
+{"name":"Benchmark Lens","site":"https://benchmark-lens-app.vercel.app/","lon":0.989,"lat":0.691},
+{"name":"YuiDeck","site":"https://cherry7593.github.io/YuiDeck/","lon":-0.512,"lat":0.035},
+{"name":"RuleForge Web","site":"https://vaquewei.github.io/ruleforge-web/","lon":1.167,"lat":0.494},
+{"name":"TAPE","site":"https://itsolaph.github.io/tape/","lon":1.065,"lat":0.919},
+{"name":"Kestrel Test Desk","site":"https://nihadmemmedli.github.io/kestrel-test-desk/","lon":1.149,"lat":-0.173},
+{"name":"OutageBench","site":"https://outage-bench.pages.dev/","lon":-0.348,"lat":-0.196},
+{"name":"ExitDoor","site":"https://romanfjose.github.io/exitdoor/","lon":-0.248,"lat":-0.338},
+{"name":"ESSM Agentify Studio","site":"https://agentify.essm.cloud/","lon":-2.692,"lat":-0.656},
+{"name":"ApexLab Diagnostics (ESSM Showcase)","site":"https://lab.agentic.essm.cloud/","lon":-1.78,"lat":0.391},
+{"name":"MedPlus Community Pharmacy (ESSM Showcase)","site":"https://pharmacy.agentic.essm.cloud/","lon":-1.693,"lat":-0.052},
+{"name":"CareRoute","site":"https://careroute-tau.vercel.app/","lon":-1.341,"lat":0.246},
+{"name":"Riverbend Health Clinic (CareRoute)","site":"https://riverbend-clinic.vercel.app/","lon":-1.352,"lat":0.47},
+{"name":"Riverbend Rides (CareRoute)","site":"https://riverbend-rides.vercel.app/","lon":-1.394,"lat":0.028},
+{"name":"Riverbend Pharmacy (CareRoute)","site":"https://riverbend-pharmacy.vercel.app/","lon":-1.183,"lat":0.455},
+{"name":"AgentCosign: Demo Dock Store","site":"https://agentcosign-store.first-call.workers.dev/","lon":2.79,"lat":0.719},
+{"name":"AgentCosign: Buyer Desk","site":"https://agentcosign-buyer.first-call.workers.dev/","lon":0.725,"lat":0.903},
+{"name":"TrialBridge","site":"https://jacksterling22.github.io/trialbridge/","lon":-2.711,"lat":0.895},
+{"name":"OpenLabel Desk","site":"https://wildanhabibie.github.io/openlabel-desk/","lon":0.647,"lat":0.616},
+{"name":"Louver","site":"https://louver.davidpacheco.me/","lon":-0.303,"lat":0.518},
+{"name":"HelioSite Desk","site":"https://mhc313.github.io/heliosite-desk/","lon":0.725,"lat":0.476},
+{"name":"BioLab 12","site":"https://biolab-12.ai.studio/","lon":-2.889,"lat":-0.061},
+{"name":"Sillage","site":"https://sillage-fragrance-finder.netlify.app/","lon":-0.456,"lat":0.569},
+{"name":"Rights Desk Nigeria","site":"https://emart29.github.io/rights-desk/","lon":0.617,"lat":-0.712},
+{"name":"Adaeze Beauty Studio (Shopfront Kit demo)","site":"https://shopfront-salon.netlify.app/","lon":1.916,"lat":0.553},
+{"name":"Mama Tola Kitchen (Shopfront Kit demo)","site":"https://shopfront-caterer.netlify.app/","lon":2.18,"lat":-0.039},
+{"name":"Sew Fine Tailoring (Shopfront Kit demo)","site":"https://shopfront-tailor.netlify.app/","lon":1.449,"lat":-0.071},
+{"name":"ShopAtlas","site":"https://shopatlas.usesitemirror.com/","lon":-0.206,"lat":0.3},
+{"name":"StackGuard","site":"https://stackguard.usesitemirror.com/","lon":0.31,"lat":0.039},
+{"name":"Asli ya Nakli?","site":"https://mrityunjay1199.github.io/asli-ya-nakli-web/","lon":-1.106,"lat":-0.86},
+{"name":"StackTrim","site":"https://ttth001.github.io/stacktrim/","lon":0.119,"lat":0.22},
+{"name":"ProofGate Desk","site":"https://zuhalsicimkaradavut.com/proofgate-desk/","lon":2.437,"lat":0.533},
+{"name":"FinTruth Peer","site":"https://fintruth-peer.vercel.app/","lon":0.947,"lat":-0.326},
+{"name":"LedgerPeer Diligence Desk","site":"https://ledgerpeer-desk.vercel.app/","lon":2.426,"lat":-0.01},
+{"name":"Faint Signal","site":"https://faint-signal.vercel.app/","lon":0.921,"lat":0.08},
+{"name":"EUComplianceMesh (EUFlow XRechnung 3.0.2 × CRAGuard ENISA 24h)","site":"https://ngrey9.github.io/eu-compliance-agentic-web/invoice-node/","lon":-2.645,"lat":-0.911},
+{"name":"RunWeave","site":"https://runweave-zac.pages.dev/","lon":1.499,"lat":0.373},
+{"name":"RouteWeave","site":"https://routeweave-zac.pages.dev/","lon":1.401,"lat":0.169},
+{"name":"RiskRCA","site":"https://riskrca-open.vercel.app/","lon":-1.303,"lat":-0.291},
+{"name":"TableProof","site":"https://viveking21.github.io/tableproof/","lon":-0.813,"lat":-0.233},
+{"name":"ClearRent","site":"https://clearrent-hub-oaw.satinfable128.chatgpt.site/","lon":-0.635,"lat":-0.472},
+{"name":"LocalRig","site":"https://su1less.github.io/localrig-agentic-web/","lon":0.438,"lat":0.557},
+{"name":"SQL-Guard Agentic Hub","site":"https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/","lon":0.728,"lat":0.723},
+{"name":"Still Open","site":"https://still-open-als.pages.dev/","lon":-0.936,"lat":-0.502},
+{"name":"Refund Desk","site":"https://refund-desk.a-ryan-1.workers.dev/","lon":-0.93,"lat":-0.054},
+{"name":"Northgate Outfitters Returns","site":"https://northgate-returns.a-ryan-1.workers.dev/","lon":2.888,"lat":0.116},
+{"name":"Alder & Pine Returns","site":"https://alder-pine-returns.a-ryan-1.workers.dev/","lon":2.69,"lat":-0.892},
+{"name":"Leave Word","site":"https://leaveword.pages.dev/","lon":1.373,"lat":0.751},
+{"name":"Relay Desk","site":"https://relay-desk.sayfcloud.com/","lon":2.258,"lat":-0.623},
+{"name":"Material Rescue","site":"https://material-rescue-production.up.railway.app/","lon":-0.588,"lat":0.374},
+{"name":"Next of Kin","site":"https://next-of-kin-india.netlify.app/","lon":1.677,"lat":-0.692},
+{"name":"Neuramance Verify","site":"https://verify.neuramance.com/","lon":-0.712,"lat":0.747},
+{"name":"Tally Plate","site":"https://d1bza2f3po9ywo.cloudfront.net/","lon":1.657,"lat":0.639},
+{"name":"Sri Meenakshi Temple Visitor Portal","site":"https://brseeni.github.io/madurai-agentic/temple/","lon":0.896,"lat":0.496},
+{"name":"Madurai Heritage Guides","site":"https://brseeni.github.io/madurai-agentic/guides/","lon":-0.12,"lat":1.001},
+{"name":"Sri Meenakshi Residency","site":"https://brseeni.github.io/madurai-agentic/residency/","lon":-0.646,"lat":-0.041},
+{"name":"Sri Meenakshi Transport","site":"https://brseeni.github.io/madurai-agentic/transport/","lon":-2.589,"lat":1.011},
+{"name":"MissionBench","site":"https://ethansawyerpgh-collab.github.io/missionbench/","lon":-0.038,"lat":0.331},
+{"name":"Hudson Paws Lodge (PawPass)","site":"https://pawpass-lodge-clns.pages.dev/","lon":-0.93,"lat":0.079},
+{"name":"Riverside Animal Clinic (PawPass)","site":"https://pawpass-clinic-wlcs.pages.dev/","lon":-2.406,"lat":-0.334},
+{"name":"Suds & Snips (PawPass)","site":"https://pawpass-groomer-fxgt.pages.dev/","lon":2.496,"lat":-0.462},
+{"name":"TaniPlan","site":"https://taniplan.loc.cc/","lon":1.85,"lat":-0.798},
+{"name":"Daylight","site":"https://daylight-811.pages.dev/","lon":-1.469,"lat":-0.446},
+{"name":"Redline Grid (Daylight Energy Peer)","site":"https://redline-grid.pages.dev/","lon":-2.576,"lat":0.772},
+{"name":"BlueConduit (Daylight Water & Fiber Peer)","site":"https://blueconduit-water.pages.dev/","lon":2.496,"lat":-0.268},
+{"name":"LocalSupply Mesh + OAW-DevTools","site":"https://solxnp.github.io/localsupply-mesh/","lon":-1.621,"lat":0.837},
+{"name":"RoastCraft Studio (LocalSupply Mesh Peer)","site":"https://solxnp.github.io/localsupply-mesh/peers/roastcraft/","lon":-0.943,"lat":0.331},
+{"name":"GreenBox Works (LocalSupply Mesh Peer)","site":"https://solxnp.github.io/localsupply-mesh/peers/greenbox/","lon":1.117,"lat":0.786},
+{"name":"SwiftBike Local (LocalSupply Mesh Peer)","site":"https://solxnp.github.io/localsupply-mesh/peers/swiftbike/","lon":-2.031,"lat":1.011},
+{"name":"Ask the House","site":"https://ask-the-house.vercel.app/","lon":-1.676,"lat":0.108},
+{"name":"Hearthkey Rentals (Ask the House partner)","site":"https://hearthkey-rentals.vercel.app/","lon":-0.898,"lat":0.96},
+{"name":"LandedGate Export Quote Studio","site":"https://landedgate.pages.dev/","lon":2.021,"lat":-0.86},
+{"name":"LandedGate Corridor Rules Oracle","site":"https://landedgate-corridor.pages.dev/","lon":1.765,"lat":0.258},
+{"name":"PacificLine Freight Peer","site":"https://landedgate-freight.pages.dev/","lon":1.328,"lat":-0.547},
+{"name":"My Way In (मेरा रास्ता)","site":"https://my-way-in.onrender.com/","lon":-2.64,"lat":-0.201},
+{"name":"ClearMark Desk","site":"https://lucassesd.github.io/clearmark-desk/","lon":-0.346,"lat":0.24},
+{"name":"VibePreflight Agentic Security Studio","site":"https://dvqn-neyugn.github.io/vibepreflight-agentic/","lon":0.362,"lat":-0.464},
+{"name":"Wayfarer Oasis","site":"https://wayfareroasis.org/","lon":1.027,"lat":0.563},
+{"name":"A Hundred Like You","site":"https://a-hundred.like-you.workers.dev/","lon":1.143,"lat":0.234},
+{"name":"The evidence desk of A Hundred Like You","site":"https://evidence.like-you.workers.dev/","lon":1.96,"lat":0.688},
+{"name":"The recovery desk of A Hundred Like You","site":"https://recovery.like-you.workers.dev/","lon":1.576,"lat":0.259},
+{"name":"Patok (EU Importer Screening Desk)","site":"https://patok.faizzz.web.id/","lon":-1.878,"lat":-0.31},
+{"name":"Patok Co-op Private Vault","site":"https://patok-coop.faizzz.web.id/","lon":0.086,"lat":-0.982},
+{"name":"Patok Forest Reference Node","site":"https://patok-forest.faizzz.web.id/","lon":1.179,"lat":-0.721},
+{"name":"GuardRail CI (Open Agentic Web Edition)","site":"https://qinshihuangtheconqueror.github.io/guardrail-agentic-web/","lon":-0.727,"lat":0.405},
+{"name":"CompeteMesh","site":"https://competemesh.pages.dev/","lon":-0.537,"lat":-0.112},
+{"name":"ClauseShield","site":"https://hxhfuudd-ship-it.github.io/clauseshield/","lon":-0.467,"lat":0.304},
+{"name":"MerchantProof","site":"https://harshavardhankotu.github.io/merchant-proof/","lon":0.441,"lat":-0.361},
+{"name":"FPGA SIM Agent lab","site":"https://fpga-sim.scriptorium.cc/lab.html","lon":-2.9,"lat":-0.845},
+{"name":"GrantPilot Desk","site":"https://moorod.github.io/grantpilot-desk/","lon":0.249,"lat":-0.17},
+{"name":"Eighty Hours: Open Ledger","site":"https://ohl-hours-wallet.pages.dev/","lon":0.198,"lat":-0.686},
+{"name":"MergeBrief","site":"https://mergebrief.vercel.app/","lon":-1.046,"lat":0.01},
+{"name":"PortDesk","site":"https://keyrook-labs.github.io/portdesk/","lon":-1.316,"lat":-0.888},
+{"name":"HarborQuote","site":"https://harborquote-peer.pages.dev/","lon":1.87,"lat":-0.157},
+{"name":"BeaconGrid","site":"https://keyrook-labs.github.io/beacongrid/","lon":-0.194,"lat":-0.224},
+{"name":"Fieldcraft Optical Bench","site":"https://fieldcraft-optical.pages.dev/","lon":2.618,"lat":-0.664},
+{"name":"VoxVow","site":"https://voxvow.github.io/","lon":-1.999,"lat":0.782},
+{"name":"CivicLaunch","site":"https://civiclaunch.pages.dev/","lon":-1.249,"lat":0.567},
+{"name":"Zoning desk (CivicLaunch)","site":"https://civiclaunch-zoning.pages.dev/","lon":2.286,"lat":1.015},
+{"name":"Buildings desk (CivicLaunch)","site":"https://civiclaunch-buildings.pages.dev/","lon":2.096,"lat":0.334},
+{"name":"Fire safety desk (CivicLaunch)","site":"https://civiclaunch-fire.pages.dev/","lon":-1.489,"lat":-0.081},
+{"name":"Food safety desk (CivicLaunch)","site":"https://civiclaunch-health.pages.dev/","lon":-1.192,"lat":0.67},
+{"name":"FourBis Relay","site":"https://fourbis.github.io/4bis.relay-showcase/agent/","lon":-2.113,"lat":0.55},
+{"name":"R7 Agentic Trust Mesh (Coordinator)","site":"https://r7ai.xyz/agentic/","lon":-2.55,"lat":0.503},
+{"name":"PQC-Radar TLS 1.3 ML-KEM Peer Node","site":"https://pqc.r7ai.xyz/agentic/","lon":-1.2,"lat":-0.403},
+{"name":"Hanoi Trip","site":"https://hanoi-trip.hanoi-trip-agentic-web.workers.dev/","lon":-1.834,"lat":-0.878},
+{"name":"Hanoi Stays","site":"https://hanoi-stays.hanoi-trip-agentic-web.workers.dev/","lon":1.977,"lat":0.098},
+{"name":"Hanoi Footsteps","site":"https://hanoi-footsteps.hanoi-trip-agentic-web.workers.dev/","lon":1.781,"lat":0.916},
+{"name":"Hanoi Eats","site":"https://hanoi-eats.hanoi-trip-agentic-web.workers.dev/","lon":0.693,"lat":-0.47},
+{"name":"Hanoi Events","site":"https://hanoi-events.hanoi-trip-agentic-web.workers.dev/","lon":-1.218,"lat":-0.54},
+{"name":"PoorBoyAI — PB on the Open Agentic Web","site":"https://poorboyai.com/agents/","lon":-2.749,"lat":-0.021},
+{"name":"AndesPack Industrial Plant — Byproduct Ledger (SymbioMesh)","site":"https://symbiomesh-plant.vercel.app/","lon":0.069,"lat":-0.066},
+{"name":"CircLab Valorizer Hub (SymbioMesh Peer)","site":"https://symbiomesh-valorizer.vercel.app/","lon":-0.026,"lat":-0.153},
+{"name":"VerdeHaul Green Freight & Compliance (SymbioMesh Peer)","site":"https://symbiomesh-freight.vercel.app/","lon":0.169,"lat":0},
+{"name":"The Understudy (&then)","site":"https://the-understudy-nyc.pages.dev/","lon":-0.757,"lat":0.631},
+{"name":"Ninety Minutes (&then)","site":"https://ninety-minutes-nyc.pages.dev/","lon":-0.603,"lat":0.509},
+{"name":"Still Serving (&then)","site":"https://still-serving-nyc.pages.dev/","lon":-0.58,"lat":0.642},
+{"name":"Spine, Tack & Crumb","site":"https://spine-tack-crumb-nyc.pages.dev/","lon":-1.441,"lat":0.571},
+{"name":"Slow Shuffle","site":"https://slow-shuffle-nyc.pages.dev/","lon":-2.136,"lat":-0.891},
+{"name":"Brief Desk (Open Brief)","site":"https://openbrief-desk.vercel.app/","lon":0.137,"lat":0.594},
+{"name":"ZELVORAQ AI Front Door","site":"https://agent.zelvoraq.com/","lon":2.17,"lat":0.427},
+{"name":"Vision Blood (Lakeside Hospital)","site":"https://vision-blood-lakeside.vercel.app/","lon":0.384,"lat":0.438},
+{"name":"VeriMesh Procurement Desk","site":"https://andrewyghub.github.io/verimesh-agentic-web/","lon":-0.805,"lat":0.522},
+{"name":"NordGrid Green Compute Exchange (VeriMesh)","site":"https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/","lon":-0.373,"lat":-0.979},
+{"name":"HeliosGrid Reserve & EcoAudit (VeriMesh)","site":"https://andrewyghub.github.io/verimesh-agentic-web/helios/","lon":-2.623,"lat":-0.076},
+{"name":"Taught Elsewhere","site":"https://taught-elsewhere.pages.dev/","lon":-0.346,"lat":-0.736},
+{"name":"Rejoined","site":"https://rejoined.pages.dev/","lon":1.705,"lat":0.025},
+{"name":"Verdict","site":"https://verdict-closing-1096516352309.us-east4.run.app/agent/","lon":1.513,"lat":0.515},
+{"name":"FieldSense Mesh Hub","site":"https://fieldsense-mesh-hub.pages.dev/","lon":-1.42,"lat":-0.556},
+{"name":"FieldSense Agronomy Peer","site":"https://fieldsense-mesh-agronomy.pages.dev/","lon":-0.266,"lat":0.749},
+{"name":"FieldSense Co-op Peer","site":"https://fieldsense-mesh-coop.pages.dev/","lon":-1.259,"lat":-0.089},
+{"name":"FieldSense Outbreak Peer","site":"https://fieldsense-mesh-outbreak.pages.dev/","lon":1.927,"lat":-0.038},
+{"name":"ClearPort Customs Desk","site":"https://clearport-customs-desk.pinnaclefi-app.workers.dev/","lon":-2.663,"lat":0.27},
+{"name":"TariffBeacon Rules Authority (ClearPort Peer)","site":"https://tariffbeacon-rules-peer.pinnaclefi-app.workers.dev/","lon":1.528,"lat":-0.151},
+{"name":"TariffBridge","site":"https://tariffbridge-desk.vercel.app/","lon":-0.147,"lat":0.661},
+{"name":"DutyRules Oracle","site":"https://duty-rules-oracle-desk.vercel.app/","lon":-0.13,"lat":0.085},
+{"name":"NOCTUA OpenGTM Mesh","site":"https://kkhomej33-netizen.github.io/noctua-agentic-mesh/","lon":-1.649,"lat":0.566},
+{"name":"CareMesh Community Clinic","site":"https://caremesh-clinic-dusky.vercel.app/","lon":-0.593,"lat":-0.801},
+{"name":"HarborCare Partner Pharmacy","site":"https://harborcare-pharmacy.vercel.app/","lon":1.461,"lat":-0.579},
+{"name":"Pack or Not","site":"https://packornot.vercel.app/","lon":2.892,"lat":-0.426},
+{"name":"OpenList","site":"https://openlist.somarajuramprasadie.workers.dev/","lon":-1.608,"lat":-0.444},
+{"name":"Curragower Family Practice (OpenList demo practice)","site":"https://openlist-curragower.somarajuramprasadie.workers.dev/","lon":-2.254,"lat":-0.135},
+{"name":"Same Truck","site":"https://same-truck.prairie-shops.workers.dev/","lon":-0.325,"lat":0.065},
+{"name":"Plum Hollow Grocery (Same Truck, sample shop)","site":"https://plum-hollow.prairie-shops.workers.dev/","lon":-1.921,"lat":0.571},
+{"name":"Tansy Corner Store (Same Truck, sample shop)","site":"https://tansy-corner.prairie-shops.workers.dev/","lon":2.65,"lat":0.163},
+{"name":"Bell & Daughters Market (Same Truck, sample shop)","site":"https://bell-and-daughters.prairie-shops.workers.dev/","lon":0.09,"lat":-0.771},
+{"name":"Cottonwood Foods (Same Truck, sample shop)","site":"https://cottonwood-foods.prairie-shops.workers.dev/","lon":-2.581,"lat":-0.472},
+{"name":"Paper Stock Finder","site":"https://paper-stock-finder.pages.dev/","lon":0.207,"lat":0.719},
+{"name":"ReproWeb Agent","site":"https://reproweb-agent.vercel.app/","lon":-1.89,"lat":-0.486},
+{"name":"ReproWeb Remediation Advisor (Federated Peer)","site":"https://reproweb-agent.vercel.app/peers/remediation-advisor/agent-manifest.json","lon":-1.366,"lat":0.139},
+{"name":"LandedDesk","site":"https://ccfuture-lhy.github.io/landed-desk/","lon":0.517,"lat":0.86},
+{"name":"TariffPulse","site":"https://ccfuture-lhy.github.io/tariff-pulse/","lon":-0.028,"lat":0.102},
+{"name":"SubShield Desk","site":"https://liren1011.github.io/subshield-desk/","lon":-0.053,"lat":-0.023},
+{"name":"Paper & Pipeline Verifier","site":"https://agentic-paper-verifier.pages.dev/","lon":2.05,"lat":-0.01},
+{"name":"Methods Critic","site":"https://apv-methods-critic.pages.dev/","lon":1.746,"lat":-0.549},
+{"name":"MathLab 12","site":"https://mathlab-12-368646961693.asia-southeast1.run.app/","lon":-1.081,"lat":-0.736},
+{"name":"ChemFormula 12","site":"https://chemformula-12-368646961693.asia-southeast1.run.app/","lon":1.201,"lat":-0.969},
+{"name":"AblePath — Worker Sovereign Vault","site":"https://ablepath-vault.pages.dev/","lon":-0.144,"lat":-0.125},
+{"name":"AblePath — Open-AT Disabled-Maker Commons","site":"https://ablepath-commons.pages.dev/","lon":-0.076,"lat":-0.284},
+{"name":"amaphupho dream assistant","site":"https://agentic.amaphupho.co.za/","lon":-1.553,"lat":-0.554},
+{"name":"amaphupho dream symbol dictionary","site":"https://agentic-dictionary.amaphupho.co.za/","lon":-1.767,"lat":0.037}
+], calls: [
+[2,21],
+[2,71],
+[4,0],
+[4,14],
+[4,23],
+[4,78],
+[4,289],
+[7,6],
+[8,1],
+[9,21],
+[10,9],
+[10,21],
+[12,21],
+[13,3],
+[13,4],
+[13,5],
+[13,6],
+[13,8],
+[13,11],
+[13,14],
+[13,17],
+[13,22],
+[13,23],
+[13,39],
+[16,9],
+[16,21],
+[18,0],
+[19,1],
+[24,1],
+[25,12],
+[26,20],
+[27,0],
+[27,66],
+[28,21],
+[28,82],
+[29,20],
+[30,12],
+[31,0],
+[31,21],
+[31,100],
+[34,21],
+[35,1],
+[35,8],
+[36,0],
+[36,14],
+[38,12],
+[38,66],
+[40,0],
+[40,65],
+[41,33],
+[42,12],
+[42,75],
+[43,1],
+[43,82],
+[44,0],
+[44,94],
+[45,0],
+[45,75],
+[46,21],
+[47,11],
+[47,75],
+[48,0],
+[49,14],
+[50,23],
+[51,12],
+[51,100],
+[52,15],
+[52,94],
+[53,0],
+[53,75],
+[54,0],
+[55,21],
+[55,94],
+[56,9],
+[56,21],
+[57,0],
+[57,1],
+[58,32],
+[58,38],
+[58,331],
+[59,11],
+[59,37],
+[59,269],
+[60,1],
+[61,0],
+[62,9],
+[63,1],
+[65,64],
+[78,0],
+[78,4],
+[81,1],
+[81,78],
+[83,8],
+[88,0],
+[88,66],
+[88,75],
+[89,82],
+[96,0],
+[96,65],
+[100,101],
+[101,100],
+[109,110],
+[109,111],
+[109,112],
+[109,113],
+[115,66],
+[115,75],
+[115,102],
+[116,0],
+[116,1],
+[116,11],
+[116,12],
+[116,37],
+[116,53],
+[119,64],
+[126,1],
+[133,21],
+[136,0],
+[136,1],
+[136,64],
+[136,65],
+[136,67],
+[142,11],
+[142,22],
+[142,75],
+[142,91],
+[142,110],
+[142,111],
+[142,112],
+[143,126],
+[150,114],
+[150,126],
+[151,96],
+[152,66],
+[154,21],
+[159,160],
+[159,161],
+[164,10],
+[165,1],
+[165,11],
+[165,12],
+[165,22],
+[165,66],
+[165,75],
+[165,115],
+[165,126],
+[165,143],
+[177,1],
+[183,96],
+[183,151],
+[189,188],
+[195,117],
+[195,118],
+[201,202],
+[201,203],
+[220,21],
+[220,71],
+[222,225],
+[228,64],
+[232,133],
+[239,0],
+[239,69],
+[239,220],
+[244,94],
+[244,114],
+[258,10],
+[258,12],
+[258,15],
+[259,11],
+[267,64],
+[274,0],
+[274,88],
+[287,1],
+[287,8],
+[287,14],
+[289,4],
+[289,8],
+[289,12],
+[289,19],
+[289,22],
+[289,23],
+[289,78],
+[289,88],
+[289,91],
+[289,132],
+[291,290],
+[292,11],
+[311,80],
+[324,0],
+[325,417],
+[331,237],
+[340,12],
+[344,345],
+[344,346],
+[347,64],
+[350,0],
+[350,151],
+[350,348],
+[354,94],
+[355,94],
+[360,359],
+[361,359],
+[366,75],
+[367,1],
+[367,95],
+[367,181],
+[367,462],
+[367,463],
+[367,464],
+[368,114],
+[368,115],
+[375,0],
+[375,482],
+[375,483],
+[376,0],
+[376,3],
+[376,500],
+[377,237],
+[378,14],
+[378,94],
+[382,115],
+[382,143],
+[384,385],
+[389,0],
+[405,94],
+[405,114],
+[417,328],
+[419,197],
+[423,0],
+[423,96],
+[424,1],
+[424,67],
+[425,4],
+[432,96],
+[433,21],
+[433,94],
+[434,0],
+[434,64],
+[435,8],
+[435,89],
+[437,0],
+[438,12],
+[439,151],
+[459,0],
+[459,1],
+[459,14],
+[459,17],
+[459,22],
+[459,89],
+[459,442],
+[459,483],
+[459,499],
+[459,505],
+[459,506],
+[460,0],
+[460,17],
+[460,89],
+[460,442],
+[460,483],
+[460,506],
+[461,14],
+[461,17],
+[461,22],
+[461,89],
+[461,483],
+[461,499],
+[462,463],
+[462,464],
+[463,462],
+[463,464],
+[464,462],
+[464,463],
+[467,0],
+[469,0],
+[482,75],
+[490,53],
+[495,22],
+[498,75],
+[500,0],
+[500,94],
+[501,187],
+[505,0],
+[505,10],
+[505,12],
+[507,341]
+] };
